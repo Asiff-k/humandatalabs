@@ -17,6 +17,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { BridgeArt } from "@/components/site/Illustrations";
 import { pill } from "@/components/site/pill";
+import { Cursor } from "@/components/site/Cursor";
 
 function NotFoundComponent() {
   return (
@@ -112,6 +113,7 @@ function RootComponent() {
         </div>
         <Footer />
       </div>
+      <Cursor />
     </QueryClientProvider>
   );
 }
