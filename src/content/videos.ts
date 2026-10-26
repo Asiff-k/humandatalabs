@@ -40,7 +40,7 @@ export const heroWall = { slug: "hero-wall" };
 export const heroPhone = videos[0];
 
 /** Short category label for the REC chip, e.g. "Manufacturing". */
-export const shortCategory = (c: string) => (c.split(/,| and /)[0] ?? c).trim();
+export const shortCategory = (c: string) => c.split(/,| and /)[0]!.trim();
 
 /** Visible credit line built only from non-placeholder items. Empty string hides it. */
 export function videoCredits(items: VideoItem[]): string {

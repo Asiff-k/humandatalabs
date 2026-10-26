@@ -1,20 +1,68 @@
 import { Link } from "@tanstack/react-router";
+import { Mail, MessageCircle } from "lucide-react";
 import { features, site } from "@/content/site";
-import { videos, videoCredits } from "@/content/videos";
+import { Logo } from "./Logo";
 import { PlaceholderPill } from "./Placeholder";
-import { pill } from "./pill";
 
-type To = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq" | "/privacy" | "/terms";
-const links: { label: string; to: To }[] = [
-  { label: "For AI teams", to: "/ai-teams" }, { label: "For vendors", to: "/vendors" },
-  ...(features.datasetLicensing ? [{ label: "Dataset licensing", to: "/dataset-licensing" as const }] : []),
-  { label: "Quality", to: "/quality" }, { label: "FAQ", to: "/faq" }, { label: "Privacy", to: "/privacy" }, { label: "Terms", to: "/terms" },
+type To = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq" | "/contact" | "/privacy" | "/terms";
+const cols: { title: string; links: { label: string; to: To }[] }[] = [
+  {
+    title: "Work with us",
+    links: [
+      { label: "For AI teams", to: "/ai-teams" },
+      { label: "For vendors", to: "/vendors" },
+      ...(features.datasetLicensing ? [{ label: "Dataset licensing", to: "/dataset-licensing" as const }] : []),
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Quality and compliance", to: "/quality" },
+      { label: "FAQ", to: "/faq" },
+      { label: "Contact", to: "/contact" },
+    ],
+  },
+  { title: "Legal", links: [{ label: "Privacy", to: "/privacy" }, { label: "Terms", to: "/terms" }] },
 ];
+
 export function Footer() {
-  const credits = videoCredits(videos);
-  return <footer className="invitation-footer">
-    <div className="site-wrap footer-top"><div><p className="footer-invitation">Tell us what<br />to capture.</p><Link to="/contact" className={pill({ variant: "light", size: "lg", className: "mt-8" })}>Talk to us</Link></div><div className="footer-links"><ul>{links.map(link => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}</ul><p className="footer-email"><a href={`mailto:${site.email.value}`}>{site.email.value}</a><PlaceholderPill show={site.email.placeholder} onDark /></p></div></div>
-    <div className="site-wrap footer-meta"><span>© 2026 HumanData Labs</span>{credits && <span>{credits}</span>}</div>
-    <div className="footer-wordmark" aria-hidden="true">HumanData</div>
-  </footer>;
+  return (
+    <footer className="mt-24 bg-navy text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div>
+          <Logo variant="dark" />
+          <p className="mt-4 max-w-xs text-sm text-primary-foreground/70">{site.tagline}</p>
+          <ul className="mt-6 space-y-2 text-sm">
+            <li className="flex flex-wrap items-center gap-2">
+              <a href={`mailto:${site.email.value}`} className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-teal">
+                <Mail className="h-4 w-4" aria-hidden="true" /> {site.email.value}
+              </a>
+              <PlaceholderPill show={site.email.placeholder} onDark />
+            </li>
+            <li className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 text-primary-foreground/90">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp {site.whatsapp.value}
+              </span>
+              <PlaceholderPill show={site.whatsapp.placeholder} onDark />
+            </li>
+          </ul>
+        </div>
+        {cols.map((c) => (
+          <div key={c.title}>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">{c.title}</p>
+            <ul className="mt-4 space-y-3">
+              {c.links.map((l) => (
+                <li key={l.label}>
+                  <Link to={l.to} className="text-sm text-primary-foreground/80 hover:text-primary-foreground">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-primary-foreground/10">
+        <p className="mx-auto max-w-6xl px-6 py-6 font-mono text-xs text-primary-foreground/60">© 2026 HumanData Labs</p>
+      </div>
+    </footer>
+  );
 }

@@ -16,7 +16,7 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) return;
+    el.classList.add("reveal");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -39,6 +39,7 @@ export function Reveal({
 }
 
 export function SectionHeader({
+  eyebrow,
   title,
   subtitle,
   center = false,
@@ -51,9 +52,10 @@ export function SectionHeader({
   as?: "h1" | "h2";
 }) {
   return (
-    <Reveal className={cn("section-header", center && "mx-auto text-center")}>
-      <H className={H === "h1" ? "display-title" : "section-title"}>{title}</H>
-      {subtitle && <p className="mt-8 max-w-2xl">{subtitle}</p>}
+    <Reveal className={cn("max-w-2xl", center && "mx-auto text-center")}>
+      {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+      <H className={cn("font-bold", H === "h1" ? "text-4xl md:text-6xl" : "text-3xl md:text-[44px] md:leading-[1.1]")}>{title}</H>
+      {subtitle && <p className="mt-4 text-lg text-muted-foreground">{subtitle}</p>}
     </Reveal>
   );
 }

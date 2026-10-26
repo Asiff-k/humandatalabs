@@ -21,14 +21,14 @@ export const Route = createFileRoute("/vendors")({
 function Vendors() {
   return (
     <main>
-      <PageHero title="Bring your team." sub="We work with collection teams that have genuine access to commercial and industrial workplaces.">
+      <PageHero eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to commercial and industrial workplaces.">
         <Link to="/vendors" hash="apply" className={pill({ size: "lg", className: "mt-8" })}>
           Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <NoGuarantee className="mt-6 max-w-xl" />
       </PageHero>
       <section className={pageSection}>
-        <SectionHeader title="Real workplace access" />
+        <SectionHeader eyebrow="Who we look for" title="Teams with real workplace access" />
         <IconCards
           items={[
             { icon: Building2, t: "Workplace access", d: "Teams with access to workplaces in our 14 commercial and industrial categories." },
@@ -38,25 +38,25 @@ function Vendors() {
         />
       </section>
       <section className={pageSection}>
-        <SectionHeader title="Public recording standards" />
+        <SectionHeader eyebrow="Requirements" title="Public recording standards" />
         <div className="mt-10">
           <StandardsCards />
         </div>
       </section>
       <section className={pageSection}>
-        <SectionHeader title="From access to approval" />
+        <SectionHeader eyebrow="Process" title="From application to approved production" />
         <div className="mt-12">
           <Timeline steps={vendorSteps} />
         </div>
       </section>
       <section className={pageSection}>
-        <SectionHeader title="Questions vendors ask" />
+        <SectionHeader eyebrow="Vendor FAQ" title="Questions vendors ask" />
         <div className="mt-10">
           <FaqList items={faq.filter((f) => f.audience === "vendor")} />
         </div>
       </section>
       <section id="apply" className={`${pageSection} grid gap-10 lg:grid-cols-[1fr_1.5fr]`}>
-        <SectionHeader title="Vendor application" subtitle="Tell us about your team, coverage and workplace access." />
+        <SectionHeader eyebrow="Apply" title="Vendor application" subtitle="Tell us about your team, coverage and workplace access." />
         <div className={formCard}>
           <VendorForm />
         </div>

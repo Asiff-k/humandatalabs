@@ -36,6 +36,7 @@ export function SampleMedia({ sample, className, showPill = true }: { sample: Sa
   return (
     <div role="img" aria-label={`Placeholder preview for ${sample.task}`} className={cn("relative h-full w-full overflow-hidden bg-media", className)}>
       <div className="media-grid absolute inset-0" />
+      <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full glow-teal" />
       <Icon className="absolute left-4 bottom-4 h-5 w-5 text-teal" aria-hidden="true" />
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-primary-foreground/30 bg-primary-foreground/10 backdrop-blur">
