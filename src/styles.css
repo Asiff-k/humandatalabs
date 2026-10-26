@@ -535,3 +535,8 @@ button:active, a:active { transform: translateY(1px); }
  .stage-clause .stage-clause-vendor-3 { font-size: 28px; }
  .task-input { width: auto; max-width: calc(100% - 6px); }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+ .stage-fields { grid-template-columns: 1fr 1fr; }
+ .stage-clause { padding-inline: 20px; }
+ .stage-clause .stage-clause-vendor-3 { font-size: 26px; }
+}
