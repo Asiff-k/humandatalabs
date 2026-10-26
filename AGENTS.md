@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All unconfirmed business content (numbers, locations, clips, emails, team) lives in typed files under `src/content/` with a `placeholder` flag; components render `<PlaceholderPill show={item.placeholder} />` so removal is a data change, not a code change.
+- Per-page SEO goes through `pageHead()` in `src/lib/seo.ts` (adds canonical, OG/Twitter and Organization JSON-LD); add new public paths to `publicRoutes` there and to `pages` in `vite.config.ts` for prerendering and the sitemap.
+- Visual motifs are SVG/CSS only (no 3D/animation libraries); motion classes live in `src/styles.css` and are disabled under prefers-reduced-motion.
+- Forms validate with zod and currently only show a success state; no backend is connected yet.

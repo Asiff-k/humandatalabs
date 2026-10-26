@@ -152,8 +152,8 @@ export function Network() {
                 </li>
               ))}
             </ul>
-            {networkCountries.some((c) => c.placeholder) && <PlaceholderPill className="mt-3" />}
-            <a href="#contact" className={pill({ className: "mt-8" })}>
+            {networkCountries.some((c) => c.placeholder) && <PlaceholderPill className="mt-3 flex w-fit" />}
+            <a href="#contact" className={pill({ className: "mt-8 flex w-fit" })}>
               Book a call <Phone className="h-4 w-4" aria-hidden="true" />
             </a>
           </Reveal>
