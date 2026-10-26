@@ -59,7 +59,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               {c.links.map((l) => (
                 <li key={l.label}>
-                  <Link to={l.to} hash={"hash" in l ? l.hash : undefined} className="text-sm text-primary-foreground/80 hover:text-primary-foreground">
+                  <Link to={l.to} {...("hash" in l && l.hash ? { hash: l.hash } : {})} className="text-sm text-primary-foreground/80 hover:text-primary-foreground">
                     {l.label}
                   </Link>
                 </li>

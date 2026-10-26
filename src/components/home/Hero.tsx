@@ -42,13 +42,13 @@ function PhoneVisual() {
         <path d="M300 250 Q285 250 272 262" stroke="var(--teal-dark)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />
         <path d="M125 430 Q140 430 150 410" stroke="var(--teal-dark)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />
         {[[150, 110], [272, 262], [150, 410]].map(([x, y]) => (
-          <circle key={x + y} cx={x} cy={y} r="5" fill="var(--teal)" stroke="var(--teal-dark)" className="pulse-node" />
+          <circle key={x + y} cx={x!} cy={y!} r="5" fill="var(--teal)" stroke="var(--teal-dark)" className="pulse-node" />
         ))}
       </svg>
       <div className="absolute left-1/2 top-1/2 h-[460px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-[40px] border-[6px] border-navy bg-navy p-1 shadow-lift">
         <div className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-navy" />
         <div className="h-full w-full overflow-hidden rounded-[32px]">
-          <SampleMedia sample={samples[0]} />
+          <SampleMedia sample={samples[0]!} />
         </div>
       </div>
       {chips.map((c) => (

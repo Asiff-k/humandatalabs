@@ -7,7 +7,7 @@ import { pill } from "./pill";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Samples", to: "/samples" as const },
+  { label: "Samples", to: "/samples" as const, hash: undefined as string | undefined },
   { label: "How it works", to: "/" as const, hash: "how-it-works" },
   { label: "Network", to: "/" as const, hash: "network" },
   { label: "About", to: "/about" as const },
@@ -29,7 +29,7 @@ export function Navbar() {
             <li key={l.label}>
               <Link
                 to={l.to}
-                hash={l.hash}
+                {...(l.hash ? { hash: l.hash } : {})}
                 className="text-sm font-medium text-navy-700 transition-colors hover:text-teal-dark"
                 activeOptions={{ includeHash: true }}
               >
@@ -69,7 +69,7 @@ export function Navbar() {
                 <li key={l.label}>
                   <Link
                     to={l.to}
-                    hash={"hash" in l ? l.hash : undefined}
+                    {...("hash" in l && l.hash ? { hash: l.hash } : {})}
                     onClick={() => setOpen(false)}
                     className="block border-b border-border py-4 font-display text-2xl font-semibold text-navy"
                   >
