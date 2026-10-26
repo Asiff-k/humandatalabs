@@ -35,7 +35,7 @@ export const serviceIllustrations: ReactNode[] = [
     {[20, 40, 60].map((y, i) => (
       <g key={y}>
         <path d={`M12 ${y} H84`} stroke={N} strokeWidth="1.2" strokeLinecap="round" />
-        <Node x={[30, 62, 46][i]!} y={y} r={4} pulse={i === 1} />
+        <Node x={[30, 62, 46][i] ?? 30} y={y} r={4} pulse={i === 1} />
       </g>
     ))}
   </Frame>,
@@ -79,7 +79,7 @@ export function BridgeArt({ className }: { className?: string }) {
         </g>
       ))}
       {[60, 180, 280, 380, 500].map((x, i) => (
-        <circle key={x} cx={x} cy={[226, 183, 185, 183, 226][i]!} r="6" fill={T} stroke={TD} className="pulse-node" style={{ animationDelay: `${i * 300}ms` }} />
+        <circle key={x} cx={x} cy={[226, 183, 185, 183, 226][i] ?? 226} r="6" fill={T} stroke={TD} className="pulse-node" style={{ animationDelay: `${i * 300}ms` }} />
       ))}
     </svg>
   );

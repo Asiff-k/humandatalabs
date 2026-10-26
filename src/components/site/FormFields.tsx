@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const inputCls =
-  "w-full rounded-xl border border-input bg-surface px-4 py-3 text-[15px] text-navy placeholder:text-muted-foreground/70 transition-colors focus:border-teal-dark focus:outline-none focus:ring-2 focus:ring-teal-dark/20 aria-[invalid=true]:border-destructive";
+  "w-full rounded-xl border border-input bg-surface px-4 py-3 text-[17px] text-navy placeholder:text-muted-foreground/70 transition-colors focus:border-teal-dark focus:outline-none focus:ring-2 focus:ring-teal-dark/20 aria-[invalid=true]:border-destructive";
 
 export function Field({
   id,
@@ -64,7 +65,7 @@ export function ChipGroup({
         {options.map((o) => {
           const on = value.includes(o);
           return (
-            <button
+            <Button
               type="button"
               key={o}
               aria-pressed={on}
@@ -75,7 +76,7 @@ export function ChipGroup({
               )}
             >
               {on && <Check className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />} {o}
-            </button>
+            </Button>
           );
         })}
       </div>

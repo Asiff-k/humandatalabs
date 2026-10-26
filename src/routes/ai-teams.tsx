@@ -5,9 +5,12 @@ import { SectionHeader } from "@/components/site/Reveal";
 import { InquiryForm } from "@/components/site/Forms";
 import { TextLink } from "@/components/home/Blocks";
 import { pill } from "@/components/site/pill";
+import { z } from "zod";
+import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/ai-teams")({
+  validateSearch: zodValidator(z.object({ category: fallback(z.string(), "").default("") })),
   head: () =>
     pageHead({
       title: "Egocentric data for robotics and physical AI | HumanData Labs",
@@ -18,15 +21,16 @@ export const Route = createFileRoute("/ai-teams")({
 });
 
 function AiTeams() {
+  const { category } = Route.useSearch();
   return (
     <main>
-      <PageHero eyebrow="For AI and robotics teams" title="Egocentric data for robotics and physical AI" sub="First-person video of genuine work in commercial and industrial workplaces, collected through verified partners and reviewed before delivery.">
+      <PageHero title="Data for physical AI" sub="First-person video of genuine work in commercial and industrial workplaces, collected through verified partners and reviewed before delivery.">
         <Link to="/ai-teams" hash="inquiry" className={pill({ size: "lg", className: "mt-8" })}>
           Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </PageHero>
       <section className={pageSection}>
-        <SectionHeader eyebrow="Use cases" title="Where teams use our data" />
+        <SectionHeader title="Where teams use our data" />
         <IconCards
           items={[
             { icon: Bot, t: "Robot manipulation and tool use", d: "See how skilled workers grip, handle and use tools on real tasks." },
@@ -36,7 +40,7 @@ function AiTeams() {
         />
       </section>
       <section className={pageSection}>
-        <SectionHeader eyebrow="Data quality" title="Reviewed before it reaches you" />
+        <SectionHeader title="Reviewed before delivery" />
         <IconCards
           items={[
             { icon: ListChecks, t: "Review before delivery", d: "Footage is quality-checked before acceptance. Footage that fails review is not delivered." },
@@ -46,7 +50,7 @@ function AiTeams() {
         />
       </section>
       <section className={pageSection}>
-        <SectionHeader eyebrow="Compliance" title="Consent, permission and privacy" />
+        <SectionHeader title="Consent and privacy" />
         <IconCards
           items={[
             { icon: FileCheck2, t: "Consent", d: "Consent from everyone who appears in the footage." },
@@ -59,9 +63,9 @@ function AiTeams() {
         </div>
       </section>
       <section id="inquiry" className={`${pageSection} grid gap-10 lg:grid-cols-[1fr_1.5fr]`}>
-        <SectionHeader eyebrow="Inquiry" title="Request a dataset" subtitle="Tell us the categories, volume and regions you need. We will scope it with you." />
+        <SectionHeader title="Request a dataset" subtitle="Tell us the categories, volume and regions you need. We will scope it with you." />
         <div className={formCard}>
-          <InquiryForm />
+          <InquiryForm categorySlug={category} />
         </div>
       </section>
     </main>

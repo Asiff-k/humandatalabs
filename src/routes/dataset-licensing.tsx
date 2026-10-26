@@ -24,19 +24,19 @@ export const Route = createFileRoute("/dataset-licensing")({
 function Licensing() {
   return (
     <main>
-      <PageHero eyebrow="For dataset owners" title="License your existing POV footage" sub="We review previously recorded first-person footage for non-exclusive commercial licensing.">
+      <PageHero title="License your POV footage" sub="We review previously recorded first-person footage for non-exclusive commercial licensing.">
         <Link to="/dataset-licensing" hash="submit" className={pill({ size: "lg", className: "mt-8" })}>
           Submit a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </PageHero>
       <section className={pageSection}>
-        <SectionHeader eyebrow="What we accept" title="Genuine commercial work, documented properly" />
+        <SectionHeader title="Real work. Clear rights." />
         <Reveal className="mt-8 max-w-3xl rounded-3xl border border-border bg-card p-7 text-lg text-navy shadow-soft">
           Head-mounted first-person footage of genuine commercial work, with documented consent and the rights to license it onward.
         </Reveal>
       </section>
       <section className={pageSection}>
-        <SectionHeader eyebrow="Review process" title="How licensing review works" />
+        <SectionHeader title="How licensing review works" />
         <div className="mt-12">
           <Timeline
             steps={[
@@ -52,7 +52,7 @@ function Licensing() {
         </p>
       </section>
       <section id="submit" className={`${pageSection} grid gap-10 lg:grid-cols-[1fr_1.5fr]`}>
-        <SectionHeader eyebrow="Submit" title="Submit a dataset for review" />
+        <SectionHeader title="Submit a dataset for review" />
         <div className={formCard}>
           <LicensingForm />
         </div>

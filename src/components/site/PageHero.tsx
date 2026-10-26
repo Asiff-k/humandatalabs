@@ -1,35 +1,11 @@
 import type { ReactNode } from "react";
 import { BridgeArt } from "./Illustrations";
 
-export function PageHero({ eyebrow, title, sub, children }: { eyebrow: string; title: string; sub?: string; children?: ReactNode }) {
-  return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-12 pt-16 md:pt-24 lg:grid-cols-[1.2fr_1fr]">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 text-[40px] font-bold leading-[1.05] md:text-[60px]">{title}</h1>
-        {sub && <p className="mt-6 max-w-xl text-lg text-muted-foreground">{sub}</p>}
-        {children}
-      </div>
-      <BridgeArt className="w-full" />
-    </section>
-  );
+export function PageHero({ title, sub, children }: { eyebrow?: string; title: string; sub?: string; children?: ReactNode }) {
+  return <section className="page-hero site-wrap"><div><h1 className="display-title">{title}</h1>{sub && <p className="mt-8 max-w-xl">{sub}</p>}{children}</div><BridgeArt className="w-full" /></section>;
 }
-
 export function IconCards({ items }: { items: { icon: React.ComponentType<{ className?: string }>; t: string; d: string }[] }) {
-  return (
-    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((x) => (
-        <div key={x.t} className="card-hover rounded-3xl border border-border bg-card p-6 shadow-soft">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent">
-            <x.icon className="h-5 w-5 text-teal-dark" aria-hidden="true" />
-          </span>
-          <h3 className="mt-5 text-lg font-semibold">{x.t}</h3>
-          <p className="mt-2 text-[15px] text-muted-foreground">{x.d}</p>
-        </div>
-      ))}
-    </div>
-  );
+  return <div className="text-rows">{items.map(item => <div key={item.t}><h3>{item.t}</h3><p>{item.d}</p></div>)}</div>;
 }
-
-export const pageSection = "mx-auto max-w-6xl px-6 py-16";
-export const formCard = "rounded-3xl border border-border bg-card p-6 shadow-soft md:p-8";
+export const pageSection = "site-wrap editorial-section";
+export const formCard = "form-surface";

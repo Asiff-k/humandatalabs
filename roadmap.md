@@ -1,4 +1,8 @@
 # Tasks
+- [x] Reshape homepage statements, footage margins, workplace table, standards, regions and closing choice.
+- [x] Add task matching and preselected inquiry, stage slider and focused rule tests.
+- [x] Apply site-wide type/surface cleanup, open FAQ rows and invitation footer.
+- [x] Verify desktop/tablet/phone layout, keyboard flows, dome integrity and preview errors.
 - [x] Import unchanged dome component and license, add pinned dependency.
 - [x] Add original reference manifest and missing-image SVG fallback, reference labels, pinned wrapper, root cursor, grid/dialog and home placement.
 - [x] Keep sample files: the hero and retained unused marquee still use them.

@@ -13,8 +13,8 @@ export const Route = createFileRoute("/faq")({
       extraScripts: [faqJsonLd(faq)],
     }),
   component: () => (
-    <main className="mx-auto max-w-3xl px-6 pb-10 pt-16 md:pt-24">
-      <SectionHeader as="h1" eyebrow="FAQ" title="Frequently asked questions" />
+    <main className="site-wrap editorial-section">
+      <SectionHeader as="h1" title="Common questions" />
       <div className="mt-12">
         <FaqList twoCol={false} />
       </div>

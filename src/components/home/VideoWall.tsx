@@ -5,19 +5,17 @@ import { cn } from "@/lib/utils";
 
 function VideoCard({ item }: { item: VideoItem }) {
   return (
-    <div className="w-[260px] shrink-0 overflow-hidden rounded-2xl bg-card-dark p-2 md:w-[320px]">
+    <div className="w-[260px] shrink-0 overflow-hidden rounded-xl bg-card-dark p-2 md:w-[320px]">
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
         <VideoClip slug={item.slug} label={`POV sample: ${item.task}`} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-card-dark/80 to-transparent" />
-        <span className="glass-dark absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-primary-foreground">
+        <span className="glass-dark absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-sans text-[13px] text-primary-foreground">
           <span className="rec-dot h-1.5 w-1.5 rounded-full bg-rec" aria-hidden="true" />
           REC · {shortCategory(item.category)}
         </span>
-        {item.headcam && <span className="absolute right-2.5 top-3 font-mono text-[9px] uppercase tracking-[0.14em] text-primary-foreground/80">Headcam</span>}
       </div>
       <div className="px-2 pb-2 pt-3">
-        <h3 className="text-base font-semibold text-primary-foreground">{item.task}</h3>
-        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-primary-foreground/55">{item.category}</p>
+        <h3 className="text-[17px] font-semibold text-primary-foreground">{item.task}</h3>
+        <p className="mt-0.5 font-sans text-[13px] text-primary-foreground/75">{item.category}</p>
       </div>
     </div>
   );
@@ -48,9 +46,9 @@ export function VideoWall() {
   const half = Math.ceil(videos.length / 2);
   const credits = videoCredits(videos);
   return (
-    <section id="sample-footage" className="relative py-20 md:py-28">
+    <section id="sample-footage" className="editorial-section">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader eyebrow="Sample footage" title="Real work, seen through the worker's eyes" subtitle="Example first-person footage across the workplace categories we cover." />
+        <SectionHeader title="Real work, seen by the worker" subtitle="Example first-person footage from the workplace categories we cover." />
       </div>
       <div className="mt-12 space-y-5">
         <Row items={videos.slice(0, half)} />
