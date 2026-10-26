@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Wire the confirmed apex domain, unconfirmed mailbox, share image and sitemap; verify tests and managed build without publishing.
 - [x] Process approved card, hero and photo media, then connect manifests and credits.
 - [x] Replace review sheets and verify media, tests and managed build.
 - [x] Import unchanged dome component and license, add pinned dependency.

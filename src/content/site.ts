@@ -7,10 +7,11 @@ export const features = {
 
 export const site = {
   name: "HumanData Labs",
+  url: "https://humandatalabs.tech",
   tagline: "Working with partners across Asia, Africa, and Latin America.",
   description:
     "Egocentric (first-person) video of people doing genuine work in commercial and industrial workplaces, sourced through vetted regional partners for AI and robotics teams.",
-  email: { value: "hello@yourdomain.com", placeholder: true },
+  email: { value: "hello@humandatalabs.tech", placeholder: true },
   whatsapp: { value: "+00 0000 000000", placeholder: true },
   legalEntity: { value: "[Registered company name and address]", placeholder: true },
   noGuarantee: "Applying does not guarantee project allocation. Work is assigned after qualification and approval.",
@@ -23,5 +24,6 @@ export const organizationJsonLd = {
   "@type": "Organization",
   name: site.name,
   description: site.description,
-  logo: "/brand/favicon-512.png",
+  url: site.url,
+  logo: `${site.url}/brand/favicon-512.png`,
 };
