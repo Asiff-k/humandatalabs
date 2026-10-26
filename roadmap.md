@@ -4,3 +4,4 @@
 - [x] Keep sample files: the hero and retained unused marquee still use them.
 - [x] Verify desktop/mobile interactions, route tests and preview errors.
 - [x] Align final vendor filename and opened-image dimensions, then reverify.
+- [ ] Connect all 13 uploaded reference images, including the final three, and verify the dome and mobile grid.
