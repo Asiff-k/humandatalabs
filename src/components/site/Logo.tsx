@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
+const availableLogos = import.meta.glob("/public/brand/logo-horizontal-*.png", { eager: true, query: "?url", import: "default" });
+
 export function BridgeIcon({ className, dark = false }: { className?: string; dark?: boolean }) {
   const line = dark ? "var(--surface)" : "var(--navy)";
   return (
@@ -30,7 +32,7 @@ export function Logo({ variant = "light", className }: { variant?: "light" | "da
     if (img && img.complete && img.naturalWidth === 0) setFailed(true);
   }, []);
   const dark = variant === "dark";
-  if (!failed) {
+  if (!failed && availableLogos[`/public/brand/logo-horizontal-${variant}.png`]) {
     return (
       <img
         ref={ref}
