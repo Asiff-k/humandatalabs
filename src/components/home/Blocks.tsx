@@ -125,6 +125,7 @@ export function CategoryGrid() {
               <c.icon className="h-5 w-5 text-teal-dark" aria-hidden="true" />
             </span>
             <span className="text-sm font-semibold leading-snug text-navy md:text-[15px]">{c.name}</span>
+            {c.tasks && <span className="text-xs leading-snug text-muted-foreground">{c.tasks}</span>}
           </Reveal>
         ))}
       </ul>
