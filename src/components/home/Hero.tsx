@@ -76,7 +76,11 @@ export function Hero() {
             <span className="h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
             EGOCENTRIC DATA FOR PHYSICAL AI
           </p>
-          <h1 className="mt-6 text-[42px] font-bold leading-[1.04] text-primary-foreground md:text-[72px]">Real hands. Real work. Real life.</h1>
+          <h1 className="mt-6 text-[42px] font-bold leading-[1.04] text-primary-foreground md:text-[72px]">
+            <span className="block">Real hands.</span>
+            <span className="block">Real work.</span>
+            <span className="block">Real life.</span>
+          </h1>
           <p className="mt-5 text-xl text-primary-foreground/80 md:text-2xl">
             Training data for <RotatingWord />, captured from the point of view of the person doing the work.
           </p>
