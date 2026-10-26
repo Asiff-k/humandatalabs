@@ -8,5 +8,5 @@
 - [x] Dark cinematic video hero, dark nav over hero, sample footage wall from videos.ts (awaiting real clips in public/media/video).
 - [x] Always show the dome, remove alternate view controls, preserve lazy mounting and add mobile scroll-safe sizing.
 - [x] Verify mobile outside-dome swipes, desktop drag/open/Escape, reduced motion and page checks.
-- [ ] Remove country/base claims from copy, contact placeholder, legal drafts and Organization data; connect map region clusters without a hub.
-- [ ] Test location rules, inspect pages and metadata, and confirm the final project-wide search and automatic checks.
+- [x] Remove company location claims from copy, contact placeholder, legal drafts and Organization data; connect map region clusters without a hub.
+- [x] Test location rules, inspect pages and metadata, and confirm the final project-wide search and automatic checks.
