@@ -1,4 +1,6 @@
 # Tasks
+- [ ] Process approved card, hero and photo media, then connect manifests and credits.
+- [ ] Replace review sheets and verify media, tests and managed build.
 - [x] Import unchanged dome component and license, add pinned dependency.
 - [x] Add original reference manifest and missing-image SVG fallback, reference labels, pinned wrapper, root cursor, grid/dialog and home placement.
 - [x] Keep sample files: the hero and retained unused marquee still use them.
