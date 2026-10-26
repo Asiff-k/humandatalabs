@@ -257,13 +257,16 @@ body.dg-scroll-lock { overflow: hidden; touch-action: none; }
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  height: calc(100svh - 4rem);
-  min-height: 520px;
+  height: min(65svh, 560px);
+  min-height: 380px;
 }
 .dome-hold { position: relative; margin-top: 2.5rem; }
-.dome-hold-pinned { height: max(520px, calc(150svh - 4rem)); }
-.dome-slot-sticky { position: sticky; top: 64px; }
-.dome-loading { display: grid; height: 100%; place-items: center; color: var(--muted-foreground); font-family: var(--font-mono); font-size: 12px; }
+.dome-loading { height: 100%; background-image: var(--gradient-media); opacity: .35; }
+.dome-slot-offscreen { visibility: hidden; }
+@media (min-width: 768px) {
+  .dome-hold { height: max(520px, calc(150svh - 4rem)); }
+  .dome-slot { position: sticky; top: 64px; height: calc(100svh - 4rem); min-height: 520px; }
+}
 .site-cursor {
   position: fixed;
   top: 0;
