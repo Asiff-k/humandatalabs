@@ -6,6 +6,7 @@ import { InquiryForm } from "@/components/site/Forms";
 import { TextLink } from "@/components/home/Blocks";
 import { pill } from "@/components/site/pill";
 import { pageHead } from "@/lib/seo";
+import { pageImages } from "@/content/images";
 
 export const Route = createFileRoute("/ai-teams")({
   head: () =>
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/ai-teams")({
 function AiTeams() {
   return (
     <main>
-      <PageHero eyebrow="For AI and robotics teams" title="Egocentric data for robotics and physical AI" sub="First-person video of genuine work in homes and in commercial and industrial workplaces, collected through verified partners and reviewed before delivery.">
+      <PageHero image={pageImages["page-ai-teams"]} eyebrow="For AI and robotics teams" title="Egocentric data for robotics and physical AI" sub="First-person video of genuine work in homes and in commercial and industrial workplaces, collected through verified partners and reviewed before delivery.">
         <Link to="/ai-teams" hash="inquiry" className={pill({ size: "lg", className: "mt-8" })}>
           Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
