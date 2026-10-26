@@ -1,5 +1,5 @@
-import { Home, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Factory, FileCheck2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, BadgeCheck, FileCheck2, House } from "lucide-react";
 import { features } from "@/content/site";
 import { useEffect, useState } from "react";
 import { heroPhone, heroWall } from "@/content/videos";
@@ -23,7 +23,7 @@ function RotatingWord() {
 }
 
 const proofs = [
-  { icon: Home, text: "Real homes and real workplaces" },
+  { icon: House, text: "Real homes and real workplaces" },
   { icon: BadgeCheck, text: "Verified partners, not anonymous crowds" },
   { icon: FileCheck2, text: "Consent and workplace permission on every recording" },
 ];
