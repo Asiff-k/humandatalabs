@@ -103,8 +103,8 @@ export function DomeShowcase() {
                 fit={0.6}
                 grayscale={false}
                 overlayBlurColor="#F7F9FC"
-                imageBorderRadius="12px"
-                openedImageBorderRadius="12px"
+                imageBorderRadius="14px"
+                openedImageBorderRadius="20px"
                 openedImageWidth="min(88vw, 880px)"
                 openedImageHeight="min(70vh, 560px)"
                 dragDampening={2}
@@ -116,8 +116,8 @@ export function DomeShowcase() {
         </div>
         <ul className="sr-only">{galleryItems.map(item => <li key={item.src}>{item.alt}</li>)}</ul>
       </div>
-      <p className="mt-6 font-sans text-[13px] leading-relaxed text-muted-foreground">Drag in any direction to explore. Click an image to open it.</p>
-      {reference && <p className="mt-5 text-[13px] text-muted-foreground">Reference imagery for layout only. Replaced with HumanData Labs footage before launch.</p>}
+      <p className="mt-6 font-mono text-xs leading-relaxed text-muted-foreground">Drag in any direction to explore. Click an image to open it.</p>
+      {reference && <p className="mt-5 text-sm text-muted-foreground">Reference imagery for layout only. Replaced with HumanData Labs footage before launch.</p>}
     </>
   );
 }

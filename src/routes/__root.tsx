@@ -23,6 +23,7 @@ function NotFoundComponent() {
   return (
     <main className="mx-auto flex max-w-3xl flex-col items-center px-6 py-24 text-center">
       <BridgeArt className="w-full max-w-md opacity-80" />
+      <p className="eyebrow mt-6">ERROR 404</p>
       <h1 className="mt-3 text-4xl font-bold md:text-5xl">This bridge leads nowhere</h1>
       <p className="mt-4 text-muted-foreground">The page you are looking for does not exist or has moved.</p>
       <Link to="/" className={pill({ className: "mt-8" })}>
@@ -59,7 +60,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "HumanData Labs: Egocentric video datasets" },
-      { name: "description", content: "First-person video of genuine work in commercial and industrial workplaces for AI and robotics teams." },
+      { name: "description", content: "First-person video of genuine work in homes and in commercial and industrial workplaces for AI and robotics teams." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "HumanData Labs" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -70,7 +71,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/brand/favicon-512.png" },
@@ -105,7 +106,7 @@ function RootComponent() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">
         Skip to content
       </a>
-      <div className="min-h-screen">
+      <div className="dot-grid min-h-screen">
         <Navbar />
         <div id="main">
           <Outlet />

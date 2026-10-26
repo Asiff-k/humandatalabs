@@ -21,6 +21,3 @@
 - Legal entity details use typed placeholder content and the shared legal page's placeholder flag, so management can confirm them without presentation changes.
 - Mount the mouse-only cursor once in the root layout and use data-cursor labels, so pointer behavior stays consistent across pages.
 - Keep strict TypeScript enabled but disable noUncheckedIndexedAccess and noPropertyAccessFromIndexSignature for compatibility with the immutable upstream dome module, which cannot receive local type corrections.
-- Keep task eligibility, category keywords and inquiry slug resolution together in typed category content; validate the buyer query string before selecting a form option so external links cannot inject categories.
-- Homepage task and stage interactions are client-side presentation only; interface examples are flagged typed content, never actual partner or delivery claims.
-- Use shared editorial type and layout roles from the global stylesheet, text rows and open FAQ answers across public pages so art direction remains consistent.

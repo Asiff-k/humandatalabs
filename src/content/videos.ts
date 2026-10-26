@@ -34,13 +34,16 @@ export const videos: VideoItem[] = [
   v("12-carpentry", "Woodworking", "Carpentry and woodworking", "mixkit", false),
   v("13-electrical", "Electrical wiring", "Plumbing, HVAC and electrical", "mixkit", false),
   v("14-cleaning", "Commercial floor cleaning", "Commercial cleaning and janitorial", "mixkit", false),
+  v("15-home-cooking", "Home cooking", "Homes and household tasks", "own", true),
+  v("16-home-dishwashing", "Dishwashing at home", "Homes and household tasks", "own", true),
+  v("17-laundry-folding", "Laundry folding", "Homes and household tasks", "own", true),
 ];
 
 export const heroWall = { slug: "hero-wall" };
 export const heroPhone = videos[0];
 
 /** Short category label for the REC chip, e.g. "Manufacturing". */
-export const shortCategory = (c: string) => (c.split(/,| and /)[0] ?? c).trim();
+export const shortCategory = (c: string) => c.split(/,| and /)[0]!.trim();
 
 /** Visible credit line built only from non-placeholder items. Empty string hides it. */
 export function videoCredits(items: VideoItem[]): string {

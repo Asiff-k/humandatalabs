@@ -1,12 +1,11 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Controller, useForm, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight } from "lucide-react";
-import { categoryNames, categoryFromSlug } from "@/content/categories";
+import { categoryNames } from "@/content/categories";
 import { site } from "@/content/site";
 import { ChipGroup, Field, inputCls, PrivacyNote, SuccessState } from "./FormFields";
-import { Button } from "@/components/ui/button";
 import { pill } from "./pill";
 
 const req = (msg: string, max = 200) => z.string().trim().min(1, msg).max(max);
@@ -51,9 +50,9 @@ function FormShell({ onSubmit, submitting, label, children, footer }: { onSubmit
       {children}
       <div className="sm:col-span-2">
         {footer}
-        <Button type="submit" disabled={submitting} className={pill({ size: "lg" })}>
+        <button type="submit" disabled={submitting} className={pill({ size: "lg" })}>
           {submitting ? "Sending..." : label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Button>
+        </button>
         <PrivacyNote />
       </div>
     </form>
@@ -76,13 +75,9 @@ export const inquirySchema = z.object({
 });
 type Inquiry = z.infer<typeof inquirySchema>;
 
-export function InquiryForm({ categorySlug = "" }: { categorySlug?: string }) {
+export function InquiryForm() {
   const [done, setDone] = useState(false);
   const f = useForm<Inquiry>({ resolver: zodResolver(inquirySchema), defaultValues: { categories: [], regions: [] } });
-  useEffect(() => {
-    const category = categoryFromSlug(categorySlug);
-    if (category) f.setValue("categories", [category.name]);
-  }, [categorySlug, f]);
   const h = useHelpers(f);
   if (done) return <SuccessState />;
   return (
@@ -108,7 +103,7 @@ export const vendorSchema = z.object({
   whatsapp: req("Please enter a WhatsApp number", 30),
   coverage: req("Please enter your country and cities of operation", 300),
   website: opt(255),
-  categories: z.array(z.string()).min(1, "Choose at least one workplace category"),
+  categories: z.array(z.string()).min(1, "Choose at least one category"),
   contributors: opt(50),
   phones: opt(500),
   permission: z.enum(["Yes", "No", "Some sites"], { errorMap: () => ({ message: "Please choose an option" }) }),
@@ -138,10 +133,10 @@ export function VendorForm() {
       {h.text("whatsapp", "WhatsApp number", { required: true, type: "tel" })}
       {h.text("coverage", "Country and cities of operation", { required: true })}
       {h.text("website", "Website or LinkedIn", { type: "url" })}
-      {h.chips("categories", "Workplace categories you can access", categoryNames, true)}
+      {h.chips("categories", "Categories you can access", categoryNames, true)}
       {h.text("contributors", "Number of active contributors")}
       {h.text("phones", "Smartphone models and counts")}
-      {h.select("permission", "Can you secure written filming permission?", ["Yes", "No", "Some sites"], true)}
+      {h.select("permission", "Can you secure filming permission (workplace or household)?", ["Yes", "No", "Some sites"], true)}
       {h.text("hours", "Estimated recording hours over 15 days")}
       {h.text("rate", "Expected rate per approved hour (USD)")}
       {h.text("sample", "Sample link (optional)", { type: "url" })}

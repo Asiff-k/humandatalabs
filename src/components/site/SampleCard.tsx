@@ -9,7 +9,7 @@ export function SampleCard({ sample }: { sample: Sample }) {
       </div>
       <div className="px-2 pb-1 pt-3">
         <h3 className="font-display text-base font-semibold">{sample.task}</h3>
-        <p className="mt-0.5 font-sans text-[13px] text-muted-foreground">{sample.category}</p>
+        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{sample.category}</p>
       </div>
     </div>
   );

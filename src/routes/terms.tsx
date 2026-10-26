@@ -16,7 +16,7 @@ export const Route = createFileRoute("/terms")({
         { h: "Buyer inquiries", p: ["Submitting an inquiry does not create an agreement. Dataset scope, delivery and licensing are governed by a separate written agreement."] },
         { h: "Vendor applications", p: ["Applying does not guarantee project allocation. Work is assigned after qualification and approval, under a separate written agreement. Nothing on this site promises work, income, hours, start dates, equipment or advance payment."] },
         { h: "Dataset licensing submissions", p: ["By submitting footage details you confirm you have the right to share them for review. Any licensing is non-exclusive and agreed in writing after verification of origin, consent and rights."] },
-        { h: "Footage you submit", p: ["Samples and footage must be recorded lawfully, with written workplace permission and consent from people who appear."] },
+        { h: "Footage you submit", p: ["Samples and footage must be recorded lawfully, with household or written workplace permission and consent from people who appear."] },
         { h: "Intellectual property", p: ["Site content, branding and design belong to HumanData Labs."] },
         { h: "Disclaimers and liability", p: ["The site is provided as is. To the extent permitted by law, we are not liable for indirect or consequential losses from using it."] },
         { h: "Contact", p: [`Questions about these terms: ${site.email.value}.`] },
