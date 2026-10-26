@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function BridgeIcon({ className, dark = false }: { className?: string; dark?: boolean }) {
@@ -23,10 +23,17 @@ export function BridgeIcon({ className, dark = false }: { className?: string; da
 
 export function Logo({ variant = "light", className }: { variant?: "light" | "dark"; className?: string }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    // The image may fail before hydration attaches onError; check it explicitly.
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
   const dark = variant === "dark";
   if (!failed) {
     return (
       <img
+        ref={ref}
         src={`/brand/logo-horizontal-${variant}.png`}
         alt="HumanData Labs"
         className={cn("h-8 w-auto", className)}
