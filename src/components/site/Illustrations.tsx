@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { networkCountries, networkHub } from "@/content/network";
+import { hub as hubLL, regions } from "@/content/regions";
 import { WORLD_COLS, worldRows } from "@/content/world-dots";
 
 const N = "var(--navy)";
@@ -85,34 +85,46 @@ export function BridgeArt({ className }: { className?: string }) {
   );
 }
 
-/** Dotted world map with pulsing nodes and arcs to a hub. */
+/** Dotted world map with region glows, nodes and arcs to the Bangladesh hub. */
 export function WorldMap({ className }: { className?: string }) {
   const cell = 10;
   const rows = worldRows.slice(0, 35);
   const w = WORLD_COLS * cell;
   const h = rows.length * cell;
-  const project = (lon: number, lat: number) => ({ x: ((lon + 180) / 4) * cell, y: ((80 - lat) / 3.9) * cell });
-  const hub = project(networkHub.lon, networkHub.lat);
+  const project = ([lon, lat]: [number, number]) => ({ x: ((lon + 180) / 4) * cell, y: ((80 - lat) / 3.9) * cell });
+  const hub = project(hubLL);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label="World map showing capture locations connected to a central delivery hub">
+    <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label="World map highlighting partner regions in Asia, Africa and Latin America, connected to our hub in Bangladesh">
+      <defs>
+        <radialGradient id="region-glow">
+          <stop offset="0%" stopColor="var(--teal)" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="var(--teal)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {regions.map((r) => {
+        const c = project(r.center);
+        return <circle key={r.name} cx={c.x} cy={c.y} r={r.r} fill="url(#region-glow)" />;
+      })}
       <g fill="var(--navy)" opacity="0.16">
         {rows.flatMap((r, j) =>
           [...r].map((c, i) => (c === "1" ? <circle key={`${i}-${j}`} cx={i * cell + 5} cy={j * cell + 5} r={2.2} /> : null)),
         )}
       </g>
-      {networkCountries.map((c, i) => {
-        const p = project(c.lon, c.lat);
-        const mx = (p.x + hub.x) / 2;
-        const my = Math.min(p.y, hub.y) - 60;
-        return (
-          <g key={c.name}>
-            <path d={`M${p.x} ${p.y} Q${mx} ${my} ${hub.x} ${hub.y}`} fill="none" stroke={TD} strokeWidth="1.3" strokeDasharray="3 5" className="flow-line" />
-            <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" className="pulse-node" style={{ animationDelay: `${i * 250}ms` }} />
-            <circle cx={p.x} cy={p.y} r="4.5" fill={T} stroke={TD} strokeWidth="1" />
-          </g>
-        );
-      })}
-      <circle cx={hub.x} cy={hub.y} r="16" fill={N} opacity="0.08" className="pulse-node" />
+      {regions.flatMap((r, ri) =>
+        r.nodes.map((n, ni) => {
+          const p = project(n);
+          const mx = (p.x + hub.x) / 2;
+          const my = Math.min(p.y, hub.y) - 50;
+          return (
+            <g key={`${r.name}-${ni}`}>
+              <path d={`M${p.x} ${p.y} Q${mx} ${my} ${hub.x} ${hub.y}`} fill="none" stroke={TD} strokeWidth="1.2" strokeDasharray="3 5" className="flow-line" />
+              <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" className="pulse-node" style={{ animationDelay: `${(ri * 3 + ni) * 220}ms` }} />
+              <circle cx={p.x} cy={p.y} r="4.5" fill={T} stroke={TD} strokeWidth="1" />
+            </g>
+          );
+        }),
+      )}
+      <circle cx={hub.x} cy={hub.y} r="16" fill={N} opacity="0.1" className="pulse-node" />
       <circle cx={hub.x} cy={hub.y} r="7" fill={N} stroke={T} strokeWidth="2" />
     </svg>
   );
