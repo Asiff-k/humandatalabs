@@ -4,8 +4,8 @@ export function hasReferenceImagery(items: GalleryItem[]) {
   return items.some((item) => !item.cleared);
 }
 
-export function defaultGalleryView(fine: boolean, narrow: boolean, reduce: boolean): "dome" | "grid" {
-  return fine && !narrow && !reduce ? "dome" : "grid";
+export function mountDomeAfterLoad(fine: boolean, narrow: boolean) {
+  return fine && !narrow;
 }
 
 /** Read the theme in a mounted effect, never during SSR. */

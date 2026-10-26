@@ -15,7 +15,7 @@
 - Visual motifs are SVG/CSS only (no 3D/animation libraries); motion classes live in `src/styles.css` and are disabled under prefers-reduced-motion.
 - Forms live in `src/components/site/Forms.tsx`, validate with zod and only show a success state; no backend until submission recipients are confirmed.
 - Optional sections are gated by flags in `features` (`src/content/site.ts`); a flagged route throws notFound and every link, card and sitemap entry checks the same flag.
-- Preserve the portfolio dome vendor module byte-for-byte and lazy-load it after mount through DomeShowcase, so the exact interaction logic remains isolated from initial rendering.
+- Preserve the portfolio dome vendor module byte-for-byte and lazy-load it client-only through DomeShowcase with idle desktop or near-viewport touch mounting and a fixed-size skeleton, so its interaction logic stays isolated from initial rendering. Always render the dome rather than an alternate gallery view.
 - Gallery reference status is derived from content clearance flags and missing media is replaced after mounted Image probes, so uploads and clearance changes require content updates only.
 - Mount the mouse-only cursor once in the root layout and use data-cursor labels, so pointer behavior stays consistent across pages.
 - Keep strict TypeScript enabled but disable noUncheckedIndexedAccess and noPropertyAccessFromIndexSignature for compatibility with the immutable upstream dome module, which cannot receive local type corrections.
