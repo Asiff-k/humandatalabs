@@ -45,7 +45,7 @@ function useViewportPlayback(ref: React.RefObject<HTMLVideoElement | null>, enab
   }, [ref, enabled, observe]);
 }
 
-export function VideoPlaceholder({ label, showPill = true, className }: { label: string; showPill?: boolean; className?: string }) {
+export function VideoPlaceholder({ label, showPill = true, className }: { label: string; showPill?: boolean; className?: string | undefined }) {
   return (
     <div role="img" aria-label={`Placeholder preview for ${label}`} className={cn("relative h-full w-full overflow-hidden bg-media", className)}>
       <div className="media-grid absolute inset-0" />
