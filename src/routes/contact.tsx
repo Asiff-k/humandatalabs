@@ -23,7 +23,7 @@ function Contact() {
   ].filter((c) => c.show);
   return (
     <main className="mx-auto max-w-6xl px-6 pb-10 pt-16 md:pt-24">
-      <SectionHeader as="h1" eyebrow="Contact" title="Talk to us" subtitle="Choose the path that fits you, or reach us directly." />
+      <SectionHeader as="h1" title="Talk to us" subtitle="Choose the path that fits you, or reach us directly." />
       <div className="mt-12 text-rows">
         {cards.map((c, i) => (
           <Reveal key={c.t} delay={i * 80}>

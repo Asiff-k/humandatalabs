@@ -26,7 +26,7 @@ export function WhatWeDo() {
 }
 export function Environments() {
   return <section id="environments" className="editorial-section site-wrap environments-story">
-    <Reveal><h2 className="display-title environment-heading"><span>Fourteen workplaces.</span><span>No homes.</span></h2></Reveal>
+    <Reveal><h2 className="section-title environment-heading"><span>Fourteen workplaces.</span><span>No homes.</span></h2></Reveal>
     <div className="environment-proof"><Reveal className="environment-picture" delay={160}><Poster slug="07-sewing" /></Reveal><Reveal className="environment-table" delay={80}><span className="table-label">Categories</span><table><caption className="sr-only">Commercial workplace categories and example tasks</caption><tbody>{categories.map(category => <tr key={category.slug}><th scope="row">{category.name}</th><td>{category.tasks}</td></tr>)}</tbody></table></Reveal></div>
   </section>;
 }

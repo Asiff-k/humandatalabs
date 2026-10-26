@@ -486,3 +486,31 @@ button:active, a:active { transform: translateY(1px); }
   .is-visible { animation: none !important; }
   a, button, input { transition: none; }
 }
+/* Intrinsic sizing guards keep forms, media and rows within their columns. */
+.site-wrap > *, .text-rows > *, .contact-row > *, .quality-row > *, .form-surface, form, fieldset { min-width: 0; }
+.quality-row, .contact-row { align-items: start; }
+.quality-row h2, .contact-row h2 { align-self: start; }
+.form-surface input, .form-surface select, .form-surface textarea { background: var(--background); }
+.form-surface button { white-space: normal; text-align: left; height: auto; min-height: 44px; }
+.form-surface form > div > button[type="submit"] { min-height: 48px; text-align: center; }
+.invitation-footer a { color: var(--primary-foreground); }
+.invitation-footer a.bg-primary-foreground { color: var(--navy); }
+.hero-second-line { font-size: .97em; }
+.stage-clause h2 { font-size: clamp(40px, 3.4vw, 80px); max-width: none; }
+.environment-heading { font-size: clamp(40px,5vw,80px); }
+.environment-heading span { white-space: nowrap; }
+@media (max-width: 1023px) {
+ header nav > a:last-of-type { display: none; }
+ header nav > ul { display: none; }
+ header nav > button { display: inline-flex; }
+}
+@media (min-width: 1024px) { header nav > button { display: none; } }
+@media (max-width: 767px) {
+ .environment-heading { font-size: 28px; }
+ .standards-story .section-title { font-size: 36px; }
+ .hero-second-line { font-size: .95em; }
+ .stage-clause h2 { font-size: 40px; }
+ .form-surface { width: 100%; }
+ #inquiry .section-header, #apply .section-header { min-width: 0; }
+ #inquiry .section-title { font-size: 36px; }
+}

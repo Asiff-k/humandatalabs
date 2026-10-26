@@ -14,7 +14,7 @@ export const Route = createFileRoute("/faq")({
     }),
   component: () => (
     <main className="site-wrap editorial-section">
-      <SectionHeader as="h1" eyebrow="FAQ" title="Common questions" />
+      <SectionHeader as="h1" title="Common questions" />
       <div className="mt-12">
         <FaqList twoCol={false} />
       </div>
