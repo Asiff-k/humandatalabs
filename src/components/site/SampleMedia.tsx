@@ -18,7 +18,7 @@ export function SampleMedia({ sample, className, showPill = true }: { sample: Sa
     const v = ref.current;
     if (!v) return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
+      if (e?.isIntersecting) v.play().catch(() => {});
       else v.pause();
     }, { threshold: 0.25 });
     io.observe(v);
