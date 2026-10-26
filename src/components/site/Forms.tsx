@@ -143,10 +143,10 @@ export function VendorForm() {
       {h.text("experience", "Previous POV or field data experience", { area: true })}
       <div className="sm:col-span-2">
         <label className="flex items-start gap-3 text-sm text-navy">
-          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--teal-dark)]" aria-invalid={!!h.errs.lawful} {...f.register("lawful")} />
+          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--teal-dark)]" aria-invalid={!!h.errs["lawful"]} {...f.register("lawful")} />
           <span>We confirm samples were recorded lawfully with permission and consent. <span className="text-teal-dark">*</span></span>
         </label>
-        {h.errs.lawful && <p className="mt-1 text-sm text-destructive" role="alert">{h.errs.lawful.message}</p>}
+        {h.errs["lawful"] && <p className="mt-1 text-sm text-destructive" role="alert">{h.errs["lawful"].message}</p>}
       </div>
     </FormShell>
   );
