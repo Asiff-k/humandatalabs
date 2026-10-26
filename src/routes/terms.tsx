@@ -10,6 +10,7 @@ export const Route = createFileRoute("/terms")({
       title="Terms of use"
       updated="[DATE]"
       sections={[
+        { h: "Legal entity", p: [site.legalEntity.value], placeholder: site.legalEntity.placeholder },
         { h: "Acceptance", p: ["By using this website you agree to these terms. If you do not agree, please do not use the site."] },
         { h: "Use of the website", p: ["You may use the site and its forms for legitimate business purposes. Do not disrupt the site, scrape it at scale or submit false information."] },
         { h: "Buyer inquiries", p: ["Submitting an inquiry does not create an agreement. Dataset scope, delivery and licensing are governed by a separate written agreement."] },

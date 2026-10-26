@@ -9,10 +9,14 @@ export type Region = {
 };
 
 export const regions: Region[] = [
-  { name: "Asia", text: "Partner coverage across South and Southeast Asia, coordinated from our base.", center: [95, 20], r: 150, nodes: [[78, 22], [100, 15], [112, 0]] },
+  { name: "Asia", text: "Partner coverage across Asia.", center: [95, 20], r: 150, nodes: [[78, 22], [100, 15], [112, 0]] },
   { name: "Africa", text: "Regional partners with access to commercial and industrial sites.", center: [20, 5], r: 130, nodes: [[5, 10], [32, 2], [25, -15]] },
   { name: "Latin America", text: "Collection teams working in a range of workplace categories.", center: [-65, -5], r: 130, nodes: [[-95, 20], [-55, -10], [-65, -28]] },
 ];
 
-/** Hub in Bangladesh (lon, lat). */
-export const hub: [number, number] = [90.4, 23.7];
+/** Illustrative peer connections between region clusters, with no central location. */
+export const regionConnections = [
+  { from: "Asia", to: "Africa" },
+  { from: "Africa", to: "Latin America" },
+  { from: "Latin America", to: "Asia" },
+];
