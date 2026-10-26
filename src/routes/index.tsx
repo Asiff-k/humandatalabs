@@ -1,24 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/home/Hero";
+import { Contact, Faq, HowItWorks, Network, PartnerBand, SamplesWall, Services, SpecSheet, StatsBand } from "@/components/home/Sections";
+import { faq } from "@/content/faq";
+import { pageHead } from "@/lib/seo";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead({
+      title: "HumanData Labs: Egocentric video datasets for robotics and AI",
+      description:
+        "First-person video of real people doing real work, captured by a vetted global network and checked by human QA. Datasets for robotics, embodied AI and video models.",
+      path: "/",
+      extraScripts: [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        },
+      ],
+    }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero />
+      <SamplesWall />
+      <Services />
+      <HowItWorks />
+      <SpecSheet />
+      <Network />
+      <StatsBand />
+      <PartnerBand />
+      <Faq />
+      <Contact />
+    </main>
   );
 }
