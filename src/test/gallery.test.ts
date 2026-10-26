@@ -3,9 +3,17 @@ import { galleryItems } from "@/content/gallery";
 import { mountDomeAfterLoad, hasReferenceImagery } from "@/lib/gallery";
 
 describe("Reference gallery rules", () => {
-  it("starts with all 13 reference images uncleared", () => {
-    expect(galleryItems).toHaveLength(13);
-    expect(galleryItems.every(item => item.cleared === false)).toBe(true);
+  it("uses all 29 reviewed photos in the approved order", () => {
+    expect(galleryItems).toHaveLength(29);
+    expect(galleryItems[0]?.name).toBe("dome-01-food-prep");
+    expect(galleryItems[28]?.name).toBe("dome-29-carving");
+  });
+  it("clears Unsplash, Pexels and own images but not unknown sources", () => {
+    expect(galleryItems.filter(item => !item.cleared).map(item => item.name)).toEqual([
+      "dome-21-washing-produce", "dome-22-laundry", "dome-23-laundry-basket",
+      "dome-27-washing-machine", "dome-28-shelf-folding", "dome-29-carving",
+    ]);
+    expect(galleryItems.filter(item => item.source === "Unsplash" || item.source === "Pexels").every(item => item.cleared)).toBe(true);
   });
   it("keeps the reference flag when any image remains uncleared", () => {
     expect(hasReferenceImagery(galleryItems.map((item, index) => ({ ...item, cleared: index !== 12 })))).toBe(true);
