@@ -25,7 +25,7 @@ function RotatingWord() {
 const proofs = [
   { icon: House, text: "Real homes and real workplaces" },
   { icon: BadgeCheck, text: "Verified partners, not anonymous crowds" },
-  { icon: FileCheck2, text: "Consent and workplace permission on every recording" },
+  { icon: FileCheck2, text: "Consent and permission on every recording" },
 ];
 
 const chips = [
@@ -78,7 +78,7 @@ export function Hero() {
           </p>
           <h1 className="mt-6 text-[42px] font-bold leading-[1.04] text-primary-foreground md:text-[72px]">Real hands. Real work. Real life.</h1>
           <p className="mt-5 text-xl text-primary-foreground/80 md:text-2xl">
-            Training data for <RotatingWord />, captured from the worker's point of view.
+            Training data for <RotatingWord />, captured from the point of view of the person doing the work.
           </p>
           <p className="mt-5 text-lg text-primary-foreground/70">
             We source, coordinate and quality-check first-person video of genuine work in homes and in commercial and industrial workplaces, through vetted partners across Asia, Africa and Latin America.
