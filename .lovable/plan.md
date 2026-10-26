@@ -1,14 +1,13 @@
-# Home page dome gallery
+# Approved media integration
 
-- Replace the home page POV marquee with the requested dome section, keeping the old marquee available but unused.
-- Import the portfolio component and its license unchanged. The download has been verified: 1007 lines and the required idle-drift comment.
-- Add the original 13-item reference manifest exactly, with setting/source/cleared fields and SVG fallbacks for missing uploads. Show the original POV DATA section copy and automatic reference-imagery pill and caption until every item is cleared.
-- Reproduce the updated desktop loading, half-screen sticky hold, root-mounted trailing cursor and toggle. Use an accessible image grid and dialog by default on phones and reduced-motion devices.
-- Verify desktop dragging, opening and closing, mobile grid and dome switching, missing-image fallbacks, page errors and route tests.
+- Download the specified sources again where needed, keeping originals under `/tmp/hdl-src/`.
+- Produce the 26 card clips, hero grid, phone clip and 36 optimized images with the exact crops, encoding settings and size limits requested.
+- Connect the two ordered video rows, photos, dome and visible credits without changing unrelated layout or copy. Keep the original dome module and old uploaded assets untouched.
+- Add `/credits` with existing page styling and SEO registration.
+- Replace temporary review sheets with the output-size report and new poster sheet.
+- Run relevant tests and check desktop/mobile media playback, photos and page errors. Report the managed production build result.
 
 ## Technical details
-
-- Install `@use-gesture/react@10.3.1`; lazy-load the unchanged vendor file only after mount.
-- Keep all wrapper styles in the existing theme. Add the requested scroll lock.
-- Use the latest requested `DomeGallery.tsx` filename and exact dome props. The original reference manifest is a deliberate labeled exception to workplace-only imagery until real footage replaces it. No images are uploaded yet, so initially all tiles will be placeholders.
-- Preserve the vendor component byte-for-byte, including its existing internal styling and motion logic.
+- Keep the explicitly requested media destinations under `public/media/` and typed manifests under `src/content/`.
+- Preserve viewport playback, tab visibility, reduced-motion and poster behavior.
+- Set image dimensions and high priority for page-hero photos. Unknown credits remain uncleared.
