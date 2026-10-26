@@ -5,9 +5,12 @@ import { SectionHeader } from "@/components/site/Reveal";
 import { InquiryForm } from "@/components/site/Forms";
 import { TextLink } from "@/components/home/Blocks";
 import { pill } from "@/components/site/pill";
+import { z } from "zod";
+import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/ai-teams")({
+  validateSearch: zodValidator(z.object({ category: fallback(z.string(), "").default("") })),
   head: () =>
     pageHead({
       title: "Egocentric data for robotics and physical AI | HumanData Labs",
@@ -18,9 +21,10 @@ export const Route = createFileRoute("/ai-teams")({
 });
 
 function AiTeams() {
+  const { category } = Route.useSearch();
   return (
     <main>
-      <PageHero eyebrow="For AI and robotics teams" title="Egocentric data for robotics and physical AI" sub="First-person video of genuine work in commercial and industrial workplaces, collected through verified partners and reviewed before delivery.">
+      <PageHero eyebrow="For AI and robotics teams" title="Data for physical AI" sub="First-person video of genuine work in commercial and industrial workplaces, collected through verified partners and reviewed before delivery.">
         <Link to="/ai-teams" hash="inquiry" className={pill({ size: "lg", className: "mt-8" })}>
           Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -61,7 +65,7 @@ function AiTeams() {
       <section id="inquiry" className={`${pageSection} grid gap-10 lg:grid-cols-[1fr_1.5fr]`}>
         <SectionHeader eyebrow="Inquiry" title="Request a dataset" subtitle="Tell us the categories, volume and regions you need. We will scope it with you." />
         <div className={formCard}>
-          <InquiryForm />
+          <InquiryForm categorySlug={category} />
         </div>
       </section>
     </main>

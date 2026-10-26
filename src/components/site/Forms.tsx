@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Controller, useForm, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight } from "lucide-react";
-import { categoryNames } from "@/content/categories";
+import { categoryNames, categoryFromSlug } from "@/content/categories";
 import { site } from "@/content/site";
 import { ChipGroup, Field, inputCls, PrivacyNote, SuccessState } from "./FormFields";
+import { Button } from "@/components/ui/button";
 import { pill } from "./pill";
 
 const req = (msg: string, max = 200) => z.string().trim().min(1, msg).max(max);
@@ -50,9 +51,9 @@ function FormShell({ onSubmit, submitting, label, children, footer }: { onSubmit
       {children}
       <div className="sm:col-span-2">
         {footer}
-        <button type="submit" disabled={submitting} className={pill({ size: "lg" })}>
+        <Button type="submit" disabled={submitting} className={pill({ size: "lg" })}>
           {submitting ? "Sending..." : label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </Button>
         <PrivacyNote />
       </div>
     </form>
@@ -75,9 +76,13 @@ export const inquirySchema = z.object({
 });
 type Inquiry = z.infer<typeof inquirySchema>;
 
-export function InquiryForm() {
+export function InquiryForm({ categorySlug = "" }: { categorySlug?: string }) {
   const [done, setDone] = useState(false);
   const f = useForm<Inquiry>({ resolver: zodResolver(inquirySchema), defaultValues: { categories: [], regions: [] } });
+  useEffect(() => {
+    const category = categoryFromSlug(categorySlug);
+    if (category) f.setValue("categories", [category.name]);
+  }, [categorySlug, f]);
   const h = useHelpers(f);
   if (done) return <SuccessState />;
   return (

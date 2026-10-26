@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { TaskCheck } from "@/components/home/TaskCheck";
 import { Hero } from "@/components/home/Hero";
 import { VideoWall } from "@/components/home/VideoWall";
 import { AudienceCards, Environments, FaqPreview, HowItWorks, PovWall, Regions, Standards, WhatWeDo, homeFaq } from "@/components/home/Sections";
@@ -22,6 +23,7 @@ function Index() {
     <main>
       <Hero />
       <VideoWall />
+      <TaskCheck />
       <WhatWeDo />
       <Environments />
       <PovWall />
