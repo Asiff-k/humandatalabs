@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Import unchanged dome component and license, add pinned dependency.
-- [ ] Add updated workplace-task manifest and 13 SVG placeholders, pinned wrapper, root cursor, grid/dialog and home placement.
-- [ ] Remove obsolete sample files only when no other page uses them.
-- [ ] Verify desktop/mobile interactions, route tests and preview errors.
+- [x] Import unchanged dome component and license, add pinned dependency.
+- [x] Add original reference manifest and missing-image SVG fallback, reference labels, pinned wrapper, root cursor, grid/dialog and home placement.
+- [x] Keep sample files: the hero and retained unused marquee still use them.
+- [x] Verify desktop/mobile interactions, route tests and preview errors.

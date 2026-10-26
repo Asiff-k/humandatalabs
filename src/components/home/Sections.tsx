@@ -7,6 +7,9 @@ import { features, site } from "@/content/site";
 import { statsBand } from "@/content/stats";
 import { Reveal, SectionHeader } from "@/components/site/Reveal";
 import { SampleCard } from "@/components/site/SampleCard";
+import { DomeShowcase } from "@/components/site/DomeShowcase";
+import { galleryItems } from "@/content/gallery";
+import { hasReferenceImagery } from "@/lib/gallery";
 import { serviceIllustrations, WorldMap } from "@/components/site/Illustrations";
 import { pill } from "@/components/site/pill";
 import { cn } from "@/lib/utils";
@@ -33,11 +36,12 @@ export function PovWall() {
   return (
     <section id="tasks" className={section}>
       <div className={wrap}>
-        <SectionHeader eyebrow="POV footage" title="Genuine tasks, recorded where they happen" subtitle="Example task types from the workplace categories we cover." />
-      </div>
-      <div className="mt-12 space-y-4">
-        <MarqueeRow items={samples.slice(0, 7)} />
-        <MarqueeRow items={samples.slice(7)} reverse />
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <p className="eyebrow">POV DATA</p>
+          {hasReferenceImagery(galleryItems) && <span className="inline-flex rounded-full border border-dashed border-teal-dark bg-surface px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-dark">REFERENCE IMAGERY</span>}
+        </div>
+        <SectionHeader title="First-person data, from every angle" subtitle="Head-mounted capture, hands at work, and the views physical AI learns from." />
+        <DomeShowcase />
       </div>
     </section>
   );
