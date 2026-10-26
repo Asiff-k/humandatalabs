@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Menu, MessageSquare, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { features } from "@/content/site";
 import { Logo } from "./Logo";
@@ -18,30 +18,40 @@ const links: { label: string; to: NavTo }[] = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const isHome = useRouterState({ select: (s) => s.location.pathname }) === "/";
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const on = () => setPastHero(window.scrollY > window.innerHeight - 80);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, []);
+  const dark = isHome && !pastHero;
   return (
     <header className="sticky top-4 z-50 px-4">
       <nav
         aria-label="Main"
-        className="glass mx-auto flex h-14 max-w-[960px] items-center justify-between gap-4 rounded-full border border-border pl-5 pr-2 shadow-soft"
+        className={cn("mx-auto flex h-14 max-w-[960px] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-colors duration-300", dark ? "glass-dark" : "glass border border-border shadow-soft")}
       >
         <Link to="/" aria-label="HumanData Labs home" className="shrink-0 rounded-full">
-          <Logo variant="light" className="h-7" />
+          <Logo variant={dark ? "dark" : "light"} className="h-7" />
         </Link>
         <ul className="hidden items-center gap-5 lg:flex">
           {links.map((l) => (
             <li key={l.label}>
-              <Link to={l.to} className="text-sm font-medium text-navy-700 transition-colors hover:text-teal-dark" activeProps={{ className: "text-teal-dark" }}>
+              <Link to={l.to} className={cn("text-sm font-medium transition-colors", dark ? "text-primary-foreground hover:text-teal" : "text-navy-700 hover:text-teal-dark")} activeProps={{ className: dark ? "text-teal" : "text-teal-dark" }}>
                 {l.label}
               </Link>
             </li>
           ))}
         </ul>
-        <Link to="/contact" className={pill({ size: "sm", className: "hidden lg:inline-flex" })}>
+        <Link to="/contact" className={pill({ variant: dark ? "light" : "primary", size: "sm", className: "hidden lg:inline-flex" })}>
           Talk to us <MessageSquare className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-accent lg:hidden"
+            className={cn("inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden", dark ? "text-primary-foreground hover:bg-primary-foreground/10" : "text-navy hover:bg-accent")}
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" />
