@@ -8,8 +8,6 @@ import { pill } from "./pill";
 import { cn } from "@/lib/utils";
 
 const DomeGallery = lazy(() => import("@/components/vendor/dome-gallery"));
-// Public uploads are indexed by Vite, avoiding expected 404 console noise before upload.
-const uploadedImages = import.meta.glob<string>("/public/media/dome/*.webp", { eager: true, query: "?url", import: "default" });
 
 function useMedia(query: string) {
   const [matches, setMatches] = useState(false);
@@ -48,12 +46,11 @@ export function DomeShowcase() {
     // Probe with Image after mount. Until each probe succeeds the usable SVG remains.
     const probes = galleryItems.map((item, index) => {
       const image = new Image();
-      const exists = Boolean(uploadedImages[`/public${item.src}`]);
       image.onload = () => {
-        if (!cancelled && exists) setItems((current) => current.map((entry, i) => i === index ? item : entry));
+        if (!cancelled) setItems((current) => current.map((entry, i) => i === index ? item : entry));
       };
       image.onerror = () => { /* The fallback is already installed. */ };
-      image.src = exists ? item.src : fallback[index]?.src ?? "";
+      image.src = item.src;
       return image;
     });
     return () => {
