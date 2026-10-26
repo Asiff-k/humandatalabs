@@ -103,7 +103,7 @@ export const vendorSchema = z.object({
   whatsapp: req("Please enter a WhatsApp number", 30),
   coverage: req("Please enter your country and cities of operation", 300),
   website: opt(255),
-  categories: z.array(z.string()).min(1, "Choose at least one workplace category"),
+  categories: z.array(z.string()).min(1, "Choose at least one category"),
   contributors: opt(50),
   phones: opt(500),
   permission: z.enum(["Yes", "No", "Some sites"], { errorMap: () => ({ message: "Please choose an option" }) }),
@@ -133,10 +133,10 @@ export function VendorForm() {
       {h.text("whatsapp", "WhatsApp number", { required: true, type: "tel" })}
       {h.text("coverage", "Country and cities of operation", { required: true })}
       {h.text("website", "Website or LinkedIn", { type: "url" })}
-      {h.chips("categories", "Workplace categories you can access", categoryNames, true)}
+      {h.chips("categories", "Categories you can access", categoryNames, true)}
       {h.text("contributors", "Number of active contributors")}
       {h.text("phones", "Smartphone models and counts")}
-      {h.select("permission", "Can you secure written filming permission?", ["Yes", "No", "Some sites"], true)}
+      {h.select("permission", "Can you secure filming permission (workplace or household)?", ["Yes", "No", "Some sites"], true)}
       {h.text("hours", "Estimated recording hours over 15 days")}
       {h.text("rate", "Expected rate per approved hour (USD)")}
       {h.text("sample", "Sample link (optional)", { type: "url" })}

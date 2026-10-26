@@ -12,7 +12,7 @@ export const Route = createFileRoute("/vendors")({
   head: () =>
     pageHead({
       title: "Apply as a vendor partner | HumanData Labs",
-      description: "Collection teams with genuine access to commercial and industrial workplaces can apply to partner with us on first-person POV collection.",
+      description: "Collection teams with genuine access to homes or commercial and industrial workplaces can apply to partner with us on first-person POV collection.",
       path: "/vendors",
     }),
   component: Vendors,
@@ -21,17 +21,17 @@ export const Route = createFileRoute("/vendors")({
 function Vendors() {
   return (
     <main>
-      <PageHero eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to commercial and industrial workplaces.">
+      <PageHero eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to homes or commercial and industrial workplaces.">
         <Link to="/vendors" hash="apply" className={pill({ size: "lg", className: "mt-8" })}>
           Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <NoGuarantee className="mt-6 max-w-xl" />
       </PageHero>
       <section className={pageSection}>
-        <SectionHeader eyebrow="Who we look for" title="Teams with real workplace access" />
+        <SectionHeader eyebrow="Who we look for" title="Teams with real site access" />
         <IconCards
           items={[
-            { icon: Building2, t: "Workplace access", d: "Teams with access to workplaces in our 14 commercial and industrial categories." },
+            { icon: Building2, t: "Site access", d: "Teams with access to homes or workplaces in our 15 categories." },
             { icon: FileSignature, t: "Written filming permission", d: "Ability to secure written permission from each site before recording." },
             { icon: Video, t: "Field or POV experience", d: "Experience with field data or POV recording is a plus, not a requirement." },
           ]}
@@ -56,7 +56,7 @@ function Vendors() {
         </div>
       </section>
       <section id="apply" className={`${pageSection} grid gap-10 lg:grid-cols-[1fr_1.5fr]`}>
-        <SectionHeader eyebrow="Apply" title="Vendor application" subtitle="Tell us about your team, coverage and workplace access." />
+        <SectionHeader eyebrow="Apply" title="Vendor application" subtitle="Tell us about your team, coverage and site access." />
         <div className={formCard}>
           <VendorForm />
         </div>

@@ -60,7 +60,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "HumanData Labs: Egocentric video datasets" },
-      { name: "description", content: "First-person video of genuine work in commercial and industrial workplaces for AI and robotics teams." },
+      { name: "description", content: "First-person video of genuine work in homes and in commercial and industrial workplaces for AI and robotics teams." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "HumanData Labs" },
       { name: "twitter:card", content: "summary_large_image" },

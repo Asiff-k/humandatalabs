@@ -50,8 +50,8 @@ export function PovWall() {
 const services = [
   {
     t: "Fresh commercial POV collection",
-    d: "New first-person recordings of workers performing genuine tasks in their normal workplace, captured with a head-mounted smartphone.",
-    b: ["Real commercial and industrial sites only", "Natural, purposeful tasks", "Hands and fingers clearly visible", "Workplace authorization and participant consent required", "Reviewed for quality before acceptance"],
+    d: "New first-person recordings of workers performing genuine tasks in their normal home or workplace, captured with a head-mounted smartphone.",
+    b: ["Real homes and real commercial and industrial sites", "Natural, purposeful tasks", "Hands and fingers clearly visible", "Household or workplace permission and participant consent required", "Reviewed for quality before acceptance"],
     art: 0,
     show: true,
   },
@@ -104,7 +104,7 @@ export function Environments() {
   return (
     <section id="environments" className={section}>
       <div className={wrap}>
-        <SectionHeader eyebrow="Environments" title="Environments we capture" subtitle="Commercial and industrial workplaces across 14 categories." />
+        <SectionHeader eyebrow="Environments" title="Environments we capture" subtitle="Homes, plus commercial and industrial workplaces, across 15 categories." />
         <div className="mt-12">
           <CategoryGrid />
         </div>

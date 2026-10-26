@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Home, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Factory, FileCheck2 } from "lucide-react";
 import { features } from "@/content/site";
 import { useEffect, useState } from "react";
@@ -23,7 +23,7 @@ function RotatingWord() {
 }
 
 const proofs = [
-  { icon: Factory, text: "Commercial and industrial workplaces only" },
+  { icon: Home, text: "Real homes and real workplaces" },
   { icon: BadgeCheck, text: "Verified partners, not anonymous crowds" },
   { icon: FileCheck2, text: "Consent and workplace permission on every recording" },
 ];
@@ -76,12 +76,12 @@ export function Hero() {
             <span className="h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
             EGOCENTRIC DATA FOR PHYSICAL AI
           </p>
-          <h1 className="mt-6 text-[42px] font-bold leading-[1.04] text-primary-foreground md:text-[72px]">Real hands. Real work. Real workplaces.</h1>
+          <h1 className="mt-6 text-[42px] font-bold leading-[1.04] text-primary-foreground md:text-[72px]">Real hands. Real work. Real life.</h1>
           <p className="mt-5 text-xl text-primary-foreground/80 md:text-2xl">
             Training data for <RotatingWord />, captured from the worker's point of view.
           </p>
           <p className="mt-5 text-lg text-primary-foreground/70">
-            We source, coordinate and quality-check first-person video of genuine work in commercial and industrial workplaces, through vetted partners across Asia, Africa and Latin America.
+            We source, coordinate and quality-check first-person video of genuine work in homes and in commercial and industrial workplaces, through vetted partners across Asia, Africa and Latin America.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/ai-teams" hash="inquiry" className={pill({ variant: "light", size: "lg" })}>

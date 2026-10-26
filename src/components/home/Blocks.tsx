@@ -11,12 +11,12 @@ import { cn } from "@/lib/utils";
 
 export const buyerSteps = [
   ["Tell us what you need", "Categories, volume and regions."],
-  ["We match qualified partners", "Vetted regional partners with access to the right workplaces."],
+  ["We match qualified partners", "Vetted regional partners with access to the right homes and workplaces."],
   ["Pilot collection and quality review", "A first batch so you can check footage before scaling."],
   ["Scaled delivery of reviewed footage", "Footage is reviewed before it reaches you."],
 ];
 export const vendorSteps = [
-  ["Apply", "Share your coverage, workforce and workplace access."],
+  ["Apply", "Share your coverage, workforce and site access."],
   ["Share relevant samples", "Show us footage that reflects your access and recording quality."],
   ["Qualification and pilot review", "We check samples, permissions and a pilot batch."],
   ["Onboarding and approved production", "Approved partners receive detailed requirements and start production."],
@@ -78,8 +78,9 @@ export const accepted = [
 ];
 export const notAccepted = [
   "Chest-mounted, handheld or third-person footage",
-  "Filming customers, sensitive documents, screens or restricted areas",
-  "Recording without written workplace permission and consent",
+  "Filming customers or anyone who has not consented",
+  "Documents, screens or restricted areas",
+  "Recording without the required permission and consent",
 ];
 
 export function StandardsCards() {
@@ -127,7 +128,6 @@ export function CategoryGrid() {
           </Reveal>
         ))}
       </ul>
-      <p className="mt-6 text-sm font-medium text-navy-700">We do not collect residential or household recordings.</p>
     </div>
   );
 }

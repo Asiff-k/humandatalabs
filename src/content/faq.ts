@@ -2,8 +2,8 @@ export type FaqItem = { q: string; a: string; audience: "buyer" | "vendor" | "al
 
 export const faq: FaqItem[] = [
   { q: "What is egocentric data?", a: "Video recorded from a person's own point of view, showing what they see and how their hands interact with objects while they work.", audience: "all", placeholder: false },
-  { q: "Do you record in homes?", a: "No. We focus on commercial and industrial workplaces.", audience: "all", placeholder: false },
-  { q: "Is filming done with permission?", a: "Yes. Every site needs workplace authorization and consent from people who appear.", audience: "all", placeholder: false },
+  { q: "Do you record in homes?", a: "Yes. Household recordings need permission from the household and consent from everyone who appears. We also record in commercial and industrial workplaces.", audience: "all", placeholder: false },
+  { q: "Is filming done with permission?", a: "Yes. Every home needs household permission, every workplace needs written workplace permission, plus and consent from people who appear.", audience: "all", placeholder: false },
   { q: "Can vendors apply from any country?", a: "We work across Asia, Africa, and Latin America. Eligibility depends on the project.", audience: "vendor", placeholder: false },
   { q: "Which phones can contributors use?", a: "Specific models are confirmed per project during onboarding.", audience: "vendor", placeholder: false },
   { q: "How are vendors paid?", a: "Payment is based on approved recording hours under a written agreement. Footage that fails quality review is not billable.", audience: "vendor", placeholder: false },

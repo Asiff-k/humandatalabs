@@ -50,7 +50,7 @@ export function VideoWall() {
   return (
     <section id="sample-footage" className="relative py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader eyebrow="Sample footage" title="Real work, seen through the worker's eyes" subtitle="Example first-person footage across the workplace categories we cover." />
+        <SectionHeader eyebrow="Sample footage" title="Real work, seen through the worker's eyes" subtitle="Example first-person footage across the home and workplace categories we cover." />
       </div>
       <div className="mt-12 space-y-5">
         <Row items={videos.slice(0, half)} />

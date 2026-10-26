@@ -1,11 +1,12 @@
 import {
-  Bath, Building2, Car, ChefHat, Hammer, Factory, Warehouse, ShoppingBag, SprayCan, Wheat, Hotel, Sprout, PartyPopper, Scissors,
+  Bath, Building2, Car, ChefHat, Hammer, Factory, Warehouse, ShoppingBag, SprayCan, Wheat, Hotel, Sprout, PartyPopper, Scissors, House,
   type LucideIcon,
 } from "lucide-react";
 
-export type Category = { name: string; icon: LucideIcon };
+export type Category = { name: string; icon: LucideIcon; tasks?: string };
 
 export const categories: Category[] = [
+  { name: "Homes and household tasks", icon: House, tasks: "cooking, dishwashing, laundry folding, cleaning, tidying" },
   { name: "Plumbing, HVAC and electrical", icon: Bath },
   { name: "Construction", icon: Building2 },
   { name: "Automotive services and repair", icon: Car },
