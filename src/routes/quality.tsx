@@ -25,16 +25,12 @@ const items = [
 function Quality() {
   return (
     <main>
-      <PageHero eyebrow="Quality and compliance" title="Quality and compliance" sub="Authentic work, never staged. Consent and workplace permission on every recording. Quality reviewed before delivery." />
-      <section className={`${pageSection} grid gap-5 md:grid-cols-2`}>
+      <PageHero eyebrow="Quality and compliance" title="Quality, checked." sub="Authentic work, never staged. Consent and workplace permission on every recording. Quality reviewed before delivery." />
+      <section className={`${pageSection} text-rows quality-rows`}>
         {items.map((x, i) => (
-          <Reveal key={x.t} delay={(i % 2) * 80} className="card-hover flex gap-6 rounded-3xl border border-border bg-card p-7 shadow-soft">
-            <div className="flex-1">
-              <p className="font-mono text-sm font-medium text-teal-dark">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="mt-3 text-xl font-semibold">{x.t}</h2>
-              <p className="mt-2 text-[15px] text-muted-foreground">{x.d}</p>
-            </div>
-            {serviceIllustrations[x.art]}
+          <Reveal key={x.t} delay={(i % 2) * 80} className="quality-row">
+              <h2 className="row-title">{x.t}</h2>
+              <p className="quality-description">{x.d}</p>
           </Reveal>
         ))}
       </section>

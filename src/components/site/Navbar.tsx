@@ -32,7 +32,7 @@ export function Navbar() {
     <header className="sticky top-4 z-50 px-4">
       <nav
         aria-label="Main"
-        className={cn("mx-auto flex h-14 max-w-[960px] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-colors duration-300", dark ? "glass-dark" : "glass border border-border shadow-soft")}
+        className={cn("mx-auto flex h-14 max-w-[960px] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-colors duration-300", dark ? "glass-dark" : "glass")}
       >
         <Link to="/" aria-label="HumanData Labs home" className="shrink-0 rounded-full">
           <Logo variant={dark ? "dark" : "light"} className="h-7" />
@@ -70,7 +70,7 @@ export function Navbar() {
             <ul className="mt-8 flex flex-col gap-1">
               {[...links, { label: "Talk to us", to: "/contact" as const }].map((l) => (
                 <li key={l.label}>
-                  <Link to={l.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-display text-2xl font-semibold text-navy">
+                  <Link to={l.to} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold text-navy">
                     {l.label}
                   </Link>
                 </li>

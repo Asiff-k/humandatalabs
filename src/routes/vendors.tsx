@@ -21,7 +21,7 @@ export const Route = createFileRoute("/vendors")({
 function Vendors() {
   return (
     <main>
-      <PageHero eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to commercial and industrial workplaces.">
+      <PageHero eyebrow="For collection vendors" title="Bring your team." sub="We work with collection teams that have genuine access to commercial and industrial workplaces.">
         <Link to="/vendors" hash="apply" className={pill({ size: "lg", className: "mt-8" })}>
           Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -44,7 +44,7 @@ function Vendors() {
         </div>
       </section>
       <section className={pageSection}>
-        <SectionHeader eyebrow="Process" title="From application to approved production" />
+        <SectionHeader eyebrow="Process" title="From access to approval" />
         <div className="mt-12">
           <Timeline steps={vendorSteps} />
         </div>

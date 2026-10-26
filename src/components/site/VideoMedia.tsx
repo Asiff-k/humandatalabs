@@ -49,7 +49,6 @@ export function VideoPlaceholder({ label, showPill = true, className }: { label:
   return (
     <div role="img" aria-label={`Placeholder preview for ${label}`} className={cn("relative h-full w-full overflow-hidden bg-media", className)}>
       <div className="media-grid absolute inset-0" />
-      <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full glow-teal" />
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-foreground/30 bg-primary-foreground/10">
           <Play className="ml-0.5 h-4 w-4 fill-primary-foreground text-primary-foreground" aria-hidden="true" />
@@ -89,7 +88,7 @@ export function HeroWall({ slug }: { slug: string }) {
       <div className="hero-mosaic absolute inset-0 overflow-hidden opacity-35" aria-hidden="true">
         <div className="hero-mosaic-track grid grid-cols-4 grid-rows-3 gap-4 p-4">
           {Array.from({ length: 12 }, (_, i) => (
-            <div key={i} className="hero-tile rounded-2xl" style={{ animationDelay: `${i * -0.7}s` }} />
+            <div key={i} className="hero-tile rounded-xl" style={{ animationDelay: `${i * -0.7}s` }} />
           ))}
         </div>
       </div>
