@@ -1,23 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/home/Hero";
-import { Contact, Faq, HowItWorks, Network, PartnerBand, SamplesWall, Services, SpecSheet, StatsBand } from "@/components/home/Sections";
-import { faq } from "@/content/faq";
+import { AudienceCards, Environments, FaqPreview, HowItWorks, PovWall, Regions, Standards, StatsBand, WhatWeDo, homeFaq } from "@/components/home/Sections";
+import { faqJsonLd } from "@/content/faq";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "HumanData Labs: Egocentric video datasets for robotics and AI",
+      title: "HumanData Labs: Egocentric data from real workplaces",
       description:
-        "First-person video of real people doing real work, captured by a vetted global network and checked by human QA. Datasets for robotics, embodied AI and video models.",
+        "First-person video of people doing genuine tasks in commercial and industrial workplaces, sourced through vetted partners across Asia, Africa and Latin America.",
       path: "/",
-      extraScripts: [
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-        },
-      ],
+      extraScripts: [faqJsonLd(homeFaq)],
     }),
   component: Index,
 });
@@ -26,15 +20,15 @@ function Index() {
   return (
     <main>
       <Hero />
-      <SamplesWall />
-      <Services />
+      <PovWall />
+      <WhatWeDo />
+      <Environments />
       <HowItWorks />
-      <SpecSheet />
-      <Network />
+      <Standards />
+      <Regions />
       <StatsBand />
-      <PartnerBand />
-      <Faq />
-      <Contact />
+      <AudienceCards />
+      <FaqPreview />
     </main>
   );
 }

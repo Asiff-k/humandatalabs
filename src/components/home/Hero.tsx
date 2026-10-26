@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Globe2, Home, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Factory, FileCheck2 } from "lucide-react";
+import { features } from "@/content/site";
 import { useEffect, useState } from "react";
 import { samples } from "@/content/samples";
 import { SampleMedia } from "@/components/site/SampleMedia";
 import { pill } from "@/components/site/pill";
 
-const words = ["Robotics", "Embodied AI", "Humanoids", "World Models", "Video Models"];
+const words = ["Robotics", "Physical AI", "Embodied AI", "Humanoids"];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
@@ -15,22 +16,22 @@ function RotatingWord() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="block text-teal-dark" aria-live="polite">
+    <span className="font-semibold text-teal-dark" aria-live="polite">
       <span key={words[i]} className="word-in highlight-underline">{words[i]}</span>
     </span>
   );
 }
 
 const proofs = [
-  { icon: Home, text: "Real tasks in real homes, kitchens, shops and workplaces" },
-  { icon: Globe2, text: "Contributors and capture vendors across multiple countries" },
-  { icon: ShieldCheck, text: "Human QA on every delivered hour" },
+  { icon: Factory, text: "Commercial and industrial workplaces only" },
+  { icon: BadgeCheck, text: "Verified partners, not anonymous crowds" },
+  { icon: FileCheck2, text: "Consent and workplace permission on every recording" },
 ];
 
 const chips = [
-  { label: "1080p · 30 fps", pos: "left-0 top-[14%]", line: "M150 70 L210 70" },
-  { label: "Hands in frame", pos: "right-0 top-[44%]", line: "" },
-  { label: "QA approved", pos: "left-2 bottom-[14%]", line: "" },
+  { label: "Head-mounted POV", pos: "left-0 top-[14%]" },
+  { label: "Hands in frame", pos: "right-0 top-[44%]" },
+  { label: "Quality reviewed", pos: "left-2 bottom-[14%]" },
 ];
 
 function PhoneVisual() {
@@ -66,22 +67,27 @@ export function Hero() {
     <section className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-16 md:pt-24 lg:grid-cols-[1.15fr_1fr]">
       <div className="pointer-events-none absolute -left-40 top-0 h-[420px] w-[420px] rounded-full glow-navy" />
       <div className="relative">
-        <p className="eyebrow">Egocentric video datasets</p>
-        <h1 className="mt-5 text-[40px] font-bold leading-[1.05] md:text-[68px]">
-          Real-world POV data for
-          <RotatingWord />
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          First-person video of real people doing real work, captured by a vetted global network and checked by human QA before it reaches your model.
+        <p className="eyebrow">Egocentric data for physical AI</p>
+        <h1 className="mt-5 text-[40px] font-bold leading-[1.05] md:text-[68px]">Real hands. Real work. Real workplaces.</h1>
+        <p className="mt-5 text-xl text-navy md:text-2xl">
+          Training data for <RotatingWord />, captured from the worker's point of view.
+        </p>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+          We source, coordinate and quality-check first-person video of people doing genuine tasks in commercial and industrial workplaces, through vetted regional partners across Asia, Africa and Latin America.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" className={pill({ size: "lg" })}>
-            Book a call <Phone className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <Link to="/partners" className={pill({ variant: "secondary", size: "lg" })}>
-            Become a capture partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Link to="/ai-teams" hash="inquiry" className={pill({ size: "lg" })}>
+            Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link to="/vendors" className={pill({ variant: "secondary", size: "lg" })}>
+            Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
+        {features.datasetLicensing && (
+          <Link to="/dataset-licensing" className="mt-4 inline-block text-sm font-medium text-teal-dark underline-offset-4 hover:underline">
+            Own POV footage? Submit it for licensing review
+          </Link>
+        )}
         <ul className="mt-10 space-y-3">
           {proofs.map((p) => (
             <li key={p.text} className="flex items-center gap-3 text-[15px] text-navy-700">
