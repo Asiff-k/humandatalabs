@@ -7,6 +7,7 @@ import { FaqList, NoGuarantee, StandardsCards, Timeline, vendorSteps } from "@/c
 import { faq } from "@/content/faq";
 import { pill } from "@/components/site/pill";
 import { pageHead } from "@/lib/seo";
+import { pageImages } from "@/content/images";
 
 export const Route = createFileRoute("/vendors")({
   head: () =>
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/vendors")({
 function Vendors() {
   return (
     <main>
-      <PageHero eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to homes or commercial and industrial workplaces.">
+      <PageHero image={pageImages["page-vendors"]} eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to homes or commercial and industrial workplaces.">
         <Link to="/vendors" hash="apply" className={pill({ size: "lg", className: "mt-8" })}>
           Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { BridgeArt } from "./Illustrations";
+import { SitePhoto } from "./SitePhoto";
+import type { SiteImage } from "@/content/images";
 
-export function PageHero({ eyebrow, title, sub, children }: { eyebrow: string; title: string; sub?: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, sub, children, image }: { eyebrow: string; title: string; sub?: string; children?: ReactNode; image?: SiteImage }) {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-12 pt-16 md:pt-24 lg:grid-cols-[1.2fr_1fr]">
       <div>
@@ -10,7 +12,7 @@ export function PageHero({ eyebrow, title, sub, children }: { eyebrow: string; t
         {sub && <p className="mt-6 max-w-xl text-lg text-muted-foreground">{sub}</p>}
         {children}
       </div>
-      <BridgeArt className="w-full" />
+      {image ? <SitePhoto image={image} priority /> : <BridgeArt className="w-full" />}
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { PageHero, pageSection } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { serviceIllustrations } from "@/components/site/Illustrations";
 import { pageHead } from "@/lib/seo";
+import { pageImages } from "@/content/images";
 
 export const Route = createFileRoute("/quality")({
   head: () =>
@@ -26,7 +27,7 @@ const items = [
 function Quality() {
   return (
     <main>
-      <PageHero eyebrow="Quality and compliance" title="Quality and compliance" sub="Authentic work, never staged. Consent and household or workplace permission on every recording. Quality reviewed before delivery." />
+      <PageHero image={pageImages["page-quality"]} eyebrow="Quality and compliance" title="Quality and compliance" sub="Authentic work, never staged. Consent and household or workplace permission on every recording. Quality reviewed before delivery." />
       <section className={`${pageSection} grid gap-5 md:grid-cols-2`}>
         {items.map((x, i) => (
           <Reveal key={x.t} delay={(i % 2) * 80} className="card-hover flex gap-6 rounded-3xl border border-border bg-card p-7 shadow-soft">

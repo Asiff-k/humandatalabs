@@ -7,6 +7,7 @@ import { Timeline } from "@/components/home/Blocks";
 import { features } from "@/content/site";
 import { pill } from "@/components/site/pill";
 import { pageHead } from "@/lib/seo";
+import { pageImages } from "@/content/images";
 
 export const Route = createFileRoute("/dataset-licensing")({
   beforeLoad: () => {
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/dataset-licensing")({
 function Licensing() {
   return (
     <main>
-      <PageHero eyebrow="For dataset owners" title="License your existing POV footage" sub="We review previously recorded first-person footage for non-exclusive commercial licensing.">
+      <PageHero image={pageImages["page-licensing"]} eyebrow="For dataset owners" title="License your existing POV footage" sub="We review previously recorded first-person footage for non-exclusive commercial licensing.">
         <Link to="/dataset-licensing" hash="submit" className={pill({ size: "lg", className: "mt-8" })}>
           Submit a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
