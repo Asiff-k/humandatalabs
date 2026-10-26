@@ -145,7 +145,7 @@ export function Regions() {
     <section id="regions" className={section}>
       <div className={cn(wrap, "grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]")}>
         <div>
-          <SectionHeader eyebrow="Regions" title="Regional partners, global delivery" subtitle={`We are based in Bangladesh and work with partners across Asia, Africa, and Latin America. Eligibility varies by project.`} />
+          <SectionHeader eyebrow="Regions" title="Regional partners, global delivery" subtitle={site.regionsLine} />
         </div>
         <Reveal className="relative">
           <WorldMap className="relative w-full" />

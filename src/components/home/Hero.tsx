@@ -74,14 +74,14 @@ export function Hero() {
         <div className="max-w-[640px]">
           <p className="glass-dark inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary-foreground/90 sm:text-[11px]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-            Built in Bangladesh · Egocentric data for physical AI
+            EGOCENTRIC DATA FOR PHYSICAL AI
           </p>
           <h1 className="mt-6 text-[42px] font-bold leading-[1.04] text-primary-foreground md:text-[72px]">Real hands. Real work. Real workplaces.</h1>
           <p className="mt-5 text-xl text-primary-foreground/80 md:text-2xl">
             Training data for <RotatingWord />, captured from the worker's point of view.
           </p>
           <p className="mt-5 text-lg text-primary-foreground/70">
-            A Bangladeshi team that sources, coordinates and quality-checks first-person video of genuine work in commercial and industrial workplaces, through vetted partners across Asia, Africa and Latin America.
+            We source, coordinate and quality-check first-person video of genuine work in commercial and industrial workplaces, through vetted partners across Asia, Africa and Latin America.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/ai-teams" hash="inquiry" className={pill({ variant: "light", size: "lg" })}>

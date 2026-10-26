@@ -1,6 +1,7 @@
 import { AlertTriangle } from "lucide-react";
+import { PlaceholderPill } from "./Placeholder";
 
-export type LegalSection = { h: string; p: string[] };
+export type LegalSection = { h: string; p: string[]; placeholder?: boolean };
 
 export function LegalPage({ title, updated, sections }: { title: string; updated: string; sections: LegalSection[] }) {
   return (
@@ -22,6 +23,7 @@ export function LegalPage({ title, updated, sections }: { title: string; updated
       {sections.map((s, i) => (
         <section key={s.h} id={`s${i + 1}`} className="mt-12">
           <h2 className="text-2xl font-semibold">{i + 1}. {s.h}</h2>
+          <PlaceholderPill show={s.placeholder === true} className="mt-3" />
           {s.p.map((t) => <p key={t.slice(0, 30)} className="mt-4 leading-relaxed text-navy-700">{t}</p>)}
         </section>
       ))}

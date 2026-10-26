@@ -7,11 +7,12 @@ export const features = {
 
 export const site = {
   name: "HumanData Labs",
-  tagline: "Based in Bangladesh. Working with partners across Asia, Africa, and Latin America.",
+  tagline: "Working with partners across Asia, Africa, and Latin America.",
   description:
     "Egocentric (first-person) video of people doing genuine work in commercial and industrial workplaces, sourced through vetted regional partners for AI and robotics teams.",
   email: { value: "hello@yourdomain.com", placeholder: true },
-  whatsapp: { value: "+880 0000 000000", placeholder: true },
+  whatsapp: { value: "+00 0000 000000", placeholder: true },
+  legalEntity: { value: "[Registered company name and address]", placeholder: true },
   noGuarantee: "Applying does not guarantee project allocation. Work is assigned after qualification and approval.",
   onboardingNote: "Detailed technical requirements are provided to approved partners during onboarding.",
   regionsLine: "We work with partners across Asia, Africa, and Latin America. Eligibility varies by project.",
@@ -23,5 +24,4 @@ export const organizationJsonLd = {
   name: site.name,
   description: site.description,
   logo: "/brand/favicon-512.png",
-  address: { "@type": "PostalAddress", addressCountry: "BD" },
 };

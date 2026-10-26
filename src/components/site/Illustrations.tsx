@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { hub as hubLL, regions } from "@/content/regions";
+import { regionConnections, regions } from "@/content/regions";
 import { WORLD_COLS, worldRows } from "@/content/world-dots";
 
 const N = "var(--navy)";
@@ -85,16 +85,15 @@ export function BridgeArt({ className }: { className?: string }) {
   );
 }
 
-/** Dotted world map with region glows, nodes and arcs to the Bangladesh hub. */
+/** Dotted world map with region glows, nodes and peer-to-peer region arcs. */
 export function WorldMap({ className }: { className?: string }) {
   const cell = 10;
   const rows = worldRows.slice(0, 35);
   const w = WORLD_COLS * cell;
   const h = rows.length * cell;
   const project = ([lon, lat]: [number, number]) => ({ x: ((lon + 180) / 4) * cell, y: ((80 - lat) / 3.9) * cell });
-  const hub = project(hubLL);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label="World map highlighting partner regions in Asia, Africa and Latin America, connected to our hub in Bangladesh">
+    <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label="World map connecting partner regions in Asia, Africa and Latin America">
       <defs>
         <radialGradient id="region-glow">
           <stop offset="0%" stopColor="var(--teal)" stopOpacity="0.35" />
@@ -110,22 +109,27 @@ export function WorldMap({ className }: { className?: string }) {
           [...r].map((c, i) => (c === "1" ? <circle key={`${i}-${j}`} cx={i * cell + 5} cy={j * cell + 5} r={2.2} /> : null)),
         )}
       </g>
+      {regionConnections.map((connection) => {
+        const from = regions.find((r) => r.name === connection.from)?.nodes[0];
+        const to = regions.find((r) => r.name === connection.to)?.nodes[0];
+        if (!from || !to) return null;
+        const p = project(from);
+        const q = project(to);
+        const mx = (p.x + q.x) / 2;
+        const my = Math.min(p.y, q.y) - 50;
+        return <path key={`${connection.from}-${connection.to}`} d={`M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}`} fill="none" stroke={TD} strokeWidth="1.2" strokeDasharray="3 5" className="flow-line" />;
+      })}
       {regions.flatMap((r, ri) =>
         r.nodes.map((n, ni) => {
           const p = project(n);
-          const mx = (p.x + hub.x) / 2;
-          const my = Math.min(p.y, hub.y) - 50;
           return (
             <g key={`${r.name}-${ni}`}>
-              <path d={`M${p.x} ${p.y} Q${mx} ${my} ${hub.x} ${hub.y}`} fill="none" stroke={TD} strokeWidth="1.2" strokeDasharray="3 5" className="flow-line" />
               <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" className="pulse-node" style={{ animationDelay: `${(ri * 3 + ni) * 220}ms` }} />
               <circle cx={p.x} cy={p.y} r="4.5" fill={T} stroke={TD} strokeWidth="1" />
             </g>
           );
         }),
       )}
-      <circle cx={hub.x} cy={hub.y} r="16" fill={N} opacity="0.1" className="pulse-node" />
-      <circle cx={hub.x} cy={hub.y} r="7" fill={N} stroke={T} strokeWidth="2" />
     </svg>
   );
 }
