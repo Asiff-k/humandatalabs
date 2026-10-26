@@ -8,6 +8,8 @@ import { pill } from "./pill";
 import { cn } from "@/lib/utils";
 
 const DomeGallery = lazy(() => import("@/components/vendor/DomeGallery"));
+// Public uploads are indexed by Vite, avoiding expected 404 console noise before upload.
+const uploadedImages = import.meta.glob<string>("/public/media/dome/*.webp", { eager: true, query: "?url", import: "default" });
 
 function useMedia(query: string) {
   const [matches, setMatches] = useState(false);
@@ -46,11 +48,12 @@ export function DomeShowcase() {
     // Probe with Image after mount. Until each probe succeeds the usable SVG remains.
     const probes = galleryItems.map((item, index) => {
       const image = new Image();
+      const exists = Boolean(uploadedImages[`/public${item.src}`]);
       image.onload = () => {
-        if (!cancelled) setItems((current) => current.map((entry, i) => i === index ? item : entry));
+        if (!cancelled && exists) setItems((current) => current.map((entry, i) => i === index ? item : entry));
       };
       image.onerror = () => { /* The fallback is already installed. */ };
-      image.src = item.src;
+      image.src = exists ? item.src : fallback[index]?.src ?? "";
       return image;
     });
     return () => {
@@ -127,8 +130,8 @@ export function DomeShowcase() {
       ) : (
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {(items.length ? items : galleryItems).map((item, index) => (
-            <Button key={galleryItems[index]?.src} variant="ghost" className="gallery-tile h-auto min-w-0 flex-col gap-0 overflow-hidden whitespace-normal rounded-2xl border border-border bg-card p-0 text-left shadow-soft" onClick={() => setOpened(item)} aria-label={`Open ${item.alt}`}>
-              {items.length ? <img src={item.src} alt={item.alt} loading="lazy" className="aspect-square w-full object-cover" /> : <div className="aspect-square w-full bg-media" />}
+            <Button key={galleryItems[index]?.src} variant="ghost" className="gallery-tile h-auto min-w-0 flex-col justify-start gap-0 overflow-hidden whitespace-normal rounded-2xl border border-border bg-card p-0 text-left shadow-soft" onClick={() => setOpened(item)} aria-label={`Open ${item.alt}`}>
+              {items.length ? <img src={item.src} alt={item.alt} loading="lazy" className="aspect-square w-full shrink-0 object-cover" /> : <div className="aspect-square w-full shrink-0 bg-media" />}
               <span className="w-full px-3 py-3 text-xs font-normal leading-relaxed text-muted-foreground">{item.alt}</span>
             </Button>
           ))}
