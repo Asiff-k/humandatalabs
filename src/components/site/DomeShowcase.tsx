@@ -7,9 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { pill } from "./pill";
 import { cn } from "@/lib/utils";
 
-const DomeGallery = lazy(() => import("@/components/vendor/DomeGallery"));
-// Public uploads are indexed by Vite, avoiding expected 404 console noise before upload.
-const uploadedImages = import.meta.glob<string>("/public/media/dome/*.webp", { eager: true, query: "?url", import: "default" });
+const DomeGallery = lazy(() => import("@/components/vendor/dome-gallery"));
 
 function useMedia(query: string) {
   const [matches, setMatches] = useState(false);
@@ -48,12 +46,11 @@ export function DomeShowcase() {
     // Probe with Image after mount. Until each probe succeeds the usable SVG remains.
     const probes = galleryItems.map((item, index) => {
       const image = new Image();
-      const exists = Boolean(uploadedImages[`/public${item.src}`]);
       image.onload = () => {
-        if (!cancelled && exists) setItems((current) => current.map((entry, i) => i === index ? item : entry));
+        if (!cancelled) setItems((current) => current.map((entry, i) => i === index ? item : entry));
       };
       image.onerror = () => { /* The fallback is already installed. */ };
-      image.src = exists ? item.src : fallback[index]?.src ?? "";
+      image.src = item.src;
       return image;
     });
     return () => {
@@ -110,14 +107,14 @@ export function DomeShowcase() {
               <Suspense fallback={<div className="dome-loading" role="status">Loading gallery</div>}>
                 <DomeGallery
                   images={items.map(i => ({ src: i.src, full: i.src, alt: i.alt }))}
-                  label="Workplace POV footage on a 3D dome. Arrow keys turn it, Enter opens the image in front, Escape closes it."
+                  label="First-person data imagery on a 3D dome. Arrow keys turn it, Enter opens the image in front, Escape closes it."
                   fit={0.6}
                   grayscale={false}
                   overlayBlurColor="#F7F9FC"
                   imageBorderRadius="14px"
                   openedImageBorderRadius="20px"
-                  openedImageWidth="min(90vw, 960px)"
-                  openedImageHeight="min(80vh, 560px)"
+                  openedImageWidth="min(88vw, 880px)"
+                  openedImageHeight="min(70vh, 560px)"
                   dragDampening={2}
                   maxVerticalRotationDeg={35}
                   segments={20}
