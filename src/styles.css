@@ -40,6 +40,9 @@
   --color-teal: var(--teal);
   --color-teal-dark: var(--teal-dark);
   --color-surface: var(--surface);
+  --color-hero-deep: var(--hero-deep);
+  --color-card-dark: var(--card-dark);
+  --color-rec: var(--rec);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -62,6 +65,9 @@
   --teal: oklch(0.814 0.15 176.3);
   --teal-dark: oklch(0.626 0.115 176.6);
   --surface: oklch(1 0 0);
+  --hero-deep: #000f26;
+  --card-dark: #0b1730;
+  --rec: oklch(0.63 0.23 27);
 
   --background: oklch(0.981 0.005 258.3);
   --foreground: var(--navy-700);
@@ -177,6 +183,11 @@
   background: color-mix(in oklab, var(--surface) 80%, transparent);
   backdrop-filter: blur(14px);
 }
+@utility glass-dark {
+  background: color-mix(in oklab, white 8%, transparent);
+  border: 1px solid color-mix(in oklab, white 12%, transparent);
+  backdrop-filter: blur(14px);
+}
 @utility card-hover {
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   &:hover {
@@ -220,7 +231,20 @@
 .pulse-node { animation: node-pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .flow-line { animation: dash 2s linear infinite; }
 
+.hero-dark { background: linear-gradient(180deg, var(--hero-deep) 0%, var(--navy) 100%); }
+.hero-overlay { background: linear-gradient(90deg, rgba(0,15,38,0.95) 0%, rgba(0,15,38,0.75) 45%, rgba(0,15,38,0.35) 100%); }
+.hero-scanlines { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px); }
+.hero-grain { opacity: 0.06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.hero-mosaic-track { width: 130%; height: 130%; animation: mosaic-pan 40s ease-in-out infinite alternate; }
+.hero-tile { background: linear-gradient(135deg, var(--navy-700), oklch(0.4 0.09 220) 60%, var(--teal-dark)); }
+@keyframes mosaic-pan { from { transform: translate(0,0); } to { transform: translate(-18%, -14%); } }
+.rec-dot { animation: node-pulse 1.4s ease-in-out infinite; }
+.motion-reduce-only { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-mosaic-track, .rec-dot { animation: none !important; }
+  .motion-safe-only { display: none; }
+  .motion-reduce-only { display: block; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
   .reveal.is-visible, .word-in, .marquee-track, .pulse-node, .flow-line { animation: none !important; }

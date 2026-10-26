@@ -11,6 +11,8 @@ export const pill = cva(
           "bg-surface text-navy border border-navy hover:bg-accent",
         onDark:
           "bg-teal text-navy hover:brightness-105 shadow-soft",
+        light: "bg-primary-foreground text-navy shadow-soft hover:bg-accent",
+        outlineLight: "border border-primary-foreground/70 text-primary-foreground hover:bg-primary-foreground/10",
         ghost: "text-navy hover:text-teal-dark",
       },
       size: {

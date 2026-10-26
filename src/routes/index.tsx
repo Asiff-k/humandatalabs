@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/home/Hero";
-import { AudienceCards, Environments, FaqPreview, HowItWorks, PovWall, Regions, Standards, StatsBand, WhatWeDo, homeFaq } from "@/components/home/Sections";
+import { VideoWall } from "@/components/home/VideoWall";
+import { AudienceCards, Environments, FaqPreview, HowItWorks, PovWall, Regions, Standards, WhatWeDo, homeFaq } from "@/components/home/Sections";
 import { faqJsonLd } from "@/content/faq";
 import { pageHead } from "@/lib/seo";
 
@@ -20,13 +21,13 @@ function Index() {
   return (
     <main>
       <Hero />
-      <PovWall />
+      <VideoWall />
       <WhatWeDo />
       <Environments />
+      <PovWall />
       <HowItWorks />
       <Standards />
       <Regions />
-      <StatsBand />
       <AudienceCards />
       <FaqPreview />
     </main>
