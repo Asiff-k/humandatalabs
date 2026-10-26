@@ -6,5 +6,5 @@
 - [x] Align final vendor filename and opened-image dimensions, then reverify.
 - [x] Connect all 13 uploaded reference images, including the final three, and verify the dome and mobile grid.
 - [x] Dark cinematic video hero, dark nav over hero, sample footage wall from videos.ts (awaiting real clips in public/media/video).
-- [ ] Always show the dome, remove alternate view controls, preserve lazy mounting and add mobile scroll-safe sizing.
-- [ ] Verify mobile outside-dome swipes, desktop drag/open/Escape, reduced motion and page checks.
+- [x] Always show the dome, remove alternate view controls, preserve lazy mounting and add mobile scroll-safe sizing.
+- [x] Verify mobile outside-dome swipes, desktop drag/open/Escape, reduced motion and page checks.
