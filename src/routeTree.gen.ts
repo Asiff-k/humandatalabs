@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiTeamsRouteImport } from './routes/ai-teams'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CreditsRouteImport } from './routes/credits'
 import { Route as DatasetLicensingRouteImport } from './routes/dataset-licensing'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PartnersRouteImport } from './routes/partners'
@@ -41,6 +42,11 @@ const AiTeamsRoute = AiTeamsRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreditsRoute = CreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DatasetLicensingRoute = DatasetLicensingRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/ai-teams': typeof AiTeamsRoute
   '/contact': typeof ContactRoute
+  '/credits': typeof CreditsRoute
   '/dataset-licensing': typeof DatasetLicensingRoute
   '/faq': typeof FaqRoute
   '/partners': typeof PartnersRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/ai-teams': typeof AiTeamsRoute
   '/contact': typeof ContactRoute
+  '/credits': typeof CreditsRoute
   '/dataset-licensing': typeof DatasetLicensingRoute
   '/faq': typeof FaqRoute
   '/partners': typeof PartnersRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ai-teams': typeof AiTeamsRoute
   '/contact': typeof ContactRoute
+  '/credits': typeof CreditsRoute
   '/dataset-licensing': typeof DatasetLicensingRoute
   '/faq': typeof FaqRoute
   '/partners': typeof PartnersRoute
@@ -142,6 +151,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-teams'
     | '/contact'
+    | '/credits'
     | '/dataset-licensing'
     | '/faq'
     | '/partners'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-teams'
     | '/contact'
+    | '/credits'
     | '/dataset-licensing'
     | '/faq'
     | '/partners'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-teams'
     | '/contact'
+    | '/credits'
     | '/dataset-licensing'
     | '/faq'
     | '/partners'
@@ -188,6 +200,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AiTeamsRoute: typeof AiTeamsRoute
   ContactRoute: typeof ContactRoute
+  CreditsRoute: typeof CreditsRoute
   DatasetLicensingRoute: typeof DatasetLicensingRoute
   FaqRoute: typeof FaqRoute
   PartnersRoute: typeof PartnersRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/credits': {
+      id: '/credits'
+      path: '/credits'
+      fullPath: '/credits'
+      preLoaderRoute: typeof CreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dataset-licensing': {
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AiTeamsRoute: AiTeamsRoute,
   ContactRoute: ContactRoute,
+  CreditsRoute: CreditsRoute,
   DatasetLicensingRoute: DatasetLicensingRoute,
   FaqRoute: FaqRoute,
   PartnersRoute: PartnersRoute,
