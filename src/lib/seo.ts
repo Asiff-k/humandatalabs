@@ -42,4 +42,5 @@ export const publicRoutes = [
   "/contact",
   "/privacy",
   "/terms",
+  "/credits",
 ];

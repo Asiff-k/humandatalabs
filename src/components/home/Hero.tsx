@@ -49,7 +49,7 @@ function PhoneVisual() {
       <div className="absolute left-1/2 top-1/2 h-[460px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-[40px] border-[6px] border-hero-deep bg-hero-deep p-1 shadow-lift ring-1 ring-primary-foreground/15">
         <div className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-hero-deep" />
         <div className="h-full w-full overflow-hidden rounded-[32px]">
-          <VideoClip slug={heroPhone.slug} label={`POV clip: ${heroPhone.task}`} />
+          <VideoClip slug={heroPhone.slug} label={`POV clip: ${heroPhone.task}`} placeholder={heroPhone.placeholder} />
         </div>
       </div>
       {chips.map((c) => (

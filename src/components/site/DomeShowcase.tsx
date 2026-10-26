@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { galleryItems, type GalleryItem } from "@/content/gallery";
-import { mountDomeAfterLoad, galleryPlaceholder, hasReferenceImagery } from "@/lib/gallery";
+import { mountDomeAfterLoad, galleryPlaceholder } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
+import { Link } from "@tanstack/react-router";
 
 const DomeGallery = lazy(() => import("@/components/vendor/dome-gallery"));
 
@@ -26,7 +27,6 @@ export function DomeShowcase() {
   const [mounted, setMounted] = useState(false);
   const [inView, setInView] = useState(false);
   const slot = useRef<HTMLDivElement>(null);
-  const reference = hasReferenceImagery(galleryItems);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,7 +117,7 @@ export function DomeShowcase() {
         <ul className="sr-only">{galleryItems.map(item => <li key={item.src}>{item.alt}</li>)}</ul>
       </div>
       <p className="mt-6 font-mono text-xs leading-relaxed text-muted-foreground">Drag in any direction to explore. Click an image to open it.</p>
-      {reference && <p className="mt-5 text-sm text-muted-foreground">Reference imagery for layout only. Replaced with HumanData Labs footage before launch.</p>}
+      <p className="mt-5 text-sm text-muted-foreground">Photos by Unsplash and Pexels contributors. <Link to="/credits" className="text-teal-dark hover:underline">Credits</Link></p>
     </>
   );
 }

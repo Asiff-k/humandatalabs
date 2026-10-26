@@ -4,7 +4,7 @@ import { features, site } from "@/content/site";
 import { Logo } from "./Logo";
 import { PlaceholderPill } from "./Placeholder";
 
-type To = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq" | "/contact" | "/privacy" | "/terms";
+type To = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq" | "/contact" | "/privacy" | "/terms" | "/credits";
 const cols: { title: string; links: { label: string; to: To }[] }[] = [
   {
     title: "Work with us",
@@ -22,7 +22,7 @@ const cols: { title: string; links: { label: string; to: To }[] }[] = [
       { label: "Contact", to: "/contact" },
     ],
   },
-  { title: "Legal", links: [{ label: "Privacy", to: "/privacy" }, { label: "Terms", to: "/terms" }] },
+  { title: "Legal", links: [{ label: "Privacy", to: "/privacy" }, { label: "Terms", to: "/terms" }, { label: "Credits", to: "/credits" }] },
 ];
 
 export function Footer() {

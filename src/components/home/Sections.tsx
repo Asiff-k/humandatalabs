@@ -8,8 +8,8 @@ import { statsBand } from "@/content/stats";
 import { Reveal, SectionHeader } from "@/components/site/Reveal";
 import { SampleCard } from "@/components/site/SampleCard";
 import { DomeShowcase } from "@/components/site/DomeShowcase";
-import { galleryItems } from "@/content/gallery";
-import { hasReferenceImagery } from "@/lib/gallery";
+import { pageImages } from "@/content/images";
+import { SitePhoto } from "@/components/site/SitePhoto";
 import { serviceIllustrations, WorldMap } from "@/components/site/Illustrations";
 import { pill } from "@/components/site/pill";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,6 @@ export function PovWall() {
       <div className={wrap}>
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <p className="eyebrow">POV DATA</p>
-          {hasReferenceImagery(galleryItems) && <span className="inline-flex rounded-full border border-dashed border-teal-dark bg-surface px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-dark">REFERENCE IMAGERY</span>}
         </div>
         <SectionHeader title="First-person data, from every angle" subtitle="Head-mounted capture, hands at work, and the views physical AI learns from." />
         <DomeShowcase />
@@ -53,6 +52,7 @@ const services = [
     d: "New first-person recordings of workers performing genuine tasks in their normal home or workplace, captured with a head-mounted smartphone.",
     b: ["Real homes and real commercial and industrial sites", "Natural, purposeful tasks", "Hands and fingers clearly visible", "Household or workplace permission and participant consent required", "Reviewed for quality before acceptance"],
     art: 0,
+    image: pageImages["service-collection"],
     show: true,
   },
   {
@@ -60,6 +60,7 @@ const services = [
     d: "We review previously recorded first-person footage for non-exclusive commercial licensing.",
     b: ["Verified origin, consent and right to license onward", "Category and quality review before any offer", "Kept fully separate from fresh collection, never presented as newly recorded"],
     art: 5,
+    image: pageImages["service-licensing"],
     show: features.datasetLicensing,
   },
   {
@@ -67,6 +68,7 @@ const services = [
     d: "We qualify and coordinate regional collection partners so you work with one accountable team.",
     b: ["Vendor qualification and onboarding", "Site permission and consent checks", "Collection coordination and quality control", "Delivery of reviewed footage"],
     art: 1,
+    image: pageImages["service-operations"],
     show: true,
   },
 ].filter((s) => s.show);
@@ -79,6 +81,7 @@ export function WhatWeDo() {
         <div className={cn("mt-12 grid gap-5", services.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2")}>
           {services.map((s, i) => (
             <Reveal key={s.t} delay={i * 80} className="card-hover flex flex-col rounded-3xl border border-border bg-card p-7 shadow-soft">
+              <SitePhoto image={s.image} className="mb-5" />
               <div className="flex items-start justify-between gap-4">
                 <p className="font-mono text-sm font-medium text-teal-dark">{String(i + 1).padStart(2, "0")}</p>
                 {serviceIllustrations[s.art]}

@@ -34,14 +34,15 @@ export function useReducedMotion() {
 function useViewportPlayback(ref: React.RefObject<HTMLVideoElement | null>, enabled: boolean, observe = true) {
   useEffect(() => {
     const v = ref.current;
-    if (!v || !enabled) return;
+    if (!v) return;
+    if (!enabled) { v.pause(); return; }
     let inView = !observe;
     const sync = () => (inView && !document.hidden ? v.play().catch(() => {}) : v.pause());
     const io = observe ? new IntersectionObserver(([e]) => { inView = !!e?.isIntersecting; sync(); }, { threshold: 0.25 }) : null;
     io?.observe(v);
     document.addEventListener("visibilitychange", sync);
     if (!observe) sync();
-    return () => { io?.disconnect(); document.removeEventListener("visibilitychange", sync); };
+    return () => { io?.disconnect(); document.removeEventListener("visibilitychange", sync); v.pause(); };
   }, [ref, enabled, observe]);
 }
 
@@ -61,13 +62,13 @@ export function VideoPlaceholder({ label, showPill = true, className }: { label:
 }
 
 /** Card / phone clip: preload none, poster, webm then mp4, viewport-gated playback. */
-export function VideoClip({ slug, label, className }: { slug: string; label: string; className?: string }) {
+export function VideoClip({ slug, label, className, placeholder = true }: { slug: string; label: string; className?: string; placeholder?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const p = videoPath(slug);
   const exists = useImageExists(p.poster);
   const reduce = useReducedMotion();
   useViewportPlayback(ref, exists === true && !reduce);
-  if (exists !== true) return <VideoPlaceholder label={label} showPill={exists === false} className={className} />;
+  if (exists !== true) return <VideoPlaceholder label={label} showPill={placeholder && exists === false} className={className} />;
   if (reduce) return <img src={p.poster} alt={label} loading="lazy" className={cn("h-full w-full object-cover", className)} />;
   return (
     <video ref={ref} className={cn("h-full w-full object-cover", className)} poster={p.poster} muted loop playsInline preload="none" aria-label={label}>
