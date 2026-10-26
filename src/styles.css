@@ -514,3 +514,24 @@ button:active, a:active { transform: translateY(1px); }
  #inquiry .section-header, #apply .section-header { min-width: 0; }
  #inquiry .section-title { font-size: 36px; }
 }
+/* The supply heading sits on the same axis as its proof rows. */
+@media (min-width: 1101px) {
+ .supply-story { display: block; position: relative; padding-left: calc(5vw + 31.5%); }
+ .supply-axis { width: 100%; position: sticky; top: 90px; z-index: 2; background: var(--background); padding-bottom: 32px; margin-bottom: 48px; }
+ .supply-axis .section-title { font-size: clamp(40px,4.2vw,80px); }
+ .supply-rows { margin-left: 0; }
+}
+.task-input { flex: 0 1 auto; width: min(100%, calc(var(--task-width, 24) * 1ch)); }
+.task-input-wrap { justify-content: flex-start; }
+.task-input-wrap[data-long="true"] .task-input { width: 100%; }
+@media (min-width: 768px) and (max-width: 1023px) {
+ .stage-fields { grid-template-columns: 42% 58%; }
+ .stage-clause { padding-inline: 24px; }
+ .stage-clause h2 { font-size: 32px; }
+ .stage-clause .stage-clause-vendor-3 { font-size: 28px; }
+}
+@media (max-width: 767px) {
+ .stage-clause h2 { font-size: 32px; }
+ .stage-clause .stage-clause-vendor-3 { font-size: 28px; }
+ .task-input { width: auto; max-width: calc(100% - 6px); }
+}

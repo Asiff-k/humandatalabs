@@ -20,7 +20,7 @@ const services = [
 ];
 export function WhatWeDo() {
   return <section id="what-we-do" className="editorial-section supply-story site-wrap">
-    <div className="supply-axis"><Reveal><h2 className="section-title">How we supply<br />the data</h2></Reveal></div>
+    <div className="supply-axis"><Reveal><h2 className="section-title">How we supply the data</h2></Reveal></div>
     <div className="supply-rows">{services.filter(row => row.show).map(row => <article key={row.title} className={`supply-row supply-${row.slug}`}><Reveal className="supply-copy"><h3>{row.title}</h3><p>{row.text}</p></Reveal><Reveal delay={80} className="supply-picture"><Poster slug={row.slug} /></Reveal></article>)}</div>
   </section>;
 }

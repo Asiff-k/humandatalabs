@@ -15,8 +15,8 @@ export function TaskCheck() {
     <div className="site-wrap">
       <h2 className="sr-only">Check whether we capture your task</h2>
       <Reveal>
-        <div className="task-input-wrap" data-ui>
-          <input ref={input} aria-label="Describe a task you need captured" value={task} onChange={event => setTask(event.target.value)} className="task-input" />
+        <div className="task-input-wrap" data-ui data-long={task.length > 27}>
+          <input ref={input} aria-label="Describe a task you need captured" value={task} onChange={event => setTask(event.target.value)} className="task-input" size={Math.max(1, task.length)} />
           <span className="task-caret" aria-hidden="true" />
         </div>
       </Reveal>
