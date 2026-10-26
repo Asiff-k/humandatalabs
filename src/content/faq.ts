@@ -1,34 +1,18 @@
-export type FaqItem = { q: string; a: string; placeholder: boolean };
+export type FaqItem = { q: string; a: string; audience: "buyer" | "vendor" | "all"; placeholder: boolean };
 
 export const faq: FaqItem[] = [
-  {
-    q: "What kind of data do you collect?",
-    a: "First-person video of people doing real tasks: cooking, cleaning, repairs, picking, packing and more. Footage is captured on head or chest mounted smartphones to your spec.",
-    placeholder: false,
-  },
-  {
-    q: "Which countries can you capture in?",
-    a: "Our contributor and vendor network spans multiple countries across Asia, Africa and Latin America. Share your target regions and we will confirm coverage before scoping.",
-    placeholder: true,
-  },
-  {
-    q: "Can you capture a specific task or environment?",
-    a: "Yes. Most projects are custom. We source the environments and workers your brief needs, then write task scripts contributors can follow consistently.",
-    placeholder: false,
-  },
-  {
-    q: "How do you check quality?",
-    a: "A human reviewer checks every clip for framing, blur, hands in frame, task completion and privacy. Only approved clips count toward delivered hours.",
-    placeholder: false,
-  },
-  {
-    q: "How do contributors give consent?",
-    a: "Every contributor signs an informed consent form that explains how their footage will be used for AI training. Consent records are kept for every delivered clip.",
-    placeholder: false,
-  },
-  {
-    q: "How fast can a pilot start?",
-    a: "A paid pilot batch typically starts within [X] days of a signed brief, depending on region and task complexity.",
-    placeholder: true,
-  },
-];
+  { q: "What is egocentric data?", a: "Video recorded from a person's own point of view, showing what they see and how their hands interact with objects while they work.", audience: "all", placeholder: false },
+  { q: "Do you record in homes?", a: "No. We focus on commercial and industrial workplaces.", audience: "all", placeholder: false },
+  { q: "Is filming done with permission?", a: "Yes. Every site needs workplace authorization and consent from people who appear.", audience: "all", placeholder: false },
+  { q: "Can vendors apply from any country?", a: "We work across Asia, Africa, and Latin America. Eligibility depends on the project.", audience: "vendor", placeholder: false },
+  { q: "Which phones can contributors use?", a: "Specific models are confirmed per project during onboarding.", audience: "vendor", placeholder: false },
+  { q: "How are vendors paid?", a: "Payment is based on approved recording hours under a written agreement. Footage that fails quality review is not billable.", audience: "vendor", placeholder: false },
+  { q: "Do you accept existing footage?", a: "Yes, through our dataset licensing review, if origin, consent, and licensing rights can be verified.", audience: "all", placeholder: false },
+  { q: "Does applying guarantee work? ", a: "No. Allocation follows qualification, sample review, and approval.", audience: "vendor", placeholder: false },
+].map((f) => ({ ...f, q: f.q.trim() })) as FaqItem[];
+
+export const faqJsonLd = (items: FaqItem[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});

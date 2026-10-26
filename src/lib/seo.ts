@@ -1,4 +1,4 @@
-import { organizationJsonLd } from "@/content/site";
+import { features, organizationJsonLd } from "../content/site";
 
 export function pageHead({
   title,
@@ -32,4 +32,14 @@ export function pageHead({
   };
 }
 
-export const publicRoutes = ["/", "/samples", "/partners", "/about", "/privacy", "/terms"];
+export const publicRoutes = [
+  "/",
+  "/ai-teams",
+  "/vendors",
+  ...(features.datasetLicensing ? ["/dataset-licensing"] : []),
+  "/quality",
+  "/faq",
+  "/contact",
+  "/privacy",
+  "/terms",
+];
