@@ -24,8 +24,8 @@ export function Cursor() {
     let visible = false, frame = 0, last = 0;
     const checkLabel = () => {
       const element = document.elementFromPoint(targetX, targetY)?.closest<HTMLElement>("[data-cursor]");
-      const label = element?.dataset.cursor ?? "";
-      el.dataset.labelled = String(Boolean(label));
+      const label = element?.dataset["cursor"] ?? "";
+      el.dataset["labelled"] = String(Boolean(label));
       const text = el.querySelector("span");
       if (text) text.textContent = label;
     };
@@ -48,12 +48,12 @@ export function Cursor() {
         last = 0;
         frame = requestAnimationFrame(animate);
       }
-      el.dataset.visible = "true";
+      el.dataset["visible"] = "true";
       checkLabel();
     };
     const hide = () => {
       visible = false;
-      el.dataset.visible = "false";
+      el.dataset["visible"] = "false";
       cancelAnimationFrame(frame);
     };
     window.addEventListener("pointermove", move, { passive: true });

@@ -18,3 +18,4 @@
 - Preserve the portfolio dome vendor module byte-for-byte and lazy-load it after mount through DomeShowcase, so the exact interaction logic remains isolated from initial rendering.
 - Gallery reference status is derived from content clearance flags and missing media is replaced after mounted Image probes, so uploads and clearance changes require content updates only.
 - Mount the mouse-only cursor once in the root layout and use data-cursor labels, so pointer behavior stays consistent across pages.
+- Keep strict TypeScript enabled but disable noUncheckedIndexedAccess and noPropertyAccessFromIndexSignature for compatibility with the immutable upstream dome module, which cannot receive local type corrections.
