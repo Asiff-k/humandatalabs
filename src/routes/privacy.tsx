@@ -4,20 +4,21 @@ import { site } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageHead({ title: "Privacy policy | HumanData Labs", description: "How HumanData Labs collects, uses and protects personal data from website forms and contributor footage.", path: "/privacy" }),
+  head: () => pageHead({ title: "Privacy policy | HumanData Labs", description: "How HumanData Labs handles personal data from buyer inquiries, vendor applications, dataset submissions and recorded footage.", path: "/privacy" }),
   component: () => (
     <LegalPage
       title="Privacy policy"
       updated="[DATE]"
       sections={[
-        { h: "Who we are", p: ["HumanData Labs (\"we\", \"us\") collects and delivers egocentric video datasets. This policy explains how we handle personal data on this website and in our capture programs."] },
-        { h: "Data we collect via forms", p: ["Contact form: name, work email, company, project description, estimated volume and referral source.", "Partner application: organization or name, contact person, email, WhatsApp number, country, team size, devices, environments and experience."] },
-        { h: "How we use it", p: ["We use form data to reply to your request, scope projects, evaluate partner applications and manage our relationship with you. We do not sell form data."] },
-        { h: "Contributor footage", p: ["Footage is recorded only after informed, documented consent. Contributors are told how footage will be used for AI training. Faces of bystanders, documents and other sensitive details are reviewed during QA and removed or excluded where required.", "Consent records are stored alongside each delivered clip so buyers can audit provenance."] },
-        { h: "Sharing and processors", p: ["We share data with service providers that help us operate (hosting, email, storage) under contracts that protect your data. Datasets are delivered to buyers under written agreements."] },
-        { h: "Retention", p: ["We keep form data for as long as needed for the purpose it was collected, then delete or anonymize it. Retention periods for footage are set per project agreement."] },
-        { h: "Your rights", p: ["Depending on where you live, you may have the right to access, correct, delete or restrict use of your personal data, and to withdraw consent."] },
-        { h: "Contact for requests", p: [`Send privacy requests to ${site.email.value}. We will respond within the time required by applicable law.`] },
+        { h: "Who we are", p: ["HumanData Labs (\"we\", \"us\") is a data collection operations team based in Bangladesh. We source, coordinate and quality-check first-person video recorded in commercial and industrial workplaces. This policy explains how we handle personal data on this website and in our collection work."] },
+        { h: "Buyer inquiry form", p: ["When you request a dataset we collect your name, company, email, use case, categories, volume, preferred regions, timeline and message. We use this to reply and scope your request."] },
+        { h: "Vendor application form", p: ["When you apply as a vendor partner we collect your team name, contact person and role, email, WhatsApp number, areas of operation, website, workplace categories, contributor numbers, device details, permission capability, experience, estimated hours, expected rate and sample links. We use this to assess qualification. Applying does not guarantee project allocation."] },
+        { h: "Dataset licensing submission", p: ["When you submit existing footage for review we collect owner and contact details, email, categories and hours, recording country, clip details, camera position, consent and rights status, asking price and sample links. We use this to review the footage and verify origin, consent and rights."] },
+        { h: "Footage handling", p: ["Footage is recorded only with written workplace permission and consent from people who appear. Customers, sensitive documents, screens and restricted areas must not be filmed. Footage is reviewed before delivery, and footage that fails review is not accepted.", "Licensed existing footage is kept separate from fresh collection and is never presented as newly recorded."] },
+        { h: "Sharing", p: ["We share data with service providers that help us operate, under contracts that protect it. Footage is shared with buyers under written agreements. We do not sell form data."] },
+        { h: "Retention", p: ["We keep form data for as long as needed for the purpose it was collected, then delete or anonymize it. Retention of footage and consent records is set in project agreements."] },
+        { h: "Your rights", p: ["Depending on where you live, you may have the right to access, correct or delete your personal data, or to withdraw consent."] },
+        { h: "Contact for requests", p: [`Send privacy requests to ${site.email.value}.`] },
       ]}
     />
   ),

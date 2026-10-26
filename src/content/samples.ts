@@ -1,66 +1,29 @@
-export type SampleCategory =
-  | "Kitchen"
-  | "Home"
-  | "Retail"
-  | "Warehouse"
-  | "Factory"
-  | "Workshop"
-  | "Food service";
-
-export const sampleCategories: SampleCategory[] = [
-  "Kitchen",
-  "Home",
-  "Retail",
-  "Warehouse",
-  "Factory",
-  "Workshop",
-  "Food service",
-];
+import { Box, Brush, Car, ChefHat, Cog, Droplets, Flame, Package, Plug, ShoppingBasket, Sofa, Utensils, Wrench, type LucideIcon } from "lucide-react";
 
 export type Sample = {
   id: string;
   task: string;
-  category: SampleCategory;
-  icon: string;
-  location: string;
-  environment: string;
-  duration: string;
+  category: string;
+  icon: LucideIcon;
   src?: string;
   poster?: string;
   placeholder: boolean;
 };
 
-const s = (
-  id: string,
-  task: string,
-  category: SampleCategory,
-  icon: string,
-  location: string,
-  environment: string,
-  duration: string,
-): Sample => ({ id, task, category, icon, location, environment, duration, placeholder: true });
+const s = (id: string, task: string, category: string, icon: LucideIcon): Sample => ({ id, task, category, icon, placeholder: true });
 
 export const samples: Sample[] = [
-  s("HD-0001", "Kitchen prep", "Kitchen", "chef-hat", "City, Country", "Home kitchen", "00:00:30"),
-  s("HD-0002", "Laundry folding", "Home", "shirt", "City, Country", "Apartment bedroom", "00:00:30"),
-  s("HD-0003", "Warehouse picking", "Warehouse", "package", "City, Country", "Fulfillment warehouse", "00:00:30"),
-  s("HD-0004", "Shelf restocking", "Retail", "shopping-basket", "City, Country", "Convenience store", "00:00:30"),
-  s("HD-0005", "Garment sewing", "Factory", "scissors", "City, Country", "Garment factory floor", "00:00:30"),
-  s("HD-0006", "Street food cooking", "Food service", "flame", "City, Country", "Street food stall", "00:00:30"),
-  s("HD-0007", "Home cleaning", "Home", "sparkles", "City, Country", "Family home", "00:00:30"),
-  s("HD-0008", "Motorbike repair", "Workshop", "wrench", "City, Country", "Repair workshop", "00:00:30"),
-  s("HD-0009", "Packaging line", "Factory", "box", "City, Country", "Packaging facility", "00:00:30"),
-  s("HD-0010", "Grocery checkout", "Retail", "scan-barcode", "City, Country", "Grocery store", "00:00:30"),
-  s("HD-0011", "Tool use (workshop)", "Workshop", "hammer", "City, Country", "Wood workshop", "00:00:30"),
-  s("HD-0012", "Dishwashing", "Kitchen", "utensils", "City, Country", "Restaurant kitchen", "00:00:30"),
+  s("t1", "Pipe fitting", "Plumbing and HVAC", Wrench),
+  s("t2", "Wiring outlets", "Electrical", Plug),
+  s("t3", "Tire service", "Automotive services", Car),
+  s("t4", "Oil change", "Automotive services", Droplets),
+  s("t5", "Food preparation", "Commercial kitchens", ChefHat),
+  s("t6", "Dishwashing", "Commercial kitchens", Utensils),
+  s("t7", "Shelf restocking", "Retail and commerce", ShoppingBasket),
+  s("t8", "Order picking", "Warehousing and logistics", Package),
+  s("t9", "Palletizing", "Warehousing and logistics", Box),
+  s("t10", "Machine tending", "Manufacturing", Cog),
+  s("t11", "Welding", "Fabrication", Flame),
+  s("t12", "Furniture assembly", "Carpentry and woodworking", Sofa),
+  s("t13", "Floor cleaning", "Commercial cleaning", Brush),
 ];
-
-export const sampleSpec = {
-  captureMethod: "Head-mounted smartphone",
-  perspective: "First-person (egocentric)",
-  resolution: "1920 x 1080",
-  frameRate: "30 fps",
-  codec: "H.264 MP4",
-  audio: "Removed",
-  handsVisible: "Yes",
-};

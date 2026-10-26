@@ -1,16 +1,8 @@
 import { useEffect, useRef } from "react";
-import {
-  Box, ChefHat, Flame, Hammer, Package, Play, ScanBarcode, Scissors, Shirt, ShoppingBasket, Sparkles, Utensils, Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Play } from "lucide-react";
 import type { Sample } from "@/content/samples";
 import { PlaceholderPill } from "./Placeholder";
 import { cn } from "@/lib/utils";
-
-const icons: Record<string, LucideIcon> = {
-  "chef-hat": ChefHat, shirt: Shirt, package: Package, "shopping-basket": ShoppingBasket, scissors: Scissors,
-  flame: Flame, sparkles: Sparkles, wrench: Wrench, box: Box, "scan-barcode": ScanBarcode, hammer: Hammer, utensils: Utensils,
-};
 
 export function SampleMedia({ sample, className, showPill = true }: { sample: Sample; className?: string; showPill?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -40,7 +32,7 @@ export function SampleMedia({ sample, className, showPill = true }: { sample: Sa
       />
     );
   }
-  const Icon = icons[sample.icon] ?? Play;
+  const Icon = sample.icon;
   return (
     <div role="img" aria-label={`Placeholder preview for ${sample.task}`} className={cn("relative h-full w-full overflow-hidden bg-media", className)}>
       <div className="media-grid absolute inset-0" />

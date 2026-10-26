@@ -11,11 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiTeamsRouteImport } from './routes/ai-teams'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DatasetLicensingRouteImport } from './routes/dataset-licensing'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as QualityRouteImport } from './routes/quality'
 import { Route as SamplesRouteImport } from './routes/samples'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VendorsRouteImport } from './routes/vendors'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,6 +33,26 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiTeamsRoute = AiTeamsRouteImport.update({
+  id: '/ai-teams',
+  path: '/ai-teams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatasetLicensingRoute = DatasetLicensingRouteImport.update({
+  id: '/dataset-licensing',
+  path: '/dataset-licensing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
@@ -35,6 +61,11 @@ const PartnersRoute = PartnersRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityRoute = QualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SamplesRoute = SamplesRouteImport.update({
@@ -52,73 +83,120 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VendorsRoute = VendorsRouteImport.update({
+  id: '/vendors',
+  path: '/vendors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-teams': typeof AiTeamsRoute
+  '/contact': typeof ContactRoute
+  '/dataset-licensing': typeof DatasetLicensingRoute
+  '/faq': typeof FaqRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
+  '/quality': typeof QualityRoute
   '/samples': typeof SamplesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/vendors': typeof VendorsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-teams': typeof AiTeamsRoute
+  '/contact': typeof ContactRoute
+  '/dataset-licensing': typeof DatasetLicensingRoute
+  '/faq': typeof FaqRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
+  '/quality': typeof QualityRoute
   '/samples': typeof SamplesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/vendors': typeof VendorsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-teams': typeof AiTeamsRoute
+  '/contact': typeof ContactRoute
+  '/dataset-licensing': typeof DatasetLicensingRoute
+  '/faq': typeof FaqRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
+  '/quality': typeof QualityRoute
   '/samples': typeof SamplesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/vendors': typeof VendorsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-teams'
+    | '/contact'
+    | '/dataset-licensing'
+    | '/faq'
     | '/partners'
     | '/privacy'
+    | '/quality'
     | '/samples'
     | '/sitemap.xml'
     | '/terms'
+    | '/vendors'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/ai-teams'
+    | '/contact'
+    | '/dataset-licensing'
+    | '/faq'
     | '/partners'
     | '/privacy'
+    | '/quality'
     | '/samples'
     | '/sitemap.xml'
     | '/terms'
+    | '/vendors'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/ai-teams'
+    | '/contact'
+    | '/dataset-licensing'
+    | '/faq'
     | '/partners'
     | '/privacy'
+    | '/quality'
     | '/samples'
     | '/sitemap.xml'
     | '/terms'
+    | '/vendors'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AiTeamsRoute: typeof AiTeamsRoute
+  ContactRoute: typeof ContactRoute
+  DatasetLicensingRoute: typeof DatasetLicensingRoute
+  FaqRoute: typeof FaqRoute
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
+  QualityRoute: typeof QualityRoute
   SamplesRoute: typeof SamplesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  VendorsRoute: typeof VendorsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,6 +215,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-teams': {
+      id: '/ai-teams'
+      path: '/ai-teams'
+      fullPath: '/ai-teams'
+      preLoaderRoute: typeof AiTeamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dataset-licensing': {
+      id: '/dataset-licensing'
+      path: '/dataset-licensing'
+      fullPath: '/dataset-licensing'
+      preLoaderRoute: typeof DatasetLicensingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partners': {
       id: '/partners'
       path: '/partners'
@@ -149,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality': {
+      id: '/quality'
+      path: '/quality'
+      fullPath: '/quality'
+      preLoaderRoute: typeof QualityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/samples': {
@@ -172,17 +285,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vendors': {
+      id: '/vendors'
+      path: '/vendors'
+      fullPath: '/vendors'
+      preLoaderRoute: typeof VendorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AiTeamsRoute: AiTeamsRoute,
+  ContactRoute: ContactRoute,
+  DatasetLicensingRoute: DatasetLicensingRoute,
+  FaqRoute: FaqRoute,
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
+  QualityRoute: QualityRoute,
   SamplesRoute: SamplesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  VendorsRoute: VendorsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

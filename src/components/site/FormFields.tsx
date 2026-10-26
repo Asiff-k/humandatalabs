@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Check, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const inputCls =
@@ -33,6 +34,65 @@ export function Field({
         </p>
       )}
     </div>
+  );
+}
+
+export function ChipGroup({
+  legend,
+  options,
+  value,
+  onChange,
+  required,
+  error,
+  className,
+}: {
+  legend: string;
+  options: string[];
+  value: string[];
+  onChange: (v: string[]) => void;
+  required?: boolean;
+  error?: string | undefined;
+  className?: string;
+}) {
+  return (
+    <fieldset className={className}>
+      <legend className="mb-2 text-sm font-medium text-navy">
+        {legend}
+        {required && <span className="text-teal-dark"> *</span>}
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const on = value.includes(o);
+          return (
+            <button
+              type="button"
+              key={o}
+              aria-pressed={on}
+              onClick={() => onChange(on ? value.filter((v) => v !== o) : [...value, o])}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-left text-sm font-medium transition-colors",
+                on ? "border-teal-dark bg-accent text-navy" : "border-border bg-surface text-navy-700 hover:border-teal-dark",
+              )}
+            >
+              {on && <Check className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />} {o}
+            </button>
+          );
+        })}
+      </div>
+      {error && <p className="mt-2 text-sm text-destructive" role="alert">{error}</p>}
+    </fieldset>
+  );
+}
+
+export function PrivacyNote() {
+  return (
+    <p className="mt-3 text-sm text-muted-foreground">
+      By submitting, you agree to our{" "}
+      <Link to="/privacy" className="font-medium text-teal-dark underline-offset-2 hover:underline">
+        Privacy Policy
+      </Link>
+      .
+    </p>
   );
 }
 

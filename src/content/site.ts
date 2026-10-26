@@ -1,25 +1,20 @@
 export type Placeholder<T> = T & { placeholder: boolean };
 
+export const features = {
+  /** Dataset licensing path. Set false to hide the route, nav link, home card and footer link. */
+  datasetLicensing: true,
+};
+
 export const site = {
   name: "HumanData Labs",
+  tagline: "Based in Bangladesh. Working with partners across Asia, Africa, and Latin America.",
   description:
-    "Egocentric (first-person) video datasets for robotics, embodied AI and video model teams. Captured by a vetted global network, checked by human QA.",
+    "Egocentric (first-person) video of people doing genuine work in commercial and industrial workplaces, sourced through vetted regional partners for AI and robotics teams.",
   email: { value: "hello@yourdomain.com", placeholder: true },
-  linkedin: { value: "https://www.linkedin.com/", placeholder: true },
-  replyTime: { value: "[X] BUSINESS DAY", placeholder: true },
-  pilotTurnaround: { value: "[X] days", placeholder: true },
-  story: {
-    placeholder: true,
-    paragraphs: [
-      "HumanData Labs started with a simple observation: models that act in the physical world learn best from people doing real work in real places. Most available video is staged, third-person, or scraped without consent.",
-      "We built a network of contributors and capture vendors who record everyday tasks from a first-person view, and a QA process that checks every hour before it is delivered. Replace this paragraph with the founding story.",
-    ],
-  },
-  team: [
-    { initials: "AB", name: "Founder name", role: "Co-founder, CEO", placeholder: true },
-    { initials: "CD", name: "Founder name", role: "Co-founder, Operations", placeholder: true },
-    { initials: "EF", name: "Team member", role: "Head of QA", placeholder: true },
-  ],
+  whatsapp: { value: "+880 0000 000000", placeholder: true },
+  noGuarantee: "Applying does not guarantee project allocation. Work is assigned after qualification and approval.",
+  onboardingNote: "Detailed technical requirements are provided to approved partners during onboarding.",
+  regionsLine: "We work with partners across Asia, Africa, and Latin America. Eligibility varies by project.",
 };
 
 export const organizationJsonLd = {
@@ -28,5 +23,5 @@ export const organizationJsonLd = {
   name: site.name,
   description: site.description,
   logo: "/brand/favicon-512.png",
-  email: site.email.value,
+  address: { "@type": "PostalAddress", addressCountry: "BD" },
 };
