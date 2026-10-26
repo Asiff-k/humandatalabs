@@ -89,7 +89,7 @@ export function DomeShowcase() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => () => { document.body.classList.remove("dg-scroll-lock"); }, [view]);
+  useEffect(() => () => { document.body.classList.remove("dg-scroll-lock"); }, []);
 
   return (
     <>
