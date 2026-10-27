@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
-import { hub, regions } from "@/content/regions";
-import { WORLD_COLS, worldRows } from "@/content/world-dots";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { regions } from "@/content/regions";
+import { worldRows } from "@/content/world-dots";
+import { arcPoint, mapArcs, mapHub, projectMap, seededDots } from "@/lib/map-motion";
 
 const N = "var(--navy)";
 const T = "var(--teal)";
@@ -85,55 +86,131 @@ export function BridgeArt({ className }: { className?: string }) {
   );
 }
 
-/** Dotted world map with region glows, nodes and arcs from the hub to each region node. */
-export function WorldMap({ className }: { className?: string }) {
-  const cell = 10;
-  const rows = worldRows.slice(0, 35);
-  const w = WORLD_COLS * cell;
-  const h = rows.length * cell;
-  const project = ([lon, lat]: [number, number]) => ({ x: ((lon + 180) / 4) * cell, y: ((80 - lat) / 3.9) * cell });
-  const hubPoint = project(hub);
-  const arcTargets = regions.flatMap((r) => r.nodes.map((n) => ({ key: `${r.name}-${n[0]}-${n[1]}`, node: n })));
+const landDots = worldRows.slice(0, 35).flatMap((row, j) => [...row].flatMap((c, i) => c === "1" ? [{ x: i * 10 + 5, y: j * 10 + 5 }] : []));
+const twinkleDots = seededDots(40, landDots.length);
+
+export function WorldMap({ className, activeRegion, onRegionChange }: {
+  className?: string; activeRegion: string | null; onRegionChange: (name: string | null) => void;
+}) {
+  const clock = useRef(0);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 767px)");
+    const update = () => setMobile(query.matches);
+    update(); query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const [running, setRunning] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  const selected = regions.find((r) => r.name === activeRegion);
+  useEffect(() => {
+    const el = wrapper.current, svg = svgRef.current;
+    if (!el || !svg) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false, frame = 0, last = 0, elapsed = clock.current;
+    const paths = Array.from(svg.querySelectorAll<SVGPathElement>(".map-arc"));
+    const packets = Array.from(svg.querySelectorAll<SVGCircleElement>(".map-packet"));
+    const arrivals = Array.from(svg.querySelectorAll<SVGCircleElement>(".map-arrival"));
+    const sonar = Array.from(svg.querySelectorAll<SVGCircleElement>(".map-sonar"));
+    const twinkles = Array.from(svg.querySelectorAll<SVGCircleElement>(".map-twinkle"));
+    const lengths = paths.map((path) => path.getTotalLength());
+    const draw = () => {
+      paths.forEach((path, i) => {
+        const progress = Math.max(0, Math.min(1, (elapsed - i * .18) / .7));
+        const highlighted = activeRegion === mapArcs[i]?.region;
+        if (progress < 1) {
+          path.style.strokeDasharray = `${lengths[i]} ${lengths[i]}`;
+          path.style.strokeDashoffset = `${lengths[i] * (1 - progress)}`;
+        } else {
+          path.style.strokeDasharray = highlighted ? "none" : "3 5";
+          path.style.strokeDashoffset = `${-elapsed * 12}`;
+        }
+      });
+      mapArcs.forEach((arc, i) => {
+        const start = i * .18 + .7;
+        let ripple = 0;
+        for (let j = 0; j < 3; j++) {
+          const age = elapsed - start - j * 1.4;
+          const packet = packets[i * 3 + j];
+          if (!packet) continue;
+          const phase = ((age % 4.2) + 4.2) % 4.2;
+          const point = arcPoint(arc, phase / 4.2);
+          packet.setAttribute("cx", String(point.x)); packet.setAttribute("cy", String(point.y));
+          packet.style.opacity = age < 0 ? "0" : "0.85";
+          if (age >= 4.2 && phase < .8) ripple = Math.max(ripple, 1 - phase / .8);
+        }
+        const ring = arrivals[i];
+        if (ring) { ring.setAttribute("r", String(9 + (1 - ripple) * 13)); ring.style.opacity = String(ripple * .65); }
+      });
+      sonar.forEach((ring, i) => {
+        const phase = ((elapsed + i * 2.4) % 4.8) / 4.8;
+        ring.setAttribute("r", String(12 + phase * 25)); ring.style.opacity = String((1 - phase) * .35);
+      });
+      twinkles.forEach((dot, i) => { dot.style.opacity = String(.06 + .22 * (.5 + .5 * Math.sin(elapsed * (.45 + i % 5 * .08) + i * 2.3))); });
+    };
+    const tick = (now: number) => {
+      elapsed += Math.min((now - last) / 1000, .05); last = now; clock.current = elapsed; draw();
+      frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame); frame = 0;
+      const enabled = visible && !document.hidden && !media.matches;
+      setRunning(enabled); setReduced(media.matches);
+      if (media.matches) paths.forEach((path) => { path.style.strokeDasharray = ""; path.style.strokeDashoffset = "0"; });
+      if (enabled) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    };
+    const io = new IntersectionObserver(([entry]) => { visible = Boolean(entry?.isIntersecting); sync(); });
+    io.observe(el); sync();
+    document.addEventListener("visibilitychange", sync); media.addEventListener("change", sync);
+    return () => { cancelAnimationFrame(frame); io.disconnect(); document.removeEventListener("visibilitychange", sync); media.removeEventListener("change", sync); };
+  }, [activeRegion]);
+  useEffect(() => {
+    const outside = (e: PointerEvent) => {
+      const target = e.target;
+      if (target instanceof Element && !wrapper.current?.contains(target) && !target.closest(".region-card")) onRegionChange(null);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [onRegionChange]);
+  const toggle = (name: string) => onRegionChange(activeRegion === name ? null : name);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label="World map connecting partner regions in Asia, Africa and Latin America">
-      <defs>
-        <radialGradient id="region-glow">
-          <stop offset="0%" stopColor="var(--teal)" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="var(--teal)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {regions.map((r) => {
-        const c = project(r.center);
-        return <circle key={r.name} cx={c.x} cy={c.y} r={r.r} fill="url(#region-glow)" />;
-      })}
-      <g fill="var(--navy)" opacity="0.16">
-        {rows.flatMap((r, j) =>
-          [...r].map((c, i) => (c === "1" ? <circle key={`${i}-${j}`} cx={i * cell + 5} cy={j * cell + 5} r={2.2} /> : null)),
-        )}
-      </g>
-      {arcTargets.map((target, i) => {
-        const q = project(target.node);
-        const mx = (hubPoint.x + q.x) / 2;
-        const my = (hubPoint.y + q.y) / 2;
-        const lift = Math.max(18, 0.22 * Math.hypot(q.x - hubPoint.x, q.y - hubPoint.y));
-        const cy = Math.max(6, my - lift);
-        return <path key={target.key} d={`M${hubPoint.x} ${hubPoint.y} Q${mx} ${cy} ${q.x} ${q.y}`} fill="none" stroke={TD} strokeWidth="1.2" strokeDasharray="3 5" className="flow-line" style={{ animationDelay: `${i * 120}ms` }} />;
-      })}
-      {regions.flatMap((r, ri) =>
-        r.nodes.map((n, ni) => {
-          const p = project(n);
-          return (
-            <g key={`${r.name}-${ni}`}>
-              <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" className="pulse-node" style={{ animationDelay: `${(ri * 3 + ni) * 220}ms` }} />
+    <div ref={wrapper} className={className}>
+      <svg ref={svgRef} viewBox={mobile ? "150 60 660 275" : "0 0 900 350"} className="world-map" data-running={running} data-reduced={reduced} role="group" aria-label="World map connecting partner regions in Asia, Africa and Latin America">
+        <defs>
+          <radialGradient id="region-glow"><stop offset="0%" stopColor="var(--teal)" stopOpacity="0.35" /><stop offset="100%" stopColor="var(--teal)" stopOpacity="0" /></radialGradient>
+          <filter id="packet-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2" /></filter>
+        </defs>
+        {regions.map((r) => { const c = projectMap(r.center); return <circle key={r.name} cx={c.x} cy={c.y} r={r.r} fill="url(#region-glow)" className="map-glow" data-active={activeRegion === r.name} />; })}
+        <g fill={N}>{landDots.map((dot, i) => <circle key={i} cx={dot.x} cy={dot.y} r="2.2" opacity="0.16" className={twinkleDots.has(i) ? "map-twinkle" : undefined} />)}</g>
+        {mapArcs.map((arc, i) => (
+          <g key={arc.key} className="map-connection" data-dimmed={Boolean(activeRegion && activeRegion !== arc.region)}>
+            <path d={arc.d} className="map-arc" fill="none" stroke={TD} strokeWidth={activeRegion === arc.region ? 2 : 1.2} strokeDasharray={activeRegion === arc.region ? undefined : "3 5"} />
+            {[0, 1, 2].map((j) => <circle key={j} className="map-packet" cx={mapHub.x} cy={mapHub.y} r="2.6" fill={T} stroke={T} strokeWidth="2" />)}
+            <circle className="map-arrival" cx={arc.end.x} cy={arc.end.y} r="9" fill="none" stroke={TD} />
+          </g>
+        ))}
+        {regions.map((r) => {
+          const c = projectMap(r.center);
+          return <g key={r.name} role="button" tabIndex={0} aria-label={`${r.name}: ${r.text}`} aria-pressed={activeRegion === r.name} aria-describedby={activeRegion === r.name ? "region-tooltip" : undefined}
+            className="map-region" onPointerEnter={(e) => { if (e.pointerType === "mouse") onRegionChange(r.name); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") onRegionChange(null); }}
+            onClick={() => toggle(r.name)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(r.name); } else if (e.key === "Escape") onRegionChange(null); }}
+            onBlur={() => onRegionChange(null)}>
+            <circle cx={c.x} cy={c.y} r={r.r * .6} className="map-hit" fill="transparent" />
+            {r.nodes.map((node, ni) => { const p = projectMap(node); return <g key={ni}>
+              <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" />
               <circle cx={p.x} cy={p.y} r="4.5" fill={T} stroke={TD} strokeWidth="1" />
-            </g>
-          );
-        }),
-      )}
-      <g>
-        <circle cx={hubPoint.x} cy={hubPoint.y} r="12" fill={T} opacity="0.25" className="pulse-node" />
-        <circle cx={hubPoint.x} cy={hubPoint.y} r="5.5" fill={T} stroke={TD} strokeWidth="1" />
-      </g>
-    </svg>
+            </g>; })}
+          </g>;
+        })}
+        <g className="map-hub" pointerEvents="none">
+          {[0, 1].map((i) => <circle key={i} className="map-sonar" cx={mapHub.x} cy={mapHub.y} r="12" fill="none" stroke={TD} />)}
+          <circle cx={mapHub.x} cy={mapHub.y} r="12" fill={T} opacity="0.25" />
+          <circle cx={mapHub.x} cy={mapHub.y} r="5.5" fill={T} stroke={TD} strokeWidth="1" />
+        </g>
+      </svg>
+      {selected && <div id="region-tooltip" role="tooltip" className="map-tooltip glass"><strong>{selected.name}</strong><p>{selected.text}</p></div>}
+    </div>
   );
 }
