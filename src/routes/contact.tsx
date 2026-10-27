@@ -8,8 +8,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead({
-      title: "Talk to us | HumanData Labs",
-      description: "Request a dataset, apply as a vendor partner or submit existing footage for licensing review.",
+      title: "Contact our data collection team | HumanData Labs",
+      description: "Contact HumanData Labs to request a first-person dataset, apply as a collection vendor partner or submit existing POV footage for licensing review.",
       path: "/contact",
     }),
   component: Contact,

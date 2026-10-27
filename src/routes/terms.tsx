@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => pageHead({ title: "Terms of use | HumanData Labs", description: "Terms for using the HumanData Labs website and submitting buyer inquiries, vendor applications and dataset submissions.", path: "/terms" }),
+  head: () => pageHead({ title: "Website terms of use | HumanData Labs", description: "Read the terms for using the HumanData Labs website, submitting dataset inquiries, applying as a vendor and sharing existing footage for licensing review.", path: "/terms" }),
   component: () => (
     <LegalPage
       title="Terms of use"

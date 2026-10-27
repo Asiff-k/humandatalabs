@@ -30,7 +30,14 @@ export function pageHead({
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: `${site.url}${path === "/" ? "" : path}` }],
-    scripts: [organizationJsonLd, ...extraScripts].map((j) => ({
+    scripts: [organizationJsonLd, ...extraScripts, ...(path === "/" ? [{
+      "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url,
+    }] : [{
+      "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: title.split(" | ")[0], item: `${site.url}${path}` },
+      ],
+    }])].map((j) => ({
       type: "application/ld+json",
       children: JSON.stringify(j),
     })),

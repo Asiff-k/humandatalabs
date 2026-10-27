@@ -1,4 +1,7 @@
 # Tasks
+- [x] Audit all public pages and an unknown URL using server HTML and throttled mobile measurements.
+- [x] Fix metadata, structured data, 404 indexing and media/font loading without changing visible content or design.
+- [x] Run route regression tests and repeat the mobile audit; report before/after and managed build without publishing. Home LCP remains above target under throttled dev-server measurements; its paragraph remains the largest element with the unchanged layout.
 - [x] Wire the confirmed apex domain, unconfirmed mailbox, share image and sitemap; verify tests and managed build without publishing.
 - [x] Process approved card, hero and photo media, then connect manifests and credits.
 - [x] Replace review sheets and verify media, tests and managed build.

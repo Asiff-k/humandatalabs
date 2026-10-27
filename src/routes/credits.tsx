@@ -4,7 +4,7 @@ import { features } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/credits")({
-  head: () => pageHead({ title: "Photo and footage credits | HumanData Labs", description: "Photo contributors and illustrative stock footage credits for HumanData Labs.", path: "/credits" }),
+  head: () => pageHead({ title: "Photo and footage credits | HumanData Labs", description: "View the contributors and sources for photos displayed on HumanData Labs, along with attribution for licensed stock footage used for illustration.", path: "/credits" }),
   component: Credits,
 });
 

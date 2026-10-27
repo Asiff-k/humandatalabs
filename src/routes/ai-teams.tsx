@@ -11,8 +11,8 @@ import { pageImages } from "@/content/images";
 export const Route = createFileRoute("/ai-teams")({
   head: () =>
     pageHead({
-      title: "Egocentric data for robotics and physical AI | HumanData Labs",
-      description: "Request first-person video from homes and workplaces for robot manipulation, physical AI and research. Reviewed before delivery, recorded with consent and household or workplace permission.",
+      title: "POV datasets for robotics and AI | HumanData Labs",
+      description: "Request reviewed first-person video from homes and workplaces for robotics and physical AI, recorded with consent and household or workplace permission.",
       path: "/ai-teams",
     }),
   component: AiTeams,

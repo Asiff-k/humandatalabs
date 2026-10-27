@@ -28,6 +28,7 @@ export function DomeShowcase() {
   const slot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!mounted) return;
     let cancelled = false;
     const styles = getComputedStyle(document.documentElement);
     const fallback = galleryItems.map((item, index) => ({
@@ -49,7 +50,7 @@ export function DomeShowcase() {
       cancelled = true;
       probes.forEach((image) => { image.onload = null; image.onerror = null; });
     };
-  }, []);
+  }, [mounted]);
 
   useEffect(() => {
     if (!mediaReady || mounted) return;
@@ -89,6 +90,21 @@ export function DomeShowcase() {
   }, []);
 
   useEffect(() => () => { document.body.classList.remove("dg-scroll-lock"); }, []);
+
+  useEffect(() => {
+    const el = slot.current;
+    if (!el || !mounted) return;
+    // Preserve the upstream module while describing its decorative tile images.
+    const describeImages = () => el.querySelectorAll("img").forEach((image) => {
+      if (!image.getAttribute("width")) image.setAttribute("width", "800");
+      if (!image.getAttribute("height")) image.setAttribute("height", "800");
+      if (!image.alt.trim()) image.setAttribute("aria-hidden", "true");
+    });
+    describeImages();
+    const observer = new MutationObserver(describeImages);
+    observer.observe(el, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [mounted]);
 
   return (
     <>
