@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       extraScripts: [faqJsonLd(homeFaq)],
     });
-    return { ...head, links: [...head.links, { rel: "preload", as: "image", href: "/media/video/hero-wall.jpg", fetchPriority: "high" }] };
+    return { ...head, links: [...head.links, { rel: "preload", as: "image", href: "/media/video/hero-wall.jpg", imageSrcSet: "/media/video/hero-wall-480.webp 480w, /media/video/hero-wall-960.webp 960w, /media/video/hero-wall.jpg 1612w", imageSizes: "100vw", fetchPriority: "high" }] };
   },
   component: Index,
 });
