@@ -12,6 +12,9 @@
 ## Project rules
 - All unconfirmed business content (numbers, locations, clips, emails, team) lives in typed files under `src/content/` with a `placeholder` flag; components render `<PlaceholderPill show={item.placeholder} />` so removal is a data change, not a code change.
 - Per-page SEO goes through `pageHead()` in `src/lib/seo.ts` (adds canonical, OG/Twitter and Organization JSON-LD); add new public paths to `publicRoutes` there and to `pages` in `vite.config.ts` for prerendering and the sitemap.
+- `pageHead()` derives WebSite or absolute BreadcrumbList JSON-LD from the owning route; FAQ schema uses the rendered FAQ array to prevent structured data drift.
+- Fonts are self-hosted with swap and only above-fold weights preloaded; priority page photos use responsive variants to reduce mobile transfer without changing presentation.
+- Hero wall renders its poster in SSR and only attaches video on eligible desktop clients; clip sources attach only in viewport and dome probes wait for lazy mounting to avoid competing with initial content.
 - Build both static and served sitemaps from the public route list and configured site URL, with a parity test, so neither domains nor discoverable paths can drift. Omit lastmod without authoritative page-specific content timestamps.
 - Visual motifs are SVG/CSS only (no 3D/animation libraries); motion classes live in `src/styles.css` and are disabled under prefers-reduced-motion.
 - Forms live in `src/components/site/Forms.tsx`, validate with zod and only show a success state; no backend until submission recipients are confirmed.

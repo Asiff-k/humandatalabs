@@ -77,10 +77,9 @@ export function VideoClip({ slug, label, className, placeholder = true }: { slug
     return () => observer.disconnect();
   }, []);
   useViewportPlayback(ref, exists === true && !reduce && inView);
-  if (exists !== true) return <VideoPlaceholder label={label} showPill={placeholder && exists === false} className={className} />;
   return (
     <div ref={slot} className="h-full w-full">
-      {reduce ? <img src={p.poster} alt={label} width={960} height={600} loading="lazy" className={cn("h-full w-full object-cover", className)} /> :
+      {exists !== true ? <VideoPlaceholder label={label} showPill={placeholder && exists === false} className={className} /> : reduce ? <img src={p.poster} alt={label} width={960} height={600} loading="lazy" className={cn("h-full w-full object-cover", className)} /> :
       <video ref={ref} width={960} height={600} className={cn("h-full w-full object-cover", className)} poster={p.poster} muted loop playsInline preload="none" aria-label={label}>
         {inView && <><source src={p.webm} type="video/webm" /><source src={p.mp4} type="video/mp4" /></>}
       </video>}

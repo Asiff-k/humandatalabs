@@ -28,6 +28,7 @@ export function DomeShowcase() {
   const slot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!mounted) return;
     let cancelled = false;
     const styles = getComputedStyle(document.documentElement);
     const fallback = galleryItems.map((item, index) => ({
@@ -49,7 +50,7 @@ export function DomeShowcase() {
       cancelled = true;
       probes.forEach((image) => { image.onload = null; image.onerror = null; });
     };
-  }, []);
+  }, [mounted]);
 
   useEffect(() => {
     if (!mediaReady || mounted) return;
