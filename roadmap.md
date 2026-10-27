@@ -1,4 +1,7 @@
 # Tasks
+- [ ] Audit all public pages and an unknown URL using server HTML and throttled mobile measurements.
+- [ ] Fix metadata, structured data, 404 indexing and media/font loading without changing visible content or design.
+- [ ] Run route regression tests and repeat the mobile audit; report before/after and managed build without publishing.
 - [x] Wire the confirmed apex domain, unconfirmed mailbox, share image and sitemap; verify tests and managed build without publishing.
 - [x] Process approved card, hero and photo media, then connect manifests and credits.
 - [x] Replace review sheets and verify media, tests and managed build.
