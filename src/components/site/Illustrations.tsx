@@ -123,13 +123,17 @@ export function WorldMap({ className }: { className?: string }) {
         r.nodes.map((n, ni) => {
           const p = project(n);
           return (
-          <g key={`${r.name}-${ni}`}>
+            <g key={`${r.name}-${ni}`}>
               <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" className="pulse-node" style={{ animationDelay: `${(ri * 3 + ni) * 220}ms` }} />
               <circle cx={p.x} cy={p.y} r="4.5" fill={T} stroke={TD} strokeWidth="1" />
             </g>
           );
         }),
       )}
+      <g>
+        <circle cx={hubPoint.x} cy={hubPoint.y} r="12" fill={T} opacity="0.25" className="pulse-node" />
+        <circle cx={hubPoint.x} cy={hubPoint.y} r="5.5" fill={T} stroke={TD} strokeWidth="1" />
+      </g>
     </svg>
   );
 }
