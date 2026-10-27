@@ -8,12 +8,12 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "HumanData Labs: Egocentric data from real homes and workplaces",
+      title: "HumanData Labs: POV data from homes and workplaces",
       description:
-        "First-person video of people doing genuine tasks in homes and in commercial and industrial workplaces, sourced through vetted partners across Asia, Africa and Latin America.",
+        "First-person video of real tasks in homes and commercial and industrial workplaces, collected through verified partners for AI and robotics teams.",
       path: "/",
       extraScripts: [faqJsonLd(homeFaq)],
-    }),
+    }).pipe,
   component: Index,
 });
 
