@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { samples } from "@/content/samples";
 import { regions } from "@/content/regions";
 import { faq } from "@/content/faq";
 import { features, site } from "@/content/site";
 import { statsBand } from "@/content/stats";
 import { Reveal, SectionHeader } from "@/components/site/Reveal";
-import { SampleCard } from "@/components/site/SampleCard";
 import { DomeShowcase } from "@/components/site/DomeShowcase";
 import { pageImages } from "@/content/images";
 import { SitePhoto } from "@/components/site/SitePhoto";
@@ -17,20 +16,6 @@ import { CategoryGrid, FaqList, HowItWorksTabs, StandardsCards, TextLink } from 
 
 const wrap = "mx-auto max-w-6xl px-6";
 const section = "relative py-20 md:py-28";
-
-function MarqueeRow({ items, reverse }: { items: typeof samples; reverse?: boolean }) {
-  return (
-    <div className="marquee overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
-      <div className={cn("marquee-track flex w-max gap-5 py-3", reverse && "reverse")}>
-        {[...items, ...items].map((s, i) => (
-          <div key={`${s.id}-${i}`} className="w-[260px] shrink-0 md:w-[300px]" aria-hidden={i >= items.length ? true : undefined}>
-            <SampleCard sample={s} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function PovWall() {
   return (
@@ -144,6 +129,7 @@ export function Standards() {
 }
 
 export function Regions() {
+  const [activeRegion, setActiveRegion] = useState<string | null>(null);
   return (
     <section id="regions" className={section}>
       <div className={cn(wrap, "grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]")}>
@@ -151,17 +137,22 @@ export function Regions() {
           <SectionHeader eyebrow="Regions" title="Regional partners, global delivery" subtitle={site.regionsLine} />
         </div>
         <Reveal className="relative">
-          <WorldMap className="relative w-full" />
+          <WorldMap className="relative w-full" activeRegion={activeRegion} onRegionChange={setActiveRegion} />
         </Reveal>
       </div>
       <div className={cn(wrap, "mt-10 grid gap-5 md:grid-cols-3")}>
         {regions.map((r, i) => (
           <Reveal key={r.name} delay={i * 80} className="card-hover rounded-3xl border border-border bg-card p-6 shadow-soft">
+            <div className="region-card" data-active={activeRegion === r.name} tabIndex={0}
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") setActiveRegion(r.name); }}
+              onPointerLeave={(e) => { if (e.pointerType === "mouse") setActiveRegion(null); }}
+              onFocus={() => setActiveRegion(r.name)} onBlur={() => setActiveRegion(null)}>
             <span className="flex items-center gap-2">
               <span className="pulse-node h-2.5 w-2.5 rounded-full bg-teal" aria-hidden="true" />
               <h3 className="text-lg font-semibold">{r.name}</h3>
             </span>
             <p className="mt-2 text-[15px] text-muted-foreground">{r.text}</p>
+            </div>
           </Reveal>
         ))}
       </div>

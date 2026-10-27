@@ -1,7 +1,7 @@
 import { shortCategory, videoCredits, videos, videoRows, type VideoItem } from "@/content/videos";
 import { SectionHeader } from "@/components/site/Reveal";
 import { VideoClip } from "@/components/site/VideoMedia";
-import { cn } from "@/lib/utils";
+import { useFootageTrack } from "@/hooks/use-footage-track";
 
 function VideoCard({ item }: { item: VideoItem }) {
   return (
@@ -24,10 +24,10 @@ function VideoCard({ item }: { item: VideoItem }) {
 }
 
 function Row({ items, reverse }: { items: VideoItem[]; reverse?: boolean }) {
+  const { rowRef, trackRef } = useFootageTrack(Boolean(reverse));
   return (
-    <>
-      <div className="marquee motion-safe-only overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_5%,black_95%,transparent)]">
-        <div className={cn("marquee-track flex w-max gap-5 py-2", reverse && "reverse")}>
+      <div ref={rowRef} tabIndex={0} role="region" aria-label={`Sample footage row ${reverse ? 2 : 1}`} className="footage-row overflow-hidden">
+        <div ref={trackRef} className="footage-track flex w-max gap-5 py-2 pr-5">
           {[...items, ...items].map((v, i) => (
             <div key={`${v.slug}-${i}`} aria-hidden={i >= items.length ? true : undefined}>
               <VideoCard item={v} />
@@ -35,12 +35,6 @@ function Row({ items, reverse }: { items: VideoItem[]; reverse?: boolean }) {
           ))}
         </div>
       </div>
-      <div className="motion-reduce-only overflow-x-auto px-6 pb-2">
-        <div className="flex w-max gap-5 py-2">
-          {items.map((v) => <VideoCard key={v.slug} item={v} />)}
-        </div>
-      </div>
-    </>
   );
 }
 
