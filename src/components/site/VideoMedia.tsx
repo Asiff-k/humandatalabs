@@ -105,7 +105,7 @@ export function HeroWall({ slug }: { slug: string }) {
   useViewportPlayback(ref, playVideo);
   return (
     <>
-      <img src={p.poster} alt="" aria-hidden="true" width={1612} height={1004} fetchPriority="high" loading="eager" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+      <img src={p.poster} srcSet="/media/video/hero-wall-480.webp 480w, /media/video/hero-wall-960.webp 960w, /media/video/hero-wall.jpg 1612w" sizes="100vw" alt="" aria-hidden="true" width={1612} height={1004} fetchPriority="high" loading="eager" className="absolute inset-0 h-full w-full object-cover opacity-35" />
       {playVideo && <video ref={ref} width={1612} height={1004} className="absolute inset-0 h-full w-full object-cover opacity-35" poster={p.poster} muted loop playsInline preload="none" aria-hidden="true">
         <source src={p.webm} type="video/webm" /><source src={p.mp4} type="video/mp4" />
       </video>}
