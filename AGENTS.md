@@ -22,7 +22,8 @@
 - Preserve the portfolio dome vendor module byte-for-byte and lazy-load it client-only through DomeShowcase with idle desktop or near-viewport touch mounting and a fixed-size skeleton, so its interaction logic stays isolated from initial rendering. Always render the dome rather than an alternate gallery view.
 - Media lives under public/media with typed video rows and photo manifests in src/content; gallery items derive from the photo manifest and mounted Image probes retain missing-media fallbacks, so media and credits updates remain data changes.
 - Shared SitePhoto handles page and service image dimensions, priority and captions; /credits lists displayed credited images and respects optional-section flags, so attribution stays consistent across pages.
-- Map arcs run from one unnamed coordinate hub to each region node; the hub carries no place name, label or location claim, so the illustration cannot imply a company location.
+- Map arcs run from one unnamed coordinate hub to each region node; the hub carries no place name, label or location claim. Map geometry and seeded dots live in a pure helper, while one visibility-paused animation loop drives packets and ripples; shared region state links map and cards without location claims.
+- Footage rows use one visibility-paused requestAnimationFrame loop per row and a duplicated cycle with pointer, wheel and keyboard input, so manual movement blends into auto-scroll without seam jumps.
 - Legal entity details use typed placeholder content and the shared legal page's placeholder flag, so management can confirm them without presentation changes.
 - Mount the mouse-only cursor once in the root layout and use data-cursor labels, so pointer behavior stays consistent across pages.
 - Keep strict TypeScript enabled but disable noUncheckedIndexedAccess and noPropertyAccessFromIndexSignature for compatibility with the immutable upstream dome module, which cannot receive local type corrections.
