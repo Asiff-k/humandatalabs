@@ -14,9 +14,5 @@ export const regions: Region[] = [
   { name: "Latin America", text: "Collection teams working in a range of workplace categories.", center: [-65, -5], r: 130, nodes: [[-95, 20], [-55, -10], [-65, -28]] },
 ];
 
-/** Illustrative peer connections between region clusters, with no central location. */
-export const regionConnections = [
-  { from: "Asia", to: "Africa" },
-  { from: "Africa", to: "Latin America" },
-  { from: "Latin America", to: "Asia" },
-];
+/** Origin for the connection arcs: each arc runs from the hub to one region node. */
+export const hub: [number, number] = [90.4, 23.7];

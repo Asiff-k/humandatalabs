@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { regionConnections, regions } from "@/content/regions";
+import { hub, regions } from "@/content/regions";
 import { WORLD_COLS, worldRows } from "@/content/world-dots";
 
 const N = "var(--navy)";
@@ -85,7 +85,7 @@ export function BridgeArt({ className }: { className?: string }) {
   );
 }
 
-/** Dotted world map with region glows, nodes and peer-to-peer region arcs. */
+/** Dotted world map with region glows, nodes and arcs from the hub to each region node. */
 export function WorldMap({ className }: { className?: string }) {
   const cell = 10;
   const rows = worldRows.slice(0, 35);
@@ -109,16 +109,16 @@ export function WorldMap({ className }: { className?: string }) {
           [...r].map((c, i) => (c === "1" ? <circle key={`${i}-${j}`} cx={i * cell + 5} cy={j * cell + 5} r={2.2} /> : null)),
         )}
       </g>
-      {regionConnections.map((connection) => {
-        const from = regions.find((r) => r.name === connection.from)?.nodes[0];
-        const to = regions.find((r) => r.name === connection.to)?.nodes[0];
-        if (!from || !to) return null;
-        const p = project(from);
-        const q = project(to);
-        const mx = (p.x + q.x) / 2;
-        const my = Math.min(p.y, q.y) - 50;
-        return <path key={`${connection.from}-${connection.to}`} d={`M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}`} fill="none" stroke={TD} strokeWidth="1.2" strokeDasharray="3 5" className="flow-line" />;
-      })}
+      {regions.flatMap((r) =>
+        r.nodes.map((n) => {
+          const q = project(n);
+          const mx = (hubPoint.x + q.x) / 2;
+          const my = (hubPoint.y + q.y) / 2;
+          const lift = Math.max(18, 0.22 * Math.hypot(q.x - hubPoint.x, q.y - hubPoint.y));
+          const cy = Math.max(6, my - lift);
+          return <path key={`${r.name}-${n[0]}-${n[1]}`} d={`M${hubPoint.x} ${hubPoint.y} Q${mx} ${cy} ${q.x} ${q.y}`} fill="none" stroke={TD} strokeWidth="1.2" strokeDasharray="3 5" className="flow-line" style={{ animationDelay: `${arcIndex.current++ * 120}ms` }} />;
+        }),
+      )}
       {regions.flatMap((r, ri) =>
         r.nodes.map((n, ni) => {
           const p = project(n);

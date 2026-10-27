@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { organizationJsonLd, site } from "@/content/site";
-import { regionConnections, regions } from "@/content/regions";
+import { hub, regions } from "@/content/regions";
 
 describe("Region-only location rules", () => {
   it("keeps the neutral WhatsApp number unconfirmed", () => {
@@ -20,11 +20,8 @@ describe("Region-only location rules", () => {
   it("limits map regions to Asia, Africa and Latin America", () => {
     expect(regions.map((region) => region.name)).toEqual(["Asia", "Africa", "Latin America"]);
   });
-  it("connects the three region clusters to one another, not a home hub", () => {
-    expect(regionConnections).toEqual([
-      { from: "Asia", to: "Africa" },
-      { from: "Africa", to: "Latin America" },
-      { from: "Latin America", to: "Asia" },
-    ]);
+  it("draws the map arcs from one hub, stored as unnamed coordinates", () => {
+    expect(hub).toEqual([90.4, 23.7]);
+    expect(regions.flatMap((region) => region.nodes)).toHaveLength(9);
   });
 });
