@@ -20,7 +20,7 @@ export function useImageExists(src: string, enabled = true) {
 }
 
 export function useReducedMotion() {
-  const [r, setR] = useState(false);
+  const [r, setR] = useState(true);
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)");
     setR(m.matches);
@@ -44,7 +44,7 @@ function useViewportPlayback(ref: React.RefObject<HTMLVideoElement | null>, enab
     document.addEventListener("visibilitychange", sync);
     if (!observe) sync();
     return () => { io?.disconnect(); document.removeEventListener("visibilitychange", sync); v.pause(); };
-  }, [ref, enabled, observe]);
+  }, [ref, enabled, observe, ref.current]);
 }
 
 export function VideoPlaceholder({ label, showPill = true, className }: { label: string; showPill?: boolean; className?: string | undefined }) {
