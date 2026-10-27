@@ -65,7 +65,7 @@ export function useFootageTrack(reverse: boolean) {
       if (row.hasPointerCapture(e.pointerId)) row.releasePointerCapture(e.pointerId);
       sync();
     };
-    const enter = () => { if (desktop.matches) { hovered = true; sync(); } };
+    const enter = () => { if (desktop.matches) { hovered = true; velocity = 0; sync(); } };
     const leave = () => { hovered = false; sync(); };
     const wheel = (e: WheelEvent) => {
       const delta = e.shiftKey ? (e.deltaX || e.deltaY) : e.deltaX;

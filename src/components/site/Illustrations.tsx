@@ -177,7 +177,7 @@ export function WorldMap({ className, activeRegion, onRegionChange }: {
   const toggle = (name: string) => onRegionChange(activeRegion === name ? null : name);
   return (
     <div ref={wrapper} className={className}>
-      <svg ref={svgRef} viewBox={mobile ? "150 60 660 275" : "0 0 900 350"} className="world-map" data-running={running} data-reduced={reduced} role="group" aria-label="World map connecting partner regions in Asia, Africa and Latin America">
+      <svg ref={svgRef} viewBox={mobile ? "150 60 660 275" : "0 0 900 350"} preserveAspectRatio={mobile ? "none" : "xMidYMid meet"} className="world-map" data-running={running} data-reduced={reduced} role="group" aria-label="World map connecting partner regions in Asia, Africa and Latin America">
         <defs>
           <radialGradient id="region-glow"><stop offset="0%" stopColor="var(--teal)" stopOpacity="0.35" /><stop offset="100%" stopColor="var(--teal)" stopOpacity="0" /></radialGradient>
           <filter id="packet-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2" /></filter>
@@ -197,7 +197,7 @@ export function WorldMap({ className, activeRegion, onRegionChange }: {
             className="map-region" onPointerEnter={(e) => { if (e.pointerType === "mouse") onRegionChange(r.name); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") onRegionChange(null); }}
             onClick={() => toggle(r.name)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(r.name); } else if (e.key === "Escape") onRegionChange(null); }}
             onBlur={() => onRegionChange(null)}>
-            <circle cx={c.x} cy={c.y} r={r.r * .6} className="map-hit" fill="transparent" />
+            <circle cx={c.x} cy={c.y} r={r.r} className="map-hit" fill="transparent" />
             {r.nodes.map((node, ni) => { const p = projectMap(node); return <g key={ni}>
               <circle cx={p.x} cy={p.y} r="9" fill={T} opacity="0.25" />
               <circle cx={p.x} cy={p.y} r="4.5" fill={T} stroke={TD} strokeWidth="1" />
