@@ -1,18 +1,4 @@
 # Tasks
-- [x] Audit all public pages and an unknown URL using server HTML and throttled mobile measurements.
-- [x] Fix metadata, structured data, 404 indexing and media/font loading without changing visible content or design.
-- [x] Run route regression tests and repeat the mobile audit; report before/after and managed build without publishing. Home LCP remains above target under throttled dev-server measurements; its paragraph remains the largest element with the unchanged layout.
-- [x] Wire the confirmed apex domain, unconfirmed mailbox, share image and sitemap; verify tests and managed build without publishing.
-- [x] Process approved card, hero and photo media, then connect manifests and credits.
-- [x] Replace review sheets and verify media, tests and managed build.
-- [x] Import unchanged dome component and license, add pinned dependency.
-- [x] Add original reference manifest and missing-image SVG fallback, reference labels, pinned wrapper, root cursor, grid/dialog and home placement.
-- [x] Keep sample files: the hero and retained unused marquee still use them.
-- [x] Verify desktop/mobile interactions, route tests and preview errors.
-- [x] Align final vendor filename and opened-image dimensions, then reverify.
-- [x] Connect all 13 uploaded reference images, including the final three, and verify the dome and mobile grid.
-- [x] Dark cinematic video hero, dark nav over hero, sample footage wall from videos.ts (awaiting real clips in public/media/video).
-- [x] Always show the dome, remove alternate view controls, preserve lazy mounting and add mobile scroll-safe sizing.
-- [x] Verify mobile outside-dome swipes, desktop drag/open/Escape, reduced motion and page checks.
-- [x] Remove company location claims from copy, contact placeholder, legal drafts and Organization data; connect map region clusters without a hub.
-- [x] Test location rules, inspect pages and metadata, and confirm the final project-wide search and automatic checks.
+- [x] Replace footage CSS marquees with seamless draggable, accessible, visibility-paused tracks.
+- [x] Add map draw-in, packets, ripples, twinkle and shared region highlighting with reduced-motion support.
+- [x] Verify mouse/touch/keyboard interactions, mobile vertical scrolling, homepage CLS, tests and managed build without publishing.
