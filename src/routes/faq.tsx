@@ -7,8 +7,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/faq")({
   head: () =>
     pageHead({
-      title: "FAQ | HumanData Labs",
-      description: "Answers about egocentric data, permissions, regions, vendor payment, existing footage and how partner allocation works.",
+      title: "POV data and partner questions | HumanData Labs",
+      description: "Answers about first-person data collection, consent, household and workplace permission, vendor qualification and existing footage licensing.",
       path: "/faq",
       extraScripts: [faqJsonLd(faq)],
     }),
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/faq")({
     <main className="mx-auto max-w-3xl px-6 pb-10 pt-16 md:pt-24">
       <SectionHeader as="h1" eyebrow="FAQ" title="Frequently asked questions" />
       <div className="mt-12">
-        <FaqList twoCol={false} />
+        <FaqList items={faq} twoCol={false} />
       </div>
     </main>
   ),

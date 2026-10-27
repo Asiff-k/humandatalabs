@@ -64,17 +64,27 @@ export function VideoPlaceholder({ label, showPill = true, className }: { label:
 /** Card / phone clip: preload none, poster, webm then mp4, viewport-gated playback. */
 export function VideoClip({ slug, label, className, placeholder = true }: { slug: string; label: string; className?: string; placeholder?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const p = videoPath(slug);
   const exists = useImageExists(p.poster);
   const reduce = useReducedMotion();
-  useViewportPlayback(ref, exists === true && !reduce);
+  useEffect(() => {
+    const el = slot.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)), { threshold: 0.25 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  useViewportPlayback(ref, exists === true && !reduce && inView);
   if (exists !== true) return <VideoPlaceholder label={label} showPill={placeholder && exists === false} className={className} />;
-  if (reduce) return <img src={p.poster} alt={label} loading="lazy" className={cn("h-full w-full object-cover", className)} />;
   return (
-    <video ref={ref} className={cn("h-full w-full object-cover", className)} poster={p.poster} muted loop playsInline preload="none" aria-label={label}>
-      <source src={p.webm} type="video/webm" />
-      <source src={p.mp4} type="video/mp4" />
-    </video>
+    <div ref={slot} className="h-full w-full">
+      {reduce ? <img src={p.poster} alt={label} width={960} height={600} loading="lazy" className={cn("h-full w-full object-cover", className)} /> :
+      <video ref={ref} width={960} height={600} className={cn("h-full w-full object-cover", className)} poster={p.poster} muted loop playsInline preload="none" aria-label={label}>
+        {inView && <><source src={p.webm} type="video/webm" /><source src={p.mp4} type="video/mp4" /></>}
+      </video>}
+    </div>
   );
 }
 
@@ -82,25 +92,23 @@ export function VideoClip({ slug, label, className, placeholder = true }: { slug
 export function HeroWall({ slug }: { slug: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const p = videoPath(slug);
-  const exists = useImageExists(p.poster);
-  const reduce = useReducedMotion();
-  useViewportPlayback(ref, exists === true && !reduce, false);
-  if (exists !== true) {
-    return (
-      <div className="hero-mosaic absolute inset-0 overflow-hidden opacity-35" aria-hidden="true">
-        <div className="hero-mosaic-track grid grid-cols-4 grid-rows-3 gap-4 p-4">
-          {Array.from({ length: 12 }, (_, i) => (
-            <div key={i} className="hero-tile rounded-2xl" style={{ animationDelay: `${i * -0.7}s` }} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-  if (reduce) return <img src={p.poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-35" />;
+  const [playVideo, setPlayVideo] = useState(false);
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const update = () => setPlayVideo(!mobile.matches && !reduced.matches && !connection?.saveData);
+    update();
+    mobile.addEventListener("change", update); reduced.addEventListener("change", update);
+    return () => { mobile.removeEventListener("change", update); reduced.removeEventListener("change", update); };
+  }, []);
+  useViewportPlayback(ref, playVideo);
   return (
-    <video ref={ref} className="absolute inset-0 h-full w-full object-cover opacity-35" poster={p.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-      <source src={p.webm} type="video/webm" />
-      <source src={p.mp4} type="video/mp4" />
-    </video>
+    <>
+      <img src={p.poster} alt="" aria-hidden="true" width={1612} height={1004} fetchPriority="high" loading="eager" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+      {playVideo && <video ref={ref} width={1612} height={1004} className="absolute inset-0 h-full w-full object-cover opacity-35" poster={p.poster} muted loop playsInline preload="none" aria-hidden="true">
+        <source src={p.webm} type="video/webm" /><source src={p.mp4} type="video/mp4" />
+      </video>}
+    </>
   );
 }
