@@ -118,7 +118,7 @@ export function WorldMap({ className, activeRegion, onRegionChange }: {
     const lengths = paths.map((path) => path.getTotalLength());
     const draw = () => {
       paths.forEach((path, i) => {
-        const progress = Math.max(0, Math.min(1, (elapsed - i * .18) / .7));
+        const progress = Math.max(0, Math.min(1, (elapsed - i * .7) / .7));
         const highlighted = activeRegion === mapArcs[i]?.region;
         if (progress < 1) {
           path.style.strokeDasharray = `${lengths[i]} ${lengths[i]}`;
@@ -129,7 +129,7 @@ export function WorldMap({ className, activeRegion, onRegionChange }: {
         }
       });
       mapArcs.forEach((arc, i) => {
-        const start = i * .18 + .7;
+        const start = i * .7 + .7;
         let ripple = 0;
         for (let j = 0; j < 3; j++) {
           const age = elapsed - start - j * 1.4;
