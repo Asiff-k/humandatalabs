@@ -5,16 +5,17 @@ import { PlaceholderPill } from "./Placeholder";
 import { cn } from "@/lib/utils";
 
 /** Probe an image after mount; null while unknown. */
-export function useImageExists(src: string) {
+export function useImageExists(src: string, enabled = true) {
   const [ok, setOk] = useState<boolean | null>(null);
   useEffect(() => {
+    if (!enabled) return;
     let live = true;
     const img = new Image();
     img.onload = () => live && setOk(true);
     img.onerror = () => live && setOk(false);
     img.src = src;
     return () => { live = false; };
-  }, [src]);
+  }, [src, enabled]);
   return ok;
 }
 
@@ -67,7 +68,7 @@ export function VideoClip({ slug, label, className, placeholder = true }: { slug
   const slot = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const p = videoPath(slug);
-  const exists = useImageExists(p.poster);
+  const exists = useImageExists(p.poster, inView);
   const reduce = useReducedMotion();
   useEffect(() => {
     const el = slot.current;
