@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, FileCheck2, House } from "lucide-react";
 import { features } from "@/content/site";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { heroPhone, heroWall } from "@/content/videos";
 import { HeroWall, VideoClip } from "@/components/site/VideoMedia";
 import { pill } from "@/components/site/pill";
@@ -28,31 +28,47 @@ const proofs = [
   { icon: FileCheck2, text: "Consent and permission on every recording" },
 ];
 
-const chips = [
+const portraitChips = [
   { label: "Head-mounted POV", pos: "left-0 top-[14%]" },
   { label: "Hands in frame", pos: "right-0 top-[44%]" },
   { label: "Quality reviewed", pos: "left-2 bottom-[14%]" },
 ];
+const landscapeChips = [
+  { label: "Head-mounted POV", pos: "left-0 top-[9%]" },
+  { label: "Hands in frame", pos: "right-0 top-[16%]" },
+  { label: "Quality reviewed", pos: "left-1/2 -translate-x-1/2 bottom-[8%]" },
+];
 
-function PhoneVisual() {
+/** Phone frame outer box and inner screen box, in px. */
+const FRAME_W = 230, FRAME_H = 460, SCREEN_W = 210, SCREEN_H = 440;
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+type PhoneRefs = { frame: HTMLDivElement | null; video: HTMLDivElement | null; portrait: HTMLDivElement | null; landscape: HTMLDivElement | null; box: HTMLDivElement | null };
+
+/** Applies progress p (0 portrait, 1 landscape) to the phone via transforms and opacity only. */
+function applyPhone(r: PhoneRefs, p: number) {
+  if (!r.frame || !r.video || !r.box) return;
+  const e = easeInOutCubic(clamp01(p));
+  const col = r.box.parentElement?.clientWidth ?? 420;
+  const endScale = Math.min(1.15, (col - 48) / FRAME_H);
+  const scale = 1 + (endScale - 1) * e;
+  const angle = -90 * e;
+  r.frame.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${scale})`;
+  const w = SCREEN_W + (SCREEN_H - SCREEN_W) * e;
+  const h = SCREEN_H + (SCREEN_W - SCREEN_H) * e;
+  r.video.style.width = `${w}px`;
+  r.video.style.height = `${h}px`;
+  r.video.style.transform = `translate(-50%, -50%) rotate(${-angle}deg)`;
+  if (r.portrait) r.portrait.style.opacity = String(1 - clamp01(p / 0.3));
+  if (r.landscape) r.landscape.style.opacity = String(clamp01((p - 0.85) / 0.15));
+}
+
+function Chips({ items, innerRef, initial, children }: { items: typeof portraitChips; innerRef: (el: HTMLDivElement | null) => void; initial: number; children: React.ReactNode }) {
   return (
-    <div className="relative mx-auto h-[520px] w-full max-w-[420px]">
-      <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full glow-teal" />
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 420 520" fill="none" aria-hidden="true">
-        <path d="M120 92 Q140 92 150 110" stroke="var(--teal)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />
-        <path d="M300 250 Q285 250 272 262" stroke="var(--teal)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />
-        <path d="M125 430 Q140 430 150 410" stroke="var(--teal)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />
-        {[[150, 110], [272, 262], [150, 410]].map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x!} cy={y!} r="5" fill="var(--teal)" className="pulse-node" />
-        ))}
-      </svg>
-      <div className="absolute left-1/2 top-1/2 h-[460px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-[40px] border-[6px] border-hero-deep bg-hero-deep p-1 shadow-lift ring-1 ring-primary-foreground/15">
-        <div className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-hero-deep" />
-        <div className="h-full w-full overflow-hidden rounded-[32px]">
-          <VideoClip slug={heroPhone.slug} label={`POV clip: ${heroPhone.task}`} placeholder={heroPhone.placeholder} />
-        </div>
-      </div>
-      {chips.map((c) => (
+    <div ref={innerRef} className="phone-chips pointer-events-none absolute inset-0" style={{ opacity: initial }}>
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 420 520" fill="none" aria-hidden="true">{children}</svg>
+      {items.map((c) => (
         <div key={c.label} className={`glass-dark absolute ${c.pos} flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-primary-foreground`}>
           <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
           {c.label}
@@ -62,9 +78,91 @@ function PhoneVisual() {
   );
 }
 
+const line = (d: string) => <path key={d} d={d} stroke="var(--teal)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />;
+const dot = ([x, y]: number[]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="var(--teal)" className="pulse-node" />;
+
+function PhoneVisual() {
+  const refs = useRef<PhoneRefs>({ frame: null, video: null, portrait: null, landscape: null, box: null });
+  useEffect(() => {
+    const r = refs.current;
+    const box = r.box;
+    const outer = box?.closest<HTMLElement>("[data-hero-pin]");
+    const inner = outer?.querySelector<HTMLElement>("[data-hero-pin-inner]");
+    const spacer = outer?.querySelector<HTMLElement>("[data-hero-pin-spacer]");
+    if (!box || !outer || !inner || !spacer) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let current = 0, target = 0, raf = 0, visible = true;
+    const measure = () => {
+      const top = Math.min(0, window.innerHeight - inner.offsetHeight);
+      inner.style.top = `${top}px`;
+      const extra = spacer.offsetHeight;
+      target = extra > 0 ? clamp01((top - outer.getBoundingClientRect().top) / extra) : 1;
+    };
+    const tick = () => {
+      raf = 0;
+      measure();
+      current += (target - current) * 0.12;
+      if (Math.abs(target - current) < 0.0005) current = target;
+      applyPhone(r, current);
+      if (current !== target && visible && !document.hidden) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf && visible && !document.hidden && desktop.matches && !reduced.matches) raf = requestAnimationFrame(tick); };
+    const setup = () => {
+      if (reduced.matches) { inner.style.top = ""; current = target = 1; applyPhone(r, 1); return; }
+      measure(); current = target; applyPhone(r, current);
+    };
+    setup();
+    const io = new IntersectionObserver(([en]) => { visible = Boolean(en?.isIntersecting); kick(); });
+    io.observe(outer);
+    const onResize = () => { setup(); kick(); };
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", kick);
+    reduced.addEventListener("change", onResize); desktop.addEventListener("change", onResize);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener("scroll", kick); window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", kick);
+      reduced.removeEventListener("change", onResize); desktop.removeEventListener("change", onResize);
+    };
+  }, []);
+  return (
+    <div ref={(el) => { refs.current.box = el; }} className="relative mx-auto h-[520px] w-full max-w-[420px]">
+      <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full glow-teal" />
+      <Chips items={portraitChips} initial={1} innerRef={(el) => { refs.current.portrait = el; }}>
+        {line("M120 92 Q140 92 150 110")}{line("M300 250 Q285 250 272 262")}{line("M125 430 Q140 430 150 410")}
+        {[[150, 110], [272, 262], [150, 410]].map(dot)}
+      </Chips>
+      <Chips items={landscapeChips} initial={0} innerRef={(el) => { refs.current.landscape = el; }}>
+        {line("M110 85 Q130 100 130 150")}{line("M330 120 Q315 130 300 150")}{line("M210 440 Q210 410 210 372")}
+        {[[130, 152], [300, 152], [210, 370]].map(dot)}
+      </Chips>
+      <div
+        ref={(el) => { refs.current.frame = el; }}
+        className="phone-frame absolute left-1/2 top-1/2 rounded-[40px] border-[6px] border-hero-deep bg-hero-deep p-1 shadow-lift ring-1 ring-primary-foreground/15"
+        style={{ width: FRAME_W, height: FRAME_H, transform: "translate(-50%, -50%)" }}
+      >
+        <div className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-hero-deep" />
+        <div className="relative h-full w-full overflow-hidden rounded-[32px]">
+          <div
+            ref={(el) => { refs.current.video = el; }}
+            className="phone-screen-video absolute left-1/2 top-1/2"
+            style={{ width: SCREEN_W, height: SCREEN_H, transform: "translate(-50%, -50%)" }}
+          >
+            <VideoClip slug={heroPhone.slug} label={`POV clip: ${heroPhone.task}`} placeholder={heroPhone.placeholder} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
   return (
-    <section className="hero-dark relative -mt-[72px] flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
+    <div data-hero-pin className="relative -mt-[72px]">
+    <section data-hero-pin-inner className="hero-pin-inner hero-dark relative flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
       <HeroWall slug={heroWall.slug} />
       <div className="hero-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="hero-scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -116,5 +214,7 @@ export function Hero() {
         </div>
       </div>
     </section>
+    <div data-hero-pin-spacer className="hero-pin-spacer" aria-hidden="true" />
+    </div>
   );
 }
