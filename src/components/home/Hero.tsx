@@ -36,9 +36,10 @@ const portraitChips = [
 ];
 // Landscape: --hw / --hh are the turned phone's half width / height, set in applyPhone.
 const landscapeChips = [
-  { label: "Head-mounted POV", style: { left: "calc(50% - var(--hw, 230px) + 24px)", bottom: "calc(50% + var(--hh, 115px) - 4px)" } },
-  { label: "Hands in frame", style: { right: "calc(50% - var(--hw, 230px) + 24px)", bottom: "calc(50% + var(--hh, 115px) - 4px)" } },
-  { label: "Quality reviewed", style: { left: "50%", top: "calc(50% + var(--hh, 115px) - 4px)", transform: "translateX(-50%)" } },
+  // All below the turned phone so none can reach the nav on short screens.
+  { label: "Head-mounted POV", style: { right: "calc(50% + 6px)", top: "calc(50% + var(--hh, 115px) - 4px)" } },
+  { label: "Hands in frame", style: { left: "calc(50% + 6px)", top: "calc(50% + var(--hh, 115px) - 4px)" } },
+  { label: "Quality reviewed", style: { left: "50%", top: "calc(50% + var(--hh, 115px) + 36px)", transform: "translateX(-50%)" } },
 ];
 
 /** Phone frame outer box and inner screen box, in px. */
