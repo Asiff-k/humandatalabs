@@ -37,11 +37,16 @@ export function Footer() {
                 <Mail className="h-4 w-4" aria-hidden="true" /> {site.email.value}
               </a>
             </li>
-            <li>
-              <a href={site.phones[0].tel} className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-teal">
-                <Phone className="h-4 w-4" aria-hidden="true" /> {site.phones[0].display}
-              </a>
-            </li>
+            {site.phones.map((phone, i) => (
+              <li key={phone.tel}>
+                <a
+                  href={phone.tel}
+                  className={`inline-flex items-center gap-2 text-primary-foreground/90 hover:text-teal ${i > 0 ? "pl-6" : ""}`}
+                >
+                  {i === 0 && <Phone className="h-4 w-4" aria-hidden="true" />} {phone.display}
+                </a>
+              </li>
+            ))}
             <li>
               <a href={site.whatsapp.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-teal">
                 <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp
