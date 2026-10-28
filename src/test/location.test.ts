@@ -1,10 +1,21 @@
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { organizationJsonLd, site } from "@/content/site";
 import { hub, regions } from "@/content/regions";
 
 describe("Region-only location rules", () => {
-  it("keeps the neutral WhatsApp number unconfirmed", () => {
-    expect(site.whatsapp).toEqual({ value: "+00 0000 000000", placeholder: true });
+  it("uses only the three approved phone numbers, WhatsApp on the first", () => {
+    expect(site.phones.map((p) => p.display)).toEqual(["+880 1305-273979", "+880 1707-613617", "+880 1747-699172"]);
+    expect(site.whatsapp.href).toBe("https://wa.me/8801305273979");
+  });
+  it("never names the home country or city anywhere in the site source", () => {
+    const files = execSync("git ls-files src public", { encoding: "utf8" }).split("\n").filter((f) => /\.(tsx?|txt|xml|json|md|css)$/.test(f) && !f.endsWith("location.test.ts"));
+    const banned = new RegExp(["Bangla" + "desh", "Dha" + "ka"].join("|"), "i");
+    for (const f of files) expect(banned.test(readFileSync(f, "utf8")), f).toBe(false);
+    const numbers = files.flatMap((f) => readFileSync(f, "utf8").match(/\+880[\d\s-]*\d|880\d{10}/g) ?? []);
+    const approved = ["+880 1305-273979", "+880 1707-613617", "+880 1747-699172", "+8801305273979", "+8801707613617", "+8801747699172", "8801305273979"];
+    for (const n of numbers) expect(approved).toContain(n);
   });
   it("omits a company address and country from Organization data", () => {
     expect(organizationJsonLd).not.toHaveProperty("address");

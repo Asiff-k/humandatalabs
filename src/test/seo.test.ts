@@ -7,8 +7,14 @@ describe("Production domain", () => {
   it("uses the HTTPS apex domain", () => {
     expect(site.url).toBe("https://humandatalabs.tech");
   });
-  it("keeps the new mailbox unconfirmed", () => {
-    expect(site.email).toEqual({ value: "hello@humandatalabs.tech", placeholder: true });
+  it("uses the approved mailbox", () => {
+    expect(site.email).toEqual({ value: "manager@humandatalabs.tech", placeholder: false });
+  });
+  it("lists LinkedIn and the contact email in Organization data", () => {
+    expect(organizationJsonLd.sameAs).toEqual(["https://www.linkedin.com/company/144039934/"]);
+    expect(organizationJsonLd.email).toBe("manager@humandatalabs.tech");
+    expect(organizationJsonLd.contactPoint.email).toBe("manager@humandatalabs.tech");
+    expect(organizationJsonLd.contactPoint.telephone).toBe("+8801305273979");
   });
   it("uses absolute Organization URLs", () => {
     expect(organizationJsonLd.url).toBe("https://humandatalabs.tech");

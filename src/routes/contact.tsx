@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Database, Mail, MessageCircle, Users, Bot } from "lucide-react";
+import { ArrowRight, Database, Linkedin, Mail, MessageCircle, Phone, Users, Bot } from "lucide-react";
 import { SectionHeader, Reveal } from "@/components/site/Reveal";
-import { PlaceholderPill } from "@/components/site/Placeholder";
 import { features, site } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
@@ -41,16 +40,26 @@ function Contact() {
         ))}
       </div>
       <Reveal className="mt-10 flex flex-col gap-4 rounded-3xl border border-border bg-card p-7 shadow-soft sm:flex-row sm:gap-10">
-        <p className="flex flex-wrap items-center gap-2 text-navy">
+        <p className="flex items-center gap-2 text-navy">
           <Mail className="h-4 w-4 text-teal-dark" aria-hidden="true" />
           <a href={`mailto:${site.email.value}`} className="font-medium hover:text-teal-dark">{site.email.value}</a>
-          <PlaceholderPill show={site.email.placeholder} />
         </p>
-        <p className="flex flex-wrap items-center gap-2 text-navy">
-          <MessageCircle className="h-4 w-4 text-teal-dark" aria-hidden="true" />
-          <span className="font-medium">WhatsApp {site.whatsapp.value}</span>
-          <PlaceholderPill show={site.whatsapp.placeholder} />
-        </p>
+        <ul className="flex flex-col gap-1 text-navy">
+          {site.phones.map((p) => (
+            <li key={p.tel} className="flex items-center gap-2">
+              <Phone className="h-4 w-4 text-teal-dark" aria-hidden="true" />
+              <a href={p.tel} className="font-medium hover:text-teal-dark">{p.display}</a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col gap-2">
+          <a href={site.whatsapp.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-medium text-navy hover:text-teal-dark">
+            <MessageCircle className="h-4 w-4 text-teal-dark" aria-hidden="true" /> Chat on WhatsApp
+          </a>
+          <a href={site.linkedin} target="_blank" rel="me noopener" className="inline-flex items-center gap-2 font-medium text-navy hover:text-teal-dark">
+            <Linkedin className="h-4 w-4 text-teal-dark" aria-hidden="true" /> LinkedIn
+          </a>
+        </div>
       </Reveal>
     </main>
   );

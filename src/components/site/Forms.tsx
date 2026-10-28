@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ArrowRight } from "lucide-react";
 import { categoryNames } from "@/content/categories";
 import { site } from "@/content/site";
-import { ChipGroup, Field, inputCls, PrivacyNote, SuccessState } from "./FormFields";
+import { ChipGroup, Field, inputCls, PrivacyNote } from "./FormFields";
 import { pill } from "./pill";
 
 const req = (msg: string, max = 200) => z.string().trim().min(1, msg).max(max);
@@ -44,22 +44,42 @@ function useHelpers<T extends FieldValues>(f: UseFormReturn<T>) {
   return { text, select, chips, errs };
 }
 
-function FormShell({ onSubmit, submitting, label, children, footer }: { onSubmit: () => void; submitting: boolean; label: string; children: ReactNode; footer?: ReactNode }) {
+function FormShell({ onSubmit, submitting, label, children, footer, sent }: { onSubmit: () => void; submitting: boolean; label: string; children: ReactNode; footer?: ReactNode; sent?: boolean }) {
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
       {children}
       <div className="sm:col-span-2">
         {footer}
         <button type="submit" disabled={submitting} className={pill({ size: "lg" })}>
-          {submitting ? "Sending..." : label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
+        {sent && <MailNote />}
         <PrivacyNote />
       </div>
     </form>
   );
 }
 
-const fakeSend = () => new Promise((r) => setTimeout(r, 400));
+/** Builds a prefilled mailto link. Stopgap until a backend stores submissions. */
+export function buildMailto(subject: string, rows: [string, unknown][]) {
+  const body = rows
+    .map(([label, v]) => `${label}: ${Array.isArray(v) ? v.join(", ") : v === true ? "Yes" : v ?? ""}`)
+    .join("\n");
+  return `mailto:${site.email.value}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function openMail(href: string) {
+  window.location.href = href;
+}
+
+function MailNote() {
+  return (
+    <p role="status" className="mt-4 rounded-2xl border border-border bg-accent/50 px-4 py-3 text-sm text-navy sm:col-span-2">
+      Your email app should open with your details filled in. If it does not, email us at{" "}
+      <a href={`mailto:${site.email.value}`} className="font-medium text-teal-dark underline">{site.email.value}</a>.
+    </p>
+  );
+}
 
 /* ---------- AI teams inquiry ---------- */
 export const inquirySchema = z.object({
@@ -79,9 +99,11 @@ export function InquiryForm() {
   const [done, setDone] = useState(false);
   const f = useForm<Inquiry>({ resolver: zodResolver(inquirySchema), defaultValues: { categories: [], regions: [] } });
   const h = useHelpers(f);
-  if (done) return <SuccessState />;
   return (
-    <FormShell label="Request a dataset" submitting={f.formState.isSubmitting} onSubmit={f.handleSubmit(async () => { await fakeSend(); setDone(true); })}>
+    <FormShell label="Request a dataset" sent={done} submitting={f.formState.isSubmitting} onSubmit={f.handleSubmit((v) => {
+      openMail(buildMailto(`Dataset request: ${v.company}`, [["Name", v.name], ["Company", v.company], ["Email", v.email], ["Use case", v.useCase], ["Categories needed", v.categories], ["Estimated volume", v.volume], ["Timeline", v.timeline], ["Preferred regions", v.regions], ["Message", v.message]]));
+      setDone(true);
+    })}>
       {h.text("name", "Name", { required: true })}
       {h.text("company", "Company", { required: true })}
       {h.text("email", "Email", { required: true, type: "email" })}
@@ -119,12 +141,15 @@ export function VendorForm() {
   const [done, setDone] = useState(false);
   const f = useForm<Vendor>({ resolver: zodResolver(vendorSchema), defaultValues: { categories: [] } });
   const h = useHelpers(f);
-  if (done) return <SuccessState text="We review every application. If there is a fit, we will contact you about qualification." />;
   return (
     <FormShell
       label="Submit application"
+      sent={done}
       submitting={f.formState.isSubmitting}
-      onSubmit={f.handleSubmit(async () => { await fakeSend(); setDone(true); })}
+      onSubmit={f.handleSubmit((v) => {
+        openMail(buildMailto(`Vendor application: ${v.team}`, [["Company or team name", v.team], ["Contact person and role", v.contact], ["Email", v.email], ["WhatsApp number", v.whatsapp], ["Country and cities of operation", v.coverage], ["Website or LinkedIn", v.website], ["Categories you can access", v.categories], ["Number of active contributors", v.contributors], ["Smartphone models and counts", v.phones], ["Can you secure filming permission (workplace or household)?", v.permission], ["Estimated recording hours over 15 days", v.hours], ["Expected rate per approved hour (USD)", v.rate], ["Sample link", v.sample], ["Previous POV or field data experience", v.experience], ["Samples recorded lawfully with permission and consent", v.lawful]]));
+        setDone(true);
+      })}
       footer={<p className="mb-4 rounded-2xl border border-dashed border-teal-dark bg-accent/50 px-4 py-3 text-sm text-navy">{site.noGuarantee}</p>}
     >
       {h.text("team", "Company or team name", { required: true })}
@@ -172,9 +197,11 @@ export function LicensingForm() {
   const [done, setDone] = useState(false);
   const f = useForm<Licensing>({ resolver: zodResolver(licensingSchema) });
   const h = useHelpers(f);
-  if (done) return <SuccessState text="We will review your submission and contact you if it fits a current need." />;
   return (
-    <FormShell label="Submit a dataset" submitting={f.formState.isSubmitting} onSubmit={f.handleSubmit(async () => { await fakeSend(); setDone(true); })}>
+    <FormShell label="Submit a dataset" sent={done} submitting={f.formState.isSubmitting} onSubmit={f.handleSubmit((v) => {
+      openMail(buildMailto(`Dataset licensing: ${v.owner}`, [["Owner or company name", v.owner], ["Contact person", v.contact], ["Email", v.email], ["Country where recorded", v.country], ["Categories and hours per category", v.hoursPerCategory], ["Clip length and resolution", v.clipInfo], ["Camera position", v.camera], ["Consent and workplace permission documented?", v.consent], ["Do you hold rights to license non-exclusively?", v.rights], ["Asking price per hour (USD)", v.price], ["Sample link", v.sample]]));
+      setDone(true);
+    })}>
       {h.text("owner", "Owner or company name", { required: true })}
       {h.text("contact", "Contact person", { required: true })}
       {h.text("email", "Email", { required: true, type: "email" })}
