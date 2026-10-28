@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, FileCheck2, House } from "lucide-react";
 import { features } from "@/content/site";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { heroPhone, heroWall } from "@/content/videos";
 import { HeroWall, VideoClip } from "@/components/site/VideoMedia";
 import { pill } from "@/components/site/pill";
@@ -64,7 +64,7 @@ function applyPhone(r: PhoneRefs, p: number) {
   if (r.landscape) r.landscape.style.opacity = String(clamp01((p - 0.85) / 0.15));
 }
 
-function Chips({ items, innerRef, initial, children }: { items: typeof portraitChips; innerRef: (el: HTMLDivElement | null) => void; initial: number; children: React.ReactNode }) {
+function Chips({ items, innerRef, initial, children }: { items: typeof portraitChips; innerRef: (el: HTMLDivElement | null) => void; initial: number; children: ReactNode }) {
   return (
     <div ref={innerRef} className="phone-chips pointer-events-none absolute inset-0" style={{ opacity: initial }}>
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 420 520" fill="none" aria-hidden="true">{children}</svg>
@@ -94,6 +94,7 @@ function PhoneVisual() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let current = 0, target = 0, raf = 0, visible = true;
     const measure = () => {
+      if (!desktop.matches) { inner.style.top = ""; target = 0; return; }
       const top = Math.min(0, window.innerHeight - inner.offsetHeight);
       inner.style.top = `${top}px`;
       const extra = spacer.offsetHeight;
