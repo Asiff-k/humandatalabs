@@ -17,7 +17,7 @@
 - Hero wall renders its poster in SSR and only attaches video on eligible desktop clients; clip sources attach only in viewport and dome probes wait for lazy mounting to avoid competing with initial content.
 - Build both static and served sitemaps from the public route list and configured site URL, with a parity test, so neither domains nor discoverable paths can drift. Omit lastmod without authoritative page-specific content timestamps.
 - Visual motifs are SVG/CSS only (no 3D/animation libraries); motion classes live in `src/styles.css` and are disabled under prefers-reduced-motion.
-- Forms live in `src/components/site/Forms.tsx`, validate with zod and only show a success state; no backend until submission recipients are confirmed.
+- Forms live in `src/components/site/Forms.tsx`, validate with zod and open a prefilled mailto with an inline fallback note, never a fake sent state, until a backend stores submissions.
 - Optional sections are gated by flags in `features` (`src/content/site.ts`); a flagged route throws notFound and every link, card and sitemap entry checks the same flag.
 - Preserve the portfolio dome vendor module byte-for-byte and lazy-load it client-only through DomeShowcase with idle desktop or near-viewport touch mounting and a fixed-size skeleton, so its interaction logic stays isolated from initial rendering. Always render the dome rather than an alternate gallery view.
 - Media lives under public/media with typed video rows and photo manifests in src/content; gallery items derive from the photo manifest and mounted Image probes retain missing-media fallbacks, so media and credits updates remain data changes.
