@@ -216,7 +216,7 @@ const row2: VideoItem[] = [
 export const videoRows: VideoItem[][] = [row1, row2];
 export const videos: VideoItem[] = [...row1, ...row2];
 export const heroWall = { slug: "hero-wall" };
-export const heroPhone: VideoItem = { slug: "v-phone-press", task: "Operating a machine press", category: "Manufacturing and fabrication", source: "own", headcam: true, placeholder: false };
+export const heroPhone: VideoItem = { slug: "v-phone-hands", task: "Hand tracking on real tasks", category: "Homes and household tasks", source: "own", headcam: true, placeholder: false };
 export const shortCategory = (category: string) => category.split(/,| and /)[0]?.trim() ?? category;
 export function videoCredits(_items: VideoItem[]): string {
   return "Clips marked Stock are licensed stock footage used for illustration. Full project footage is shared with clients under NDA.";
