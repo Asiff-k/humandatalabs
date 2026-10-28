@@ -74,7 +74,7 @@ function Chips({ items, innerRef, initial }: { items: typeof portraitChips; inne
   return (
     <div ref={innerRef} className="phone-chips pointer-events-none absolute inset-0 z-20" style={{ opacity: initial }}>
       {items.map((c) => (
-        <div key={c.label} data-hero-chip style={c.style as CSSProperties} className="glass-dark absolute flex items-center whitespace-nowrap gap-2 rounded-full px-2.5 py-1.5 text-xs font-medium text-primary-foreground xl:px-3.5 xl:py-2 xl:text-sm">
+        <div key={c.label} data-hero-chip style={c.style as CSSProperties} className="glass-dark absolute flex items-center whitespace-nowrap gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-primary-foreground">
           <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
           {c.label}
         </div>
