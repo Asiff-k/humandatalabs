@@ -51,7 +51,7 @@ function applyPhone(r: PhoneRefs, p: number) {
   if (!r.frame || !r.video || !r.box) return;
   const e = easeInOutCubic(clamp01(p));
   const col = r.box.parentElement?.clientWidth ?? 420;
-  const endScale = Math.min(1.15, (col - 48) / FRAME_H);
+  const endScale = Math.min(1.15, (col - 56) / FRAME_H);
   const scale = 1 + (endScale - 1) * e;
   const angle = -90 * e;
   r.frame.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${scale})`;
