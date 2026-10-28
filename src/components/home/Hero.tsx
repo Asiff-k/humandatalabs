@@ -97,7 +97,11 @@ function PhoneVisual() {
     const measure = () => {
       if (!desktop.matches) { target = 1; return; }
       const extra = spacer.offsetHeight;
-      target = extra > 0 ? clamp01(-outer.getBoundingClientRect().top / extra) : 1;
+      // The hero tucks under the nav by a few px, so the pin starts at its resting offset.
+      const top = outer.getBoundingClientRect().top;
+      const start = Math.min(0, top + window.scrollY);
+      target = extra + start > 0 ? clamp01((start - top) / (extra + start)) : 1;
+      outer.dataset.p = target.toFixed(3);
     };
     const tick = () => {
       raf = 0;
