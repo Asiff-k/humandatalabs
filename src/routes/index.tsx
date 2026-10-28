@@ -8,9 +8,9 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () => {
     const head = pageHead({
-      title: "HumanData Labs: POV data from homes and workplaces",
+      title: "HumanData Labs: Egocentric Video Data for Robotics",
       description:
-        "First-person video of real tasks in homes and commercial and industrial workplaces, collected through verified partners for AI and robotics teams.",
+        "Head-mounted, first-person video of real tasks in homes and workplaces, sourced through verified partners for robotics and physical AI teams.",
       path: "/",
       extraScripts: [faqJsonLd(homeFaq)],
     });

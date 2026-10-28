@@ -1,0 +1,23 @@
+# HumanData Labs
+
+> HumanData Labs (humandatalabs.tech) sources and quality-checks head-mounted, first-person video of real work in homes and workplaces, for robotics and physical AI teams.
+
+We are an independent data collection operations team. We coordinate vetted regional collection partners across Asia, Africa and Latin America. Every recording needs consent from everyone who appears, plus household or written workplace permission. Footage is reviewed before delivery.
+
+Contact: manager@humandatalabs.tech
+
+## Pages
+
+- [Home](https://humandatalabs.tech/): Egocentric video data for robotics and physical AI.
+- [For AI teams](https://humandatalabs.tech/ai-teams): Request a first-person dataset.
+- [For vendors](https://humandatalabs.tech/vendors): Apply as a collection vendor partner.
+- [Dataset licensing](https://humandatalabs.tech/dataset-licensing): Submit an existing dataset for review.
+- [Quality and compliance](https://humandatalabs.tech/quality): Consent, permission and review standards.
+- [FAQ](https://humandatalabs.tech/faq): Common questions.
+- [Contact](https://humandatalabs.tech/contact): Email, phone and WhatsApp.
+
+## Optional
+
+- [Privacy](https://humandatalabs.tech/privacy): Privacy policy.
+- [Terms](https://humandatalabs.tech/terms): Terms of use.
+- [Credits](https://humandatalabs.tech/credits): Image and footage credits.
