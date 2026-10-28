@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, FileCheck2, House } from "lucide-react";
 import { features } from "@/content/site";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroPhone, heroWall } from "@/content/videos";
 import { HeroWall, VideoClip } from "@/components/site/VideoMedia";
 import { pill } from "@/components/site/pill";
@@ -29,14 +29,17 @@ const proofs = [
 ];
 
 const portraitChips = [
-  { label: "Head-mounted POV", pos: "left-0 top-[14%]" },
-  { label: "Hands in frame", pos: "right-0 top-[44%]" },
-  { label: "Quality reviewed", pos: "left-2 bottom-[14%]" },
+  // Edges sit on the portrait bezel (10 px wide), overlapping it by 4 px, never the screen.
+  { label: "Head-mounted POV", style: { right: "calc(50% + 111px)", top: "calc(50% - 160px)" } },
+  { label: "Hands in frame", style: { left: "calc(50% + 111px)", top: "calc(50% - 18px)" } },
+  { label: "Quality reviewed", style: { right: "calc(50% + 111px)", top: "calc(50% + 124px)" } },
 ];
+// Landscape: --hw / --hh are the turned phone's half width / height, set in applyPhone.
 const landscapeChips = [
-  { label: "Head-mounted POV", pos: "left-0 top-[9%]" },
-  { label: "Hands in frame", pos: "right-0 top-[16%]" },
-  { label: "Quality reviewed", pos: "left-1/2 -translate-x-1/2 bottom-[8%]" },
+  // All below the turned phone so none can reach the nav on short screens.
+  { label: "Head-mounted POV", style: { right: "calc(50% + 6px)", top: "calc(50% + var(--hh, 115px) - 4px)" } },
+  { label: "Hands in frame", style: { left: "calc(50% + 6px)", top: "calc(50% + var(--hh, 115px) - 4px)" } },
+  { label: "Quality reviewed", style: { left: "50%", top: "calc(50% + var(--hh, 115px) + 36px)", transform: "translateX(-50%)" } },
 ];
 
 /** Phone frame outer box and inner screen box, in px. */
@@ -54,6 +57,8 @@ function applyPhone(r: PhoneRefs, p: number) {
   const endScale = Math.min(1.15, (col - 56) / FRAME_H);
   const scale = 1 + (endScale - 1) * e;
   const angle = -90 * e;
+  r.box.style.setProperty("--hw", `${(FRAME_H * endScale) / 2}px`);
+  r.box.style.setProperty("--hh", `${(FRAME_W * endScale) / 2}px`);
   r.frame.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${scale})`;
   // Diagonal-safe cover: the counter-rotated wrapper always contains every corner of the screen.
   const rad = (angle * Math.PI) / 180, c = Math.abs(Math.cos(rad)), s = Math.abs(Math.sin(rad));
@@ -66,12 +71,11 @@ function applyPhone(r: PhoneRefs, p: number) {
   if (r.landscape) r.landscape.style.opacity = String(clamp01((p - 0.85) / 0.15));
 }
 
-function Chips({ items, innerRef, initial, children }: { items: typeof portraitChips; innerRef: (el: HTMLDivElement | null) => void; initial: number; children: ReactNode }) {
+function Chips({ items, innerRef, initial }: { items: typeof portraitChips; innerRef: (el: HTMLDivElement | null) => void; initial: number }) {
   return (
-    <div ref={innerRef} className="phone-chips pointer-events-none absolute inset-0" style={{ opacity: initial }}>
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 420 520" fill="none" aria-hidden="true">{children}</svg>
+    <div ref={innerRef} className="phone-chips pointer-events-none absolute inset-0 z-20" style={{ opacity: initial }}>
       {items.map((c) => (
-        <div key={c.label} className={`glass-dark absolute ${c.pos} flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-primary-foreground`}>
+        <div key={c.label} data-hero-chip style={c.style as CSSProperties} className="glass-dark absolute flex items-center whitespace-nowrap gap-2 rounded-full px-3 py-1.5 text-xs font-medium max-xl:gap-1.5 max-xl:px-2 max-xl:py-1 max-xl:text-[10px] text-primary-foreground">
           <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
           {c.label}
         </div>
@@ -80,8 +84,6 @@ function Chips({ items, innerRef, initial, children }: { items: typeof portraitC
   );
 }
 
-const line = (d: string) => <path key={d} d={d} stroke="var(--teal)" strokeDasharray="2 4" strokeWidth="1.3" className="flow-line" />;
-const dot = ([x, y]: number[]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="var(--teal)" className="pulse-node" />;
 
 function PhoneVisual() {
   const refs = useRef<PhoneRefs>({ frame: null, video: null, portrait: null, landscape: null, box: null });
@@ -135,14 +137,6 @@ function PhoneVisual() {
   return (
     <div ref={(el) => { refs.current.box = el; }} className="hero-phone-box relative mx-auto h-[520px] w-full max-w-[420px]">
       <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full glow-teal" />
-      <Chips items={portraitChips} initial={1} innerRef={(el) => { refs.current.portrait = el; }}>
-        {line("M120 92 Q140 92 150 110")}{line("M300 250 Q285 250 272 262")}{line("M125 430 Q140 430 150 410")}
-        {[[150, 110], [272, 262], [150, 410]].map(dot)}
-      </Chips>
-      <Chips items={landscapeChips} initial={0} innerRef={(el) => { refs.current.landscape = el; }}>
-        {line("M110 85 Q130 100 130 150")}{line("M330 120 Q315 130 300 150")}{line("M210 440 Q210 410 210 372")}
-        {[[130, 152], [300, 152], [210, 370]].map(dot)}
-      </Chips>
       <div
         ref={(el) => { refs.current.frame = el; }}
         className="phone-frame absolute left-1/2 top-1/2 rounded-[40px] border-[6px] border-hero-deep bg-hero-deep p-1 shadow-lift ring-1 ring-primary-foreground/15"
@@ -159,6 +153,8 @@ function PhoneVisual() {
           </div>
         </div>
       </div>
+      <Chips items={portraitChips} initial={1} innerRef={(el) => { refs.current.portrait = el; }} />
+      <Chips items={landscapeChips} initial={0} innerRef={(el) => { refs.current.landscape = el; }} />
     </div>
   );
 }
