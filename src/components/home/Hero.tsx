@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, FileCheck2, House } from "lucide-react";
 import { features } from "@/content/site";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroPhone, heroWall } from "@/content/videos";
 import { HeroWall, VideoClip } from "@/components/site/VideoMedia";
 import { pill } from "@/components/site/pill";
