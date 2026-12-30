@@ -17,7 +17,7 @@ export const Route = createFileRoute("/contact")({
 function Contact() {
   const cards = [
     { icon: Bot, t: "AI teams", d: "Request a dataset for robotics, physical AI or research.", cta: "Request a dataset", to: "/ai-teams" as const, hash: "inquiry", show: true },
-    { icon: Users, t: "Vendor partners", d: "Apply with your coverage, workforce and site access.", cta: "Apply as a vendor partner", to: "/vendors" as const, hash: "apply", show: true },
+    { icon: Users, t: "Vendor partners", d: "Apply with your coverage, workforce and site access.", cta: "Become our Partner", to: "/vendors" as const, hash: "apply", show: true },
     { icon: Database, t: "Dataset owners", d: "Submit existing POV footage for licensing review.", cta: "Submit a dataset", to: "/dataset-licensing" as const, hash: "submit", show: features.datasetLicensing },
   ].filter((c) => c.show);
   return (
