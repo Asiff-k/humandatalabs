@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { features, site } from "@/content/site";
+import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
 type To = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq" | "/contact" | "/privacy" | "/terms" | "/credits";
@@ -9,7 +10,7 @@ const cols: { title: string; links: { label: string; to: To }[] }[] = [
     title: "Work with us",
     links: [
       { label: "For AI teams", to: "/ai-teams" },
-      { label: "For vendors", to: "/vendors" },
+      { label: "Become our Partner", to: "/vendors" },
       ...(features.datasetLicensing ? [{ label: "Dataset licensing", to: "/dataset-licensing" as const }] : []),
     ],
   },
@@ -25,8 +26,9 @@ const cols: { title: string; links: { label: string; to: To }[] }[] = [
 ];
 
 export function Footer() {
+  const isHome = useRouterState({ select: (s) => s.location.pathname }) === "/";
   return (
-    <footer className="mt-24 bg-navy text-primary-foreground">
+    <footer className={cn("bg-navy text-primary-foreground", !isHome && "mt-24")}>
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo variant="dark" />

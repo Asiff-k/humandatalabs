@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 type NavTo = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq";
 const links: { label: string; to: NavTo }[] = [
   { label: "For AI teams", to: "/ai-teams" },
-  { label: "For vendors", to: "/vendors" },
+  { label: "Become our Partner", to: "/vendors" },
   ...(features.datasetLicensing ? [{ label: "Dataset licensing", to: "/dataset-licensing" as const }] : []),
   { label: "Quality", to: "/quality" },
   { label: "FAQ", to: "/faq" },
@@ -46,7 +46,7 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <Link to="/contact" className={pill({ variant: dark ? "light" : "primary", size: "sm", className: "hidden lg:inline-flex" })}>
+        <Link to="/contact" className={cn(pill({ variant: dark ? "light" : "primary", size: "sm" }), "hidden lg:inline-flex")}>
           Talk to us <MessageSquare className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -68,7 +68,7 @@ export function Navbar() {
               </SheetClose>
             </div>
             <ul className="mt-8 flex flex-col gap-1">
-              {[...links, { label: "Talk to us", to: "/contact" as const }].map((l) => (
+              {[...links.filter((l) => l.to !== "/vendors"), { label: "Talk to us", to: "/contact" as const }].map((l) => (
                 <li key={l.label}>
                   <Link to={l.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-display text-2xl font-semibold text-navy">
                     {l.label}
@@ -81,7 +81,7 @@ export function Navbar() {
                 Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/vendors" onClick={() => setOpen(false)} className={cn(pill({ variant: "secondary", size: "lg" }), "w-full")}>
-                Apply as a vendor partner
+                Become our Partner
               </Link>
             </div>
           </SheetContent>

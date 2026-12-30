@@ -168,7 +168,7 @@ export function StatsBand() {
 export function AudienceCards() {
   const cards = [
     { t: "For AI and robotics teams", d: "Reliable, compliant egocentric data at scale.", cta: "Request a dataset", to: "/ai-teams" as const, hash: "inquiry", dark: true, show: true },
-    { t: "For collection vendors", d: "Paid collection work for your teams, based on approved recording hours under a written agreement.", cta: "Apply as a vendor partner", to: "/vendors" as const, note: site.noGuarantee, show: true },
+    { t: "For collection vendors", d: "Paid collection work for your teams, based on approved recording hours under a written agreement.", cta: "Become our Partner", to: "/vendors" as const, note: site.noGuarantee, show: true },
     { t: "For dataset owners", d: "License existing POV footage after origin, consent and rights review.", cta: "Submit a dataset", to: "/dataset-licensing" as const, show: features.datasetLicensing },
   ].filter((c) => c.show);
   return (

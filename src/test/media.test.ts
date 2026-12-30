@@ -17,7 +17,7 @@ describe("Reviewed media rules", () => {
     expect(videos.filter(item => item.source === "own")).toHaveLength(9);
   });
   it("uses a distinct own headcam phone crop", () => {
-    expect(heroPhone).toEqual({ slug: "v-phone-hands", task: "Hand tracking on real tasks", category: "Homes and household tasks", source: "own", headcam: true, placeholder: false });
+    expect(heroPhone).toEqual({ slug: "v-phone-hands", task: "Hands at work on real tasks", category: "Homes and household tasks", source: "own", headcam: true, placeholder: false });
   });
   it("includes 36 images and keeps the own vendor photo cleared", () => {
     expect(images).toHaveLength(36);

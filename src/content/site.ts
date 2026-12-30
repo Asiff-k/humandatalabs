@@ -13,11 +13,7 @@ export const site = {
     "Egocentric (first-person) video of people doing genuine work in commercial and industrial workplaces, sourced through vetted regional partners for AI and robotics teams.",
   email: { value: "manager@humandatalabs.tech", placeholder: false },
   whatsapp: { value: "+880 1305-273979", href: "https://wa.me/8801305273979", placeholder: false },
-  phones: [
-    { display: "+880 1305-273979", tel: "tel:+8801305273979" },
-    { display: "+880 1707-613617", tel: "tel:+8801707613617" },
-    { display: "+880 1747-699172", tel: "tel:+8801747699172" },
-  ],
+  phones: [{ display: "+880 1305-273979", tel: "tel:+8801305273979" }],
   linkedin: "https://www.linkedin.com/company/144039934/",
   legalEntity: { value: "[Registered company name and address]", placeholder: true },
   noGuarantee: "Applying does not guarantee project allocation. Work is assigned after qualification and approval.",
