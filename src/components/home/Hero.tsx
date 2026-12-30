@@ -190,7 +190,7 @@ export function Hero() {
               Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link to="/vendors" className={pill({ variant: "outlineLight", size: "lg" })}>
-              Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Become our Partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           {features.datasetLicensing && (

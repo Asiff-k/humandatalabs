@@ -60,7 +60,7 @@ export function ActivityTicker() {
         <p id="ticker-title" className="eyebrow">
           {tickerCopy.eyebrow}
         </p>
-        <p className="text-xs text-muted-foreground">{tickerCopy.note}</p>
+        <p className="text-xs text-navy-700">{tickerCopy.note}</p>
       </Reveal>
       <div className="ticker mt-7 space-y-3">
         <TickerRow items={tickerItems.slice(0, half)} />

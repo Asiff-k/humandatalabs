@@ -10,7 +10,7 @@ Contact: manager@humandatalabs.tech
 
 - [Home](https://humandatalabs.tech/): Egocentric video data for robotics and physical AI.
 - [For AI teams](https://humandatalabs.tech/ai-teams): Request a first-person dataset.
-- [For vendors](https://humandatalabs.tech/vendors): Apply as a collection vendor partner.
+- [Become our Partner](https://humandatalabs.tech/vendors): Apply as a collection vendor partner.
 - [Dataset licensing](https://humandatalabs.tech/dataset-licensing): Submit an existing dataset for review.
 - [Quality and compliance](https://humandatalabs.tech/quality): Consent, permission and review standards.
 - [FAQ](https://humandatalabs.tech/faq): Common questions.

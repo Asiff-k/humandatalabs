@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 type NavTo = "/ai-teams" | "/vendors" | "/dataset-licensing" | "/quality" | "/faq";
 const links: { label: string; to: NavTo }[] = [
   { label: "For AI teams", to: "/ai-teams" },
-  { label: "For vendors", to: "/vendors" },
+  { label: "Become our Partner", to: "/vendors" },
   ...(features.datasetLicensing ? [{ label: "Dataset licensing", to: "/dataset-licensing" as const }] : []),
   { label: "Quality", to: "/quality" },
   { label: "FAQ", to: "/faq" },
@@ -81,7 +81,7 @@ export function Navbar() {
                 Request a dataset <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/vendors" onClick={() => setOpen(false)} className={cn(pill({ variant: "secondary", size: "lg" }), "w-full")}>
-                Apply as a vendor partner
+                Become our Partner
               </Link>
             </div>
           </SheetContent>
