@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ActivityTicker, DataEngine, DataPipeline, ScopeCta } from "@/components/home/Engine";
 import { Hero } from "@/components/home/Hero";
 import { VideoWall } from "@/components/home/VideoWall";
 import { AudienceCards, Environments, FaqPreview, HowItWorks, PovWall, Regions, Standards, WhatWeDo, homeFaq } from "@/components/home/Sections";
@@ -24,7 +25,10 @@ function Index() {
     <main>
       <Hero />
       <VideoWall />
+      <ActivityTicker />
       <WhatWeDo />
+      <DataEngine />
+      <DataPipeline />
       <Environments />
       <PovWall />
       <HowItWorks />
@@ -32,6 +36,7 @@ function Index() {
       <Regions />
       <AudienceCards />
       <FaqPreview />
+      <ScopeCta />
     </main>
   );
 }

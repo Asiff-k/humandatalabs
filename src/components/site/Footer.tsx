@@ -9,7 +9,7 @@ const cols: { title: string; links: { label: string; to: To }[] }[] = [
     title: "Work with us",
     links: [
       { label: "For AI teams", to: "/ai-teams" },
-      { label: "For vendors", to: "/vendors" },
+      { label: "Become our Partner", to: "/vendors" },
       ...(features.datasetLicensing ? [{ label: "Dataset licensing", to: "/dataset-licensing" as const }] : []),
     ],
   },
