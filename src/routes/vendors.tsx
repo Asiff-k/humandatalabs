@@ -24,7 +24,7 @@ function Vendors() {
     <main>
       <PageHero image={pageImages["page-vendors"]} eyebrow="For collection vendors" title="Partner with us on real-world POV collection" sub="We work with collection teams that have genuine access to homes or commercial and industrial workplaces.">
         <Link to="/vendors" hash="apply" className={pill({ size: "lg", className: "mt-8" })}>
-          Apply as a vendor partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Become our Partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <NoGuarantee className="mt-6 max-w-xl" />
       </PageHero>

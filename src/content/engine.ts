@@ -1,10 +1,10 @@
 import {
   Camera,
   Database,
+  FolderTree,
   PackageCheck,
   ScanSearch,
   ShieldCheck,
-  Tags,
   Video,
   type LucideIcon,
 } from "lucide-react";
@@ -35,7 +35,7 @@ export const tickerItems = [
   "Plumbing repair",
   "Restaurant kitchens",
   "Retail shelving",
-  "Street-level tasks",
+  "Hotel housekeeping",
   "Household cleaning",
   "Assembly benches",
   "Food preparation",
@@ -79,7 +79,7 @@ export const engineLayers: EngineLayer[] = [
     text: "Organised datasets prepared for AI training.",
     points: [
       "Consistent structure and naming",
-      "Metadata in the agreed format",
+      "Clips sorted by task and category",
       "Pilot batch before any scale-up",
     ],
     icon: Database,
@@ -104,9 +104,9 @@ export const pipelineStages: PipelineStage[] = [
     icon: ScanSearch,
   },
   {
-    title: "Annotate",
-    text: "Task labels and metadata to your schema, where the project scope includes them.",
-    icon: Tags,
+    title: "Organise",
+    text: "Clips are sorted by task and category, named consistently and packaged to your spec.",
+    icon: FolderTree,
   },
   {
     title: "Deliver",
